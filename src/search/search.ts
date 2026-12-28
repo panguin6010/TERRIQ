@@ -1,4 +1,4 @@
-import type { Queryable } from "@/db/client";
+import type { Database } from "@/db/client";
 import { cantons, isCantonCode, municipalRules } from "@/cantons";
 import type { PlotZone, ZoneRule, ZoneUse } from "@/cantons/types";
 import { judgeDevelopment, judgeZone, looksLikeStreet, MIN_USABLE_WIDTH } from "./match";
@@ -10,16 +10,11 @@ interface ZoneRow {
 }
 interface PlotRow {
   id: string; bfs: number; municipality: string; canton: string; egrid: string | null; number: string; address: string | null;
-  area: number; buildable_area: number; usable_width: number; lon: number; lat: number;
+  area: number; buildable_area: number; usable_width: number; lon: number; lat: number; e: number; n: number;
   national_zones: { zoneId: number; share: number }[]; exact_zones: { zoneId: number; share: number }[];
   buildings: number; planned_buildings: number; footprint: number; floor_area: number | null;
   floor_area_source: "register" | "estimate" | null; confirmed_code: string | null; looked_up: PlotZone | null;
 }
-
-const PLOT_COLUMNS = `p.id, p.bfs, m.name municipality, p.canton, p.egrid, p.number, p.address, p.area, p.buildable_area, p.usable_width,
-  st_x(st_transform(p.center, 4326)) lon, st_y(st_transform(p.center, 4326)) lat, p.national_zones, p.exact_zones,
-  p.buildings, p.planned_buildings, p.footprint, p.floor_area, p.floor_area_source, c.code confirmed_code, l.zone looked_up`;
-const PLOT_TABLES = `plots p join municipalities m on m.bfs = p.bfs left join confirmed_zones c on c.plot_id = p.id left join looked_up_zones l on l.plot_id = p.id`;
 
 const fromRule = (rule: ZoneRule): ZoneOption => ({
   code: rule.code, name: rule.name, use: rule.use, floors: rule.floors, azMin: rule.azMin, azMax: rule.azMax,
@@ -81,13 +76,12 @@ function toResult(row: PlotRow, zones: Map<number, ZoneRow>, filters: Filters): 
   };
 }
 
-async function loadZones(db: Queryable, bfs: number[]): Promise<Map<number, ZoneRow>> {
-  const rows = await db.query<ZoneRow>(
-    `select id::int, kind, code, name, use, floors, az_min, az_max, az_housing_max, bmz_max, uez_max, height_max, document_url from zones where bfs = any($1::int[])`,
-    [bfs],
-  );
-  return new Map(rows.map((row) => [row.id, row]));
-}
+const byId = (zones: ZoneRow[]) => new Map(zones.map((zone) => [zone.id, zone]));
+
+/** Required by the terms of the national downloads. */
+export const NATIONAL_CREDITS = [
+  "Amtliche Vermessung Schweiz", "Bundesamt für Statistik, Gebäude- und Wohnungsregister", "Bundesamt für Raumentwicklung ARE, Kantonale Raumplanungsfachstellen", "swisstopo",
+];
 
 export const RESULT_LIMIT = 300;
 export interface SearchAnswer {
@@ -102,33 +96,23 @@ export interface SearchAnswer {
   attributions: string[];
 }
 
-export async function searchPlots(db: Queryable, filters: Filters): Promise<SearchAnswer> {
+export async function searchPlots(db: Database, filters: Filters): Promise<SearchAnswer> {
   const bfsWanted = filters.places.flatMap((place) => (place.kind === "municipality" ? [place.bfs] : []));
   const cantonsWanted = filters.places.flatMap((place) => (place.kind === "canton" ? [place.canton] : []));
-  const loaded = await db.query<Omit<SearchAnswer["covered"][number], "lookup">>(
-    `select bfs, name, canton, has_exact_zones exact from municipalities
-     where loaded_at is not null and (bfs = any($1::int[]) or canton = any($2::text[]) or $3) order by name`,
-    [bfsWanted, cantonsWanted, filters.places.length === 0],
-  );
-  const covered = loaded.map((row) => ({ ...row, lookup: isCantonCode(row.canton) && Boolean(cantons[row.canton].lookupZone) }));
-  const bfs = covered.map((row) => row.bfs);
-  const [rows, zones] = await Promise.all([
-    db.query<PlotRow>(
-      `select ${PLOT_COLUMNS} from ${PLOT_TABLES}
-       where p.bfs = any($1::int[]) and p.buildable_area >= $2 and ($3::real is null or p.buildable_area <= $3::real) and p.usable_width >= $4`,
-      [bfs, filters.areaMin ?? 0, filters.areaMax, MIN_USABLE_WIDTH],
-    ),
-    loadZones(db, bfs),
-  ]);
-
-  const fitting = rows
+  const found = await db.call<{ covered: Omit<SearchAnswer["covered"][number], "lookup">[]; plots: PlotRow[]; zones: ZoneRow[] }>("search", {
+    bfs: bfsWanted, cantons: cantonsWanted, everywhere: filters.places.length === 0,
+    areaMin: filters.areaMin, areaMax: filters.areaMax, minWidth: MIN_USABLE_WIDTH,
+  });
+  const covered = found.covered.map((row) => ({ ...row, lookup: isCantonCode(row.canton) && Boolean(cantons[row.canton].lookupZone) }));
+  const zones = byId(found.zones);
+  const fitting = found.plots
     .filter((row) => !looksLikeStreet(row.usable_width, row.buildable_area))
     .flatMap((row) => toResult(row, zones, filters) ?? []);
   const wanted = (plot: PlotResult) =>
     filters.development === "all" ? plot.development === "empty" || plot.development === "underused" : plot.development === filters.development;
   const results = fitting.filter(wanted).sort(byPromise);
   const count = (test: (plot: PlotResult) => boolean, list = results) => list.filter(test).length;
-  const attributions = [...new Set(covered.flatMap(({ canton }) => (isCantonCode(canton) && cantons[canton].attribution) || []))];
+  const attributions = [...new Set([...NATIONAL_CREDITS, ...covered.flatMap(({ canton }) => (isCantonCode(canton) && cantons[canton].attribution) || [])])];
   return {
     attributions,
     results: results.slice(0, RESULT_LIMIT), total: results.length, covered,
@@ -149,23 +133,18 @@ function byPromise(a: PlotResult, b: PlotResult): number {
   );
 }
 
-/** One plot on its own, judged without any criteria, plus every zone it could be in. */
-export async function getPlot(db: Queryable, id: string): Promise<PlotResult | null> {
-  const [row] = await db.query<PlotRow>(`select ${PLOT_COLUMNS} from ${PLOT_TABLES} where p.id = $1`, [id]);
-  if (!row) return null;
-  const zones = await loadZones(db, [row.bfs]);
+/** One plot on its own, judged without any criteria, plus every zone it could be in, and its centre in LV95. */
+export async function getPlot(db: Database, id: string): Promise<{ plot: PlotResult; point: { e: number; n: number } } | null> {
+  const found = await db.call<{ plot: PlotRow; zones: ZoneRow[] } | null>("plot", { id });
+  if (!found) return null;
+  const zones = byId(found.zones);
   const filters: Filters = { places: [], areaMin: null, areaMax: null, azMin: null, floorsMin: null, use: "any", development: "all" };
-  const result = toResult(row, zones, filters);
-  const zone = describeZone(row, zones);
-  return result && zone ? { ...result, zone } : null;
+  const result = toResult(found.plot, zones, filters);
+  const zone = describeZone(found.plot, zones);
+  return result && zone ? { plot: { ...result, zone }, point: { e: found.plot.e, n: found.plot.n } } : null;
 }
 
-export async function getOutlines(db: Queryable, ids: string[]): Promise<GeoJSON.FeatureCollection> {
-  const rows = await db.query<{ id: string; geometry: string }>(
-    `select id, st_asgeojson(st_transform(geom, 4326), 7) geometry from plots where id = any($1::text[])`, [ids],
-  );
-  return {
-    type: "FeatureCollection",
-    features: rows.map(({ id, geometry }) => ({ type: "Feature", id, properties: { id }, geometry: JSON.parse(geometry) as GeoJSON.Geometry })),
-  };
+export async function getOutlines(db: Database, ids: string[]): Promise<GeoJSON.FeatureCollection> {
+  const rows = ids.length ? await db.call<{ id: string; geometry: GeoJSON.Geometry }[]>("outlines", { ids }) : [];
+  return { type: "FeatureCollection", features: rows.map(({ id, geometry }) => ({ type: "Feature", id, properties: { id }, geometry })) };
 }

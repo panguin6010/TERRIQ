@@ -4,7 +4,7 @@ import type { SearchResponse } from "@/app/api/search/route";
 import { filtersSchema, type Filters } from "@/search/types";
 import { api } from "./client";
 
-export interface PlaceLoad { bfs: number; name: string; progress: number; failed: boolean }
+export interface PlaceLoad { bfs: number; name: string; progress: number; failed: boolean; unavailable: boolean }
 
 /** The search as the page sees it: a sentence becomes filters, filters become plots, missing places get loaded. */
 export function useSearch() {
@@ -40,9 +40,9 @@ export function useSearch() {
         if (signal.aborted) return;
         setAnswer(found);
         setBusy(false);
-        setLoads(found.missing.map(({ bfs, name, progress }) => ({ bfs, name, progress, failed: gaveUp.has(bfs) })));
+        setLoads(found.missing.map(({ bfs, name, progress, unavailable }) => ({ bfs, name, progress, unavailable, failed: gaveUp.has(bfs) })));
         // Places that failed are not tried again until the person asks for it.
-        const waiting = found.missing.filter(({ bfs }) => !gaveUp.has(bfs));
+        const waiting = found.missing.filter(({ bfs, unavailable }) => !unavailable && !gaveUp.has(bfs));
         const loaded = await Promise.all(waiting.map((place) => follow(place, signal)));
         waiting.forEach(({ bfs }, i) => { if (!loaded[i]) gaveUp.add(bfs); });
         more = loaded.includes(true) && !signal.aborted;

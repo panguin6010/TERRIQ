@@ -12,8 +12,7 @@ for (const term of process.argv.slice(2)) {
     continue;
   }
   const start = Date.now();
-  await importMunicipality(db, bfs, (progress) => console.log(`${term}: ${Math.round(progress * 100)} %`));
-  const [row] = await db.query("select count(*)::int plots, count(*) filter (where buildings = 0 and footprint < 25)::int empty from plots where bfs = $1", [bfs]);
-  console.log(`${term} (${bfs}) stored in ${Math.round((Date.now() - start) / 1000)} s`, row);
+  const summary = await importMunicipality(db, bfs, (progress) => console.log(`${term}: ${Math.round(progress * 100)} %`));
+  console.log(`${term} (${bfs}) stored in ${Math.round((Date.now() - start) / 1000)} s`, summary);
 }
 await db.close();

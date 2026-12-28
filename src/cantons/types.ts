@@ -1,4 +1,4 @@
-import type { Geometry } from "geojson";
+import type { Geometry, MultiPolygon } from "geojson";
 
 export const CANTON_CODES = [
   "AG", "AI", "AR", "BE", "BL", "BS", "FR", "GE", "GL", "GR", "JU", "LU", "NE",
@@ -53,6 +53,15 @@ export interface MunicipalityContext {
   bbox: [number, number, number, number];
 }
 
+/** One plot of the cadastral survey. `id` starts with the canton's code. */
+export interface CadastralPlot {
+  id: string;
+  egrid: string | null;
+  number: string;
+  /** EPSG:2056 (LV95). */
+  geometry: MultiPolygon;
+}
+
 export interface PlotRef {
   egrid: string | null;
   number: string;
@@ -78,6 +87,8 @@ export interface CantonAdapter {
   code: CantonCode;
   /** The canton's own zoning plan, when it can be read by machine. */
   fetchExactZones?: (municipality: MunicipalityContext) => Promise<ExactZone[]>;
+  /** The canton's own open plots, for cantons missing in the national download (see src/data/plots.ts). */
+  fetchPlots?: (municipality: MunicipalityContext) => Promise<CadastralPlot[]>;
   /**
    * For cantons that only answer for one plot at a time (ÖREB extract as data). Called when a person
    * opens or checks a plot, never in bulk, and the answer is kept. Null when the plot has no building

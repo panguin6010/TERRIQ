@@ -2,8 +2,9 @@ import { after } from "next/server";
 import { z } from "zod";
 import { claimLoad, municipalityStatus } from "@/data/municipalities";
 import { fetchBoundary } from "@/data/geoadmin";
+import { hasPlots } from "@/data/plots";
 import { getDb } from "@/db/client";
-import { handler } from "@/lib/api";
+import { handler, NotFound } from "@/lib/api";
 
 export const maxDuration = 300;
 type Context = { params: Promise<{ bfs: string }> };
@@ -15,6 +16,7 @@ export const GET = handler<Context>(async (_request, context) => municipalitySta
 export const POST = handler<Context>(async (_request, context) => {
   const bfs = await readBfs(context);
   const { name, canton } = await fetchBoundary(bfs);
+  if (!hasPlots(canton)) throw new NotFound();
   const db = await getDb();
   const load = await claimLoad(db, bfs, name, canton);
   if (load) after(load);
