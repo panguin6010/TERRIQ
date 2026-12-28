@@ -45,3 +45,27 @@ it("AG finds known plots of Zofingen in their zone, once", async () => {
 
 it("AG has no exact zones for other municipalities", async () =>
   expect(await ag.fetchExactZones!({ bfs: 4001, name: "Aarau", bbox: [0, 0, 0, 0] })).toEqual([]));
+
+it("AG gives plausible figures from every building code", () => {
+  for (const { name, zones, source } of Object.values(ag.rules)) {
+    expect(new Set(zones.map(({ code }) => code)).size, name).toBe(zones.length);
+    expect(source.inForceSince).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    for (const { code, floors, azMin, azHousingMax, azMax, heightMax } of zones) {
+      const where = `${name} ${code}`;
+      expect(floors ?? 1, where).toSatisfy((n: number) => n >= 1 && n <= 8);
+      expect([azMin ?? 0.2, azHousingMax ?? azMin ?? 0.2, azMax ?? 2.5], where).toSatisfy(([a, b, c]: number[]) => 0.2 <= a! && a! <= b! && b! <= c! && c! <= 2.5);
+      expect(heightMax ?? 10, where).toSatisfy((n: number) => n >= 7 && n <= 30);
+    }
+  }
+});
+
+it("AG reads housing caps, lowest figures, heights and the codes of merged municipalities", () => {
+  const zone = (bfs: number, code: string) => ag.rules[bfs]!.zones.find((entry) => entry.code === code);
+  expect(zone(4001, "WO3")).toMatchObject({ name: "Wohnen 3", use: "residential", floors: 3, azMax: 0.75 });
+  expect(zone(4276, "Z")).toMatchObject({ use: "centre", floors: null, azMin: 0.55, azHousingMax: 0.75, azMax: 1, heightMax: 13.5 });
+  expect(zone(4021, "W2 (Turgi)")).toMatchObject({ name: "Wohnzone W2 (Turgi)", floors: 2, azMax: 0.55 });
+  expect(zone(4258, "WC")).toMatchObject({ use: "residential", floors: 4, azMax: 0.8 });
+  expect(zone(4001, "ZE5")).toMatchObject({ name: "Zentrum 5", floors: 5, azMax: null });
+  expect(zone(4040, "A1")).toMatchObject({ name: "Arbeitsplatzzone 1", floors: null, bmzMax: 7 });
+  expect(zone(4045, "A2")).toMatchObject({ use: "work", azMax: null, bmzMax: 8 });
+});
