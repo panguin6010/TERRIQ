@@ -1,3 +1,4 @@
+import { cantons, isCantonCode } from "@/cantons";
 import type { Database } from "@/db/client";
 import { importMunicipality } from "./import";
 
@@ -25,4 +26,19 @@ export async function claimLoad(db: Database, bfs: number, name: string, canton:
       console.error(`Loading municipality ${bfs} failed`, error); // The row already carries the error.
     }
   };
+}
+
+const MAX_AGE = 90 * 86_400_000;
+
+/** Old data, or data from before a release that may read this canton's zoning plan better. */
+export function isOutdated(row: { canton: string; loaded_at: string }, released = process.env.RELEASED_AT ?? "", now = Date.now()): boolean {
+  const loaded = Date.parse(row.loaded_at);
+  const readsPlan = isCantonCode(row.canton) && Boolean(cantons[row.canton].fetchExactZones);
+  return now - loaded > MAX_AGE || (readsPlan && loaded < Date.parse(released));
+}
+
+/** Loads outdated municipalities again behind a search. Until that is done, the search keeps using what is there. */
+export async function refresh(db: Database, bfs: number[]): Promise<void> {
+  const rows = await db.call<{ bfs: number; name: string; canton: string; loaded_at: string }[]>("used", { bfs });
+  for (const row of rows.filter((candidate) => isOutdated(candidate)).slice(0, 3)) await (await claimLoad(db, row.bfs, row.name, row.canton))?.();
 }

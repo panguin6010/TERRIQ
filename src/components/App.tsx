@@ -38,6 +38,13 @@ export function App() {
   const filtersOpen = showFilters ?? !phone;
   const started = filters !== null || tab === "shortlist" || search.busy;
 
+  // Text typed before the page was ready is in the field, but React does not know it yet.
+  const field = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+     
+    if (field.current?.value) setText(field.current.value);
+  }, []);
+
   useEffect(() => {
     api.shortlist().then(({ entries: saved }) => setEntries(saved), console.error);
   }, []);
@@ -109,7 +116,7 @@ export function App() {
   const searchForm = (
     <form ref={started ? undefined : heroForm} className={`search-form ${started ? "" : "glass"}`} onSubmit={submit} role="search">
       <Icon name="search" size={started ? 18 : 22} />
-      <input value={text} onChange={(event) => setText(event.target.value)} placeholder={t.searchPlaceholder} aria-label={t.searchLabel} autoFocus={!started} enterKeyHint="search" />
+      <input ref={field} value={text} onChange={(event) => setText(event.target.value)} placeholder={t.searchPlaceholder} aria-label={t.searchLabel} autoFocus={!started} enterKeyHint="search" />
       <button className="button primary" disabled={!text.trim()}>{t.search}</button>
     </form>
   );
