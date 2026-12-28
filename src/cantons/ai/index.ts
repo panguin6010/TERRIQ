@@ -1,10 +1,15 @@
+import { oerebLookup } from "../shared/oereb";
 import type { CantonAdapter } from "../types";
+import { rules } from "./rules";
+import { readZone } from "./zones";
 
-// National data only so far. See docs/adding-a-canton.md for how to add exact zones and rules.
+const SERVICE = "https://oereb.ai.ch/ktai/wsgi/oereb";
+
 const canton: CantonAdapter = {
   code: "AI",
-  rules: {},
-  restrictionsUrl: "https://oereb.ai.ch/ktai/wsgi/oereb/extract/pdf/",
+  lookupZone: oerebLookup(SERVICE, readZone),
+  rules,
+  restrictionsUrl: `${SERVICE}/extract/pdf/`,
   owner: { url: () => "https://www.geoportal.ch/ktai/map/40", dailyLimit: null },
 };
 export default canton;
