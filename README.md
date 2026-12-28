@@ -33,7 +33,7 @@ The first search in a municipality loads it from the official services, which ta
 
 ## Database
 
-All storage is in `supabase/migrations`. Supabase applies new files there when they reach `main`, so never change a file that is already merged; add another one. The tables are in the schema `terriq`, which the web API does not show. The server calls the functions `public.terriq_*`, and only the secret key may run them. Keep it that way for new functions: the last block of the first migration shows how.
+All storage is in `supabase/migrations`. Supabase applies new files there when they reach `main`, so never change a file that is already merged; add another one, with a version number that no other file has. The tables are in the schema `terriq`, which the web API does not show. The server calls the functions `public.terriq_*`, and only the secret key may run them. Keep it that way for new functions: the last block of the first migration shows how.
 
 ## Sources
 

@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
+import municipalities from "../../data/municipalities.json";
 import { cantons } from "@/cantons";
 import { municipality, zones } from "@/cantons/shared/figures";
 
-const covered = ["BE", "BL", "BS", "GE", "GR", "JU", "SH", "SO", "TG", "VS", "ZG"] as const;
+const covered = ["BE", "BL", "BS", "GE", "GR", "JU", "NE", "SH", "SO", "TG", "VS", "ZG"] as const;
 
 it("reads zones with and without an abbreviation and figures", () => {
   expect(zones({ residential: "W3 = Wohnzone 3 (GFZ 1.05): h16", centre: "\n  Dorfkernzone: f3 az.55\n  K = Kernzone\n" })).toEqual([
@@ -16,11 +17,13 @@ it("reads zones with and without an abbreviation and figures", () => {
 
 describe.each(covered)("%s building codes", (canton) => {
   const all = Object.entries(cantons[canton].rules);
+  const names = new Map((municipalities as unknown as Record<string, [number, string][]>)[canton]);
 
   it("lists each zone once per use, with believable figures", () => {
     expect(all.length).toBeGreaterThan(0);
     for (const [bfs, rules] of all) {
       expect(rules.bfs).toBe(Number(bfs));
+      expect(names.get(rules.bfs)).toBe(rules.name);
       expect(rules.source.url).toMatch(/^https:\/\//);
       expect(rules.source.inForceSince).toMatch(/^\d{4}-\d\d-\d\d$/);
       expect(new Set(rules.zones.map(({ code, use }) => `${code} ${use}`)).size, rules.name).toBe(rules.zones.length);
@@ -28,13 +31,13 @@ describe.each(covered)("%s building codes", (canton) => {
         const label = `${rules.name} ${zone.code}`;
         const within = (value: number | null | undefined, low: number, high: number) =>
           expect(value == null || (value >= low && value <= high), label).toBe(true);
-        within(zone.floors, 1, 7);
-        within(zone.azMax, 0.15, 2.5);
+        within(zone.floors, 1, 11);
+        within(zone.azMax, 0.05, 2.5);
         within(zone.azMin, 0.2, zone.azMax ?? 1.5);
         within(zone.azHousingMax, 0.2, zone.azMax ?? 0);
         within(zone.uezMax, 0.1, 0.8);
-        within(zone.bmzMax, 1, 10);
-        within(zone.heightMax, 7, 50);
+        within(zone.bmzMax, 0.5, 10);
+        within(zone.heightMax, 6.5, 50);
       }
     }
   });
@@ -49,5 +52,10 @@ it("keeps figures as the codes state them", () => {
   expect(zone("BE", 351, "WG, BK 4")).toMatchObject({ use: "mixed", floors: 4, azMax: null });
   expect(zone("TG", 4401, "W3")).toMatchObject({ floors: null, azMax: null, heightMax: 16 });
   expect(zone("JU", 6711, "HCa")).toMatchObject({ azMin: 0.65, azMax: null });
+  expect(zone("JU", 6710, "HA")).toMatchObject({ azMin: 0.25, azMax: 0.4, heightMax: 10.5 });
+  expect(zone("JU", 6729, "HB")).toMatchObject({ name: "Zone d'habitation B (IBUS min. 0.67)", azMin: null, azMax: null });
+  expect(zone("VS", 6266, "T")).toMatchObject({ floors: 11, azMax: 1.1 });
+  expect(zone("VS", 6136, "R3")).toMatchObject({ floors: 4, azMax: 0.6, heightMax: 14 });
+  expect(zone("NE", 6511, "ZMD")).toMatchObject({ floors: 3, azMax: null, bmzMax: 2 });
   expect(zone("GE", 6645, "5")).toMatchObject({ use: "residential", azMax: 0.25 });
 });

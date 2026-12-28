@@ -98,4 +98,19 @@ export const rules = byNumber([
       ArbZ1 = Arbeitszone 1
       ArbZ2 = Arbeitszone 2`,
   }),
+  municipality(321, "Aarwangen", "Baureglement der Einwohnergemeinde Aarwangen, Art. 212",
+    "https://www.aarwangen.ch/_doc/4994764", "2024-01-12", {
+    residential: `
+      W1 = Wohnzone W1: f2
+      W2 = Wohnzone W2: f2
+      W3 = Wohnzone W3: f3`,
+    mixed: `
+      ME = Mischzone ME (nach Bestand)
+      M2 = Mischzone M2: f2
+      M3 = Mischzone M3: f3`,
+    centre: "MK = Mischzone Kern: f3",
+    work: `
+      AG = Arbeitszone Gewerbe: f3
+      AI = Arbeitszone Industrie`,
+  }),
 ]);
