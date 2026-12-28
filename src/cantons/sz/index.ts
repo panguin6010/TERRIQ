@@ -1,9 +1,12 @@
 import type { CantonAdapter } from "../types";
+import { municipalities } from "./rules";
+import { fetchSchwyzZones } from "./zones";
 
-// National data only so far. See docs/adding-a-canton.md for how to add exact zones and rules.
 const canton: CantonAdapter = {
   code: "SZ",
-  rules: {},
+  fetchExactZones: fetchSchwyzZones,
+  rules: Object.fromEntries(Object.values(municipalities).map((rules) => [rules.bfs, rules])),
+  attribution: "© Kanton Schwyz",
   restrictionsUrl: "https://map.geo.sz.ch/oereb/extract/pdf/",
   owner: { url: () => "https://map.geo.sz.ch/", dailyLimit: null },
 };
