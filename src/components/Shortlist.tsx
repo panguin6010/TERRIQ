@@ -11,7 +11,7 @@ export function Shortlist({ entries, selected, onSelect }: { entries: ShortlistE
       {entries.map((entry) => (
         <li key={entry.plotId}>
           <button type="button" className="plot-row" aria-current={entry.plotId === selected || undefined} onClick={() => onSelect(entry.plotId)}>
-            <span className="plot-row-main"><strong>{t.plot(entry.number)}</strong><span className={`badge status-${entry.status}`}>{t.statuses[entry.status]}</span></span>
+            <span className="plot-row-main"><strong>{entry.number ? t.plot(entry.number) : t.unbuiltArea}</strong><span className={`badge status-${entry.status}`}>{t.statuses[entry.status]}</span></span>
             <span className="plot-row-title">{entry.municipality}{entry.area !== null && <span className="secondary"> · {squareMetres(entry.area)}</span>}</span>
             {entry.ownerName && <span className="secondary caption">{entry.ownerName.replaceAll("\n", ", ")}</span>}
           </button>

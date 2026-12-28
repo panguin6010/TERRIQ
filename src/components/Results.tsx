@@ -28,15 +28,14 @@ export function Results({ filters, answer, loads, notFound, busy, failed, select
   const canton = filters.places.some((place) => place.kind === "canton");
   const loadedInCantons = answer?.covered.filter((row) => filters.places.some((place) => place.kind === "canton" && place.canton === row.canton)).length ?? 0;
   const nationalOnly = answer?.covered.filter((row) => !row.exact && !row.lookup).map((row) => row.name) ?? [];
+  const areas = [...new Set(answer?.covered.filter((row) => row.areas).map((row) => row.canton))];
   const showsPossible = answer?.results.some((plot) => plot.verdict === "possible");
   return (
     <div className="results" aria-busy={busy}>
       {notFound.map((name) => <p key={name} className="note warning">{t.notFound(name)}</p>)}
       {filters.places.length === 0 && <p className="note">{t.noPlace}</p>}
       {failed && <p className="note warning" role="alert">{t.offline} <button type="button" className="link" onClick={onAgain}>{t.retry}</button></p>}
-      {loads.map((load) => load.unavailable ? (
-        <p key={load.bfs} className="note warning" role="status">{t.placeUnavailable(load.name)}</p>
-      ) : load.failed ? (
+      {loads.map((load) => load.failed ? (
         <p key={load.bfs} className="note warning" role="alert">{t.loadFailed(load.name)} <button type="button" className="link" onClick={onAgain}>{t.retry}</button></p>
       ) : (
         <div key={load.bfs} className="loading" role="status">
@@ -55,6 +54,7 @@ export function Results({ filters, answer, loads, notFound, busy, failed, select
               {answer.counts.possible > 0 && <span className="dot possible">{answer.counts.possible} {t.possible}</span>}
             </p>
           </div>
+          {areas.length > 0 && <p className="note">{t.areasOnly(areas.join(", "))}</p>}
           {showsPossible && nationalOnly.length > 0 && <p className="note">{t.nationalOnly(nationalOnly.length > 3 ? `${nationalOnly.slice(0, 3).join(", ")} …` : nationalOnly.join(", "))}</p>}
           {answer.total === 0 && <div className="empty-state"><h3>{t.noResults}</h3><p className="secondary">{t.noResultsHint}</p></div>}
           <ul className="plot-list">
@@ -90,7 +90,7 @@ function PlotRow({ plot, selected, hovered, saved, onSelect, onHover }: { plot: 
           <span className={`badge ${plot.verdict}`}>{t[plot.verdict]}</span>
           {saved && <span className="saved-mark" title={t.saved}><Icon name="bookmark" size={14} filled /><span className="visually-hidden">{t.saved}</span></span>}
         </span>
-        <span className="plot-row-title">{plot.address ? plot.address.split(",")[0] : t.plot(plot.number)}<span className="secondary"> · {plot.municipality}</span></span>
+        <span className="plot-row-title">{plot.address ? plot.address.split(",")[0] : plot.number ? t.plot(plot.number) : t.unbuiltArea}<span className="secondary"> · {plot.municipality}</span></span>
         <span className="secondary caption">{[zoneNames(plot.zone.options), az && `${t.az} ${az}`, t[plot.development]].filter(Boolean).join(" · ")}</span>
       </button>
     </li>

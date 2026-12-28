@@ -4,6 +4,7 @@ import { chunks } from "@/data/import";
 import { unpackZones } from "@/data/national-zones";
 import { toPlots } from "@/data/plots";
 import { readDbf, readPolygons } from "@/data/shapefile";
+import { isArea, toAreas } from "@/data/unbuilt";
 import { connectSupabase } from "@/db/client";
 
 function dbf(names: string[], rows: string[][]): Buffer {
@@ -67,6 +68,12 @@ it("unpacks the national zones around a municipality", () => {
   expect(unpackZones(packed, [2599990, 1199990, 2600005, 1200005])).toEqual([
     { id: "7-0", code: "11", name: "Wohnzonen", use: "residential", geometry: { type: "Polygon", coordinates: [[[2600000, 1200000], [2600010, 1200000], [2600010, 1200010], [2600000, 1200000]]] } },
   ]);
+});
+
+it("turns unbuilt areas into plots without a number", () => {
+  const [area] = toAreas("LU", [[7, 11, [[26000000, 12000000, 100, 0, 0, 100, -100, -100]]]], [2599990, 1199990, 2600005, 1200005]);
+  expect(area).toMatchObject({ id: "LU-U7-0", egrid: null, number: "" });
+  expect([isArea(area!.id), isArea("UR-CH1"), isArea("UR-UR01-5")]).toEqual([true, false, false]);
 });
 
 it("splits rows by number and by size", () => {

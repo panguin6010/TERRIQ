@@ -23,7 +23,7 @@ interface Props {
 export function Inspector({ details, failed, onClose, onRetry, onDetails, onEntry, onZoneChange }: Props) {
   const { t } = useLanguage();
   return (
-    <aside className="glass inspector" aria-label={details ? t.plot(details.plot.number) : undefined}>
+    <aside className="glass inspector" aria-label={details ? (details.plot.number ? t.plot(details.plot.number) : t.unbuiltArea) : undefined}>
       <button type="button" className="icon-button close" aria-label={t.close} title={t.close} onClick={onClose}><Icon name="close" /></button>
       {failed && !details && <p className="note warning" role="alert">{t.offline} <button type="button" className="link" onClick={onRetry}>{t.retry}</button></p>}
       {!failed && !details && <div className="skeleton" aria-busy />}
@@ -57,7 +57,7 @@ function Body({ details, onDetails, onEntry, onZoneChange }: { details: PlotDeta
   return (
     <>
       <header className="inspector-head">
-        <p className="secondary">{plot.municipality} {plot.canton} · {t.plot(plot.number)}</p>
+        <p className="secondary">{plot.municipality} {plot.canton} · {plot.number ? t.plot(plot.number) : t.unbuiltArea}</p>
         <h2>{squareMetres(plot.buildableArea)}</h2>
         <p>{plot.address ?? " "}</p>
         <p className="badges"><span className="badge neutral">{t[plot.development]}</span>{plot.zone.certainty !== "exact" && plot.zone.certainty !== "confirmed" && <span className="badge possible">{t.possible}</span>}</p>
@@ -66,6 +66,7 @@ function Body({ details, onDetails, onEntry, onZoneChange }: { details: PlotDeta
         <Icon name="bookmark" filled={Boolean(entry)} /> {entry ? t.saved : t.save}
       </button>
       {saveFailed && <p className="error" role="alert">{t.saveFailed}</p>}
+      {plot.isArea && <p className="note">{t.areaHint(plot.number)}</p>}
       {plot.plannedBuildings > 0 && <p className="note warning">{t.plannedWarning}</p>}
 
       <ZoneSection details={details} onDetails={(next) => { onDetails(next); onZoneChange(); }} />

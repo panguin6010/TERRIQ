@@ -1,5 +1,7 @@
 # Packs the national building zones into data/zones/<canton>.json.gz, for src/data/national-zones.ts.
-# Usage: python3 scripts/pack-zones.py ch.are.bauzonen.gpkg data/zones
+# Usage: python3 scripts/pack-zones.py ch.are.bauzonen.gpkg data/zones ch.are.bauzonen
+# The unbuilt areas for src/data/unbuilt.ts, from https://www.kgk-cgc.ch/download_file/1019/239 (same terms):
+#        python3 scripts/pack-zones.py ch.are.bauzonen_unueb.gpkg data/unbuilt Annahme_2 JU,LU,NE,NW,OW,VD
 # Source: https://www.kgk-cgc.ch/download_file/1346/239 (Bauzonen Schweiz 2022, open data with credit)
 import sqlite3,struct,json,gzip,os,collections,sys
 def dp(p,t):  # Douglas-Peucker, iterative
@@ -37,8 +39,8 @@ def geom(b):
     return rd(o)[0]
 c=sqlite3.connect(sys.argv[1]); out=collections.defaultdict(list); v0=v1=0
 names={}
-for g,i,code,name,kt in c.execute('select geom,id,CH_CODE_HN,CH_BEZ_D,KT_KZ from "ch.are.bauzonen"'):
-    if g is None: continue
+for g,i,code,name,kt in c.execute('select geom,id,CH_CODE_HN,CH_BEZ_D,KT_KZ from "%s"' % sys.argv[3]):
+    if g is None or (len(sys.argv)>4 and kt not in sys.argv[4].split(',')): continue
     names[code]=name
     for poly in geom(g):
         rings=[]

@@ -8,7 +8,8 @@ import { fetchFootprints, type Footprint } from "./footprints";
 import { fetchBoundary } from "./geoadmin";
 import { mapLimit } from "./http";
 import { readNationalZones, type NationalZone } from "./national-zones";
-import { fetchPlots, type Plot } from "./plots";
+import { fetchPlots, WITHOUT_PLOTS, type Plot } from "./plots";
+import { readUnbuilt } from "./unbuilt";
 
 /** Plots below this size are left out. No request will ever ask for them. */
 const MIN_AREA = 100;
@@ -55,7 +56,7 @@ async function readMunicipality(bfs: number, name: string, canton: string, { box
     readNationalZones(canton, box),
     adapter?.fetchExactZones ? exactZonesOrNone(bfs, hasExactZones, () => adapter.fetchExactZones!({ bfs, name, bbox: box })) : null,
     fetchFootprints(wgs),
-    adapter?.fetchPlots ? adapter.fetchPlots({ bfs, name, bbox: box }) : fetchPlots(canton, bfs),
+    adapter?.fetchPlots ? adapter.fetchPlots({ bfs, name, bbox: box }) : WITHOUT_PLOTS.has(canton) ? readUnbuilt(canton, box) : fetchPlots(canton, bfs),
     fetchBuildings(bfs),
   ]);
   return { nationalZones, exactZones, footprints, plots, buildings };
@@ -105,6 +106,7 @@ export async function storeMunicipality(
   await report(0.85);
   // Measured here, because the PostGIS equivalent can run for minutes on long, thin roads.
   await send("import_widths", stored.flat().map(({ id, buildable }) => ({ id, width: usableWidth(buildable) })));
+  await db.call("import_analyze");
   await db.call("import_join", { bfs, existing: REGISTER_EXISTING, planned: REGISTER_PLANNED });
   await report(0.95);
   return db.call<ImportSummary>("import_finish", { bfs });

@@ -144,6 +144,22 @@ it("keeps the shortlist", async () => {
   expect(await getSender(db)).toEqual({ name: "A", address: "B", contact: "C" });
 });
 
+it("fills in the plot number of an unbuilt area", async () => {
+  await db.call("name_plot", { id: "AG-CH1", egrid: "CH1", number: "77" });
+  expect((await getPlot(db, "AG-CH1"))?.plot).toMatchObject({ number: "77", egrid: "CH1", isArea: false });
+});
+
+it("does not wait for another load while preparing", async () => {
+  const other = await sql.connect();
+  try {
+    await other.query("begin; lock table terriq.next_plots in share update exclusive mode");
+    expect(await Promise.race([db.call("import_analyze").then(() => "done"), new Promise((resolve) => setTimeout(resolve, 2000, "waiting"))])).toBe("done");
+  } finally {
+    await other.query("rollback");
+    other.release();
+  }
+});
+
 it("lets only one load of a municipality run at a time", async () => {
   expect(await municipalityStatus(db, 1)).toMatchObject({ status: "none", searchable: false });
   expect(await claimLoad(db, 1, "Test", "AG")).not.toBeNull();
