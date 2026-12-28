@@ -1,7 +1,11 @@
 import { municipality } from "../shared/figures";
 import { byNumber } from "../shared/rules";
 
-/** Monthey and Collombey-Muraz call the AZ "indice u". Monthey limits ridges, not total heights, so those are left out. */
+/**
+ * The French-speaking codes call the AZ "indice u". Where a code allows more with a special plan, the figure without it is given.
+ * Limits on ridges (Monthey) and façades (Sion, Evolène) are not total heights, so those are left out.
+ * Storeys do not count the attic in Troistorrents.
+ */
 export const rules = byNumber([
   municipality(6002, "Brig-Glis", "Bau- und Zonenreglement der Stadtgemeinde Brig-Glis, Art. 58-66",
     "https://www.brig-glis.ch/wp-content/uploads/2022/12/020-bau-und-zonenreglement.pdf", "2007-01-10", {
@@ -70,5 +74,179 @@ export const rules = byNumber([
         Zone industrielle 2 de la raffinerie
         Zone industrielle 3 de la Charbonnière – l'Enclos: h25
         Zone mixte A artisanale et industrielle: h12`,
+    }),
+  municipality(6266, "Sion", "Règlement communal de construction et de zones de Sion, art. 95 (indices sans plan de quartier)",
+    "https://www.sion.ch/_docn/5916016/RCCZ_Sion.pdf", "1989-06-28", {
+      residential: `
+        T = Collectif Tours: f11 az1.1
+        A = Collectif A: f7 az.9
+        B = Collectif B: f4 az.7
+        C = Collectif C: f3 az.5
+        IP = Individuel plaine: f2 az.35 h10
+        IC = Individuel coteau: f2 az.35 h9
+        IS = Individuel coteau sensible: f2 az.35 h7.5`,
+      mixed: `
+        M1 = Mixte 1: f5
+        M2 = Mixte 2: f4 az.7
+        M3 = Mixte 3: f2 az.5
+        M CdG = Mixte Cour de Gare (plan de quartier obligatoire)`,
+      centre: `
+        CH/CV = Vieille ville, villages et hameaux
+        C I = Centre I (4 à 6 étages): f6
+        C II = Centre II (5 à 6 étages): f6
+        C III = Centre III (4 à 5 étages): f5`,
+      work: `
+        I1 = Industriel 1: uz.5
+        I2 = Industriel 2: uz.5
+        I3 = Industriel 3 (plan de quartier obligatoire): uz.7
+        CA = Centres d'achat (plan de quartier obligatoire): f4 uz.5 h12`,
+    }),
+  municipality(6136, "Martigny", "Règlement communal des constructions et des zones de Martigny, annexe 3 (sans l'ancienne commune de Charrat)",
+    "https://www.martigny.ch/files/Tableau-des-zones.pdf", "2013-01-23", {
+      residential: `
+        R4 = Zone habitat collectif A: f7 az.9 h24
+        R3 = Zone habitat collectif B: f4 az.6 h14
+        R2 = Zone habitat individuel: f2 az.4 h9
+        CH = Zone de chalets Chemin-Dessus: f2 az.3 h8`,
+      mixed: `
+        MI = Zone mixte « parc technologique »: f5 az1 h17
+        AC = Zone mixte artisanale et commerciale: uz.5 h11`,
+      centre: `
+        VV = Vieille ville
+        VH = Hameau: f2 h9
+        CC = Centre A (5 à 7 niveaux): f7 h24
+        CD = Centre B: f7 az1.3 h24`,
+      work: `
+        CA = Zone centre d'achat: uz.4 h9
+        AR = Zone artisanale: f3 uz.5 h11
+        IN = Zone industrielle: uz.5 h15`,
+    }),
+  municipality(6023, "Conthey", "Règlement communal des constructions et des zones de Conthey, art. 134",
+    "https://www.conthey.ch/files/Conthey_Reglement_communal_constructions_zones_rccz.pdf", "2019-04-17", {
+      residential: `
+        R7 = Zone résidentielle de forte densité, plaine: f6 az.7 h19
+        R6 = Zone résidentielle de moyenne densité (hauteur 10 m, 13 m en plaine): f3 az.6 h13
+        R5 = Zone résidentielle de moyenne densité, plaine: f3 az.5 h13
+        R4 = Zone résidentielle de faible densité, coteau: f2 az.3 h10
+        R3 = Zone résidentielle de faible densité, plaine: f2 az.3 h10
+        R2 = Zone de chalets: f2 az.2 h7.5`,
+      mixed: `
+        R8 = Zone mixte habitat et commerce: f6 az.8 h19
+        M1 = Zone mixte commerce et artisanat: f2 uz.5 h10`,
+      centre: `
+        VV = Zone vieux village: f3 h13
+        EV = Zone extension village: f3 az.6 h13`,
+      work: `
+        AR = Zone artisanale: uz.4 h10
+        CC = Zone centres d'achat: uz.4 h10
+        ZI = Zone industrielle: uz.4 h12`,
+    }),
+  municipality(6021, "Ardon", "Règlement communal des constructions et des zones d'Ardon, annexe 2",
+    "https://www.ardon.ch/files/N1_RCCZ-2.pdf", "2013-06-05", {
+      residential: `
+        Zone 3 = Zone d'habitations collectives 0.80: f4 az.8 h15.5
+        Zone 4 = Zone d'habitations collectives 0.60: f3 az.6 h13
+        Zone 5 = Zone résidentielle 0.30: f2 az.3 h9`,
+      mixed: "Zone 6 = Zone mixte résidentielle et artisanale: f3 az.6 h12",
+      centre: `
+        Zone 1 = Zone centre du village: f3 h13
+        Zone 2 = Zone extensive du village: f3 h13`,
+      work: "Zone 7 = Zone industrielle: f3 az.8 h12",
+    }),
+  municipality(6037, "Val de Bagnes", "Règlements de zone de Bagnes, art. 97, et de Vollèges, art. 77a (valdebagnes.ch/_doc/3594740)",
+    "https://www.valdebagnes.ch/_doc/3861625", "2002-02-06", {
+      residential: `
+        R1 = Bagnes, zone résidentielle forte densité: min.4 az.6 h13
+        R2 = Bagnes, zone résidentielle moyenne densité: az.4 h12
+        R3 = Bagnes, zone résidentielle faible densité: az.3 h9
+        T2 = Bagnes, zone touristique forte densité: az.6 h12
+        T3 = Bagnes, zone touristique moyenne densité: az.3 h9
+        T4 = Bagnes, zone de chalets faible densité: az.25 h8
+        Vollèges, zone de moyenne densité 1: az.4 h9
+        Vollèges, zone de moyenne densité 2: az.4 h9
+        Vollèges, zone de faible densité 1: az.3 h9
+        Vollèges, zone de faible densité 2: az.3 h8`,
+      mixed: `
+        A1 = Bagnes, zone mixte (habitat 0.2 au plus): az.4 home.2 h9
+        M5 = Bagnes, zone mixte (plan de quartier obligatoire): az.8 h15
+        Vollèges, zone mixte: uz.3 h9
+        Vollèges, zone touristique mixte: az.3 h7.5`,
+      centre: `
+        V1 = Bagnes, zone village: h11
+        V2 = Bagnes, zone extension village: h11
+        V3 = Bagnes, zone hameau: h8
+        T1 = Bagnes, zone touristique centre: az.8 h15
+        Vollèges, zone village et extension: h9`,
+      work: `
+        A2 = Bagnes, zone artisanale: uz.5 h11
+        Vollèges, zone artisanale: uz.4 h9`,
+    }),
+  municipality(6024, "Nendaz", "Règlement relatif à la police des constructions de Nendaz, tableau des zones",
+    "https://nendaz.org/files/Reglement-relatif-a-la-police-des-constructions.pdf", "1981-04-15", {
+      residential: `
+        Zone 3 = Zone d'habitations collectives H80: f6 az.8 h19
+        Zone 4 = Zone d'habitations collectives H50: f4 az.5 h14
+        Zone 5 = Zone d'habitations individuelles A: f3 az.3 h9
+        Zone 6 = Zone d'habitations individuelles B: f2 az.2 h7.5
+        Zone 7 = Zone des mayens C: f2 az.1 h7.5
+        Zone 8 = Zone des mayens D: f2 az.05 h6.5`,
+      mixed: "Zone 9 = Zone mixte artisanat et habitations: az.6",
+      centre: `
+        Zone 1 = Zone des centres villageois H80: f3 h12
+        Zone 2 = Zone extensive des centres villageois: f4 az.6 h13`,
+      work: "Zone 10 = Zone industrielle d'Aproz: h10",
+    }),
+  municipality(6084, "Hérémence", "Règlement communal des constructions et des zones d'Hérémence, tableaux en annexe",
+    "https://www.heremence.ch/data/documents/reglements/RCCZVersion20081998.4.pdf", "2016-06-22", {
+      residential: `
+        Zone résidentielle: h10
+        Zone touristique d'habitation à faible densité A: az.35 h13
+        Zone touristique d'habitation à faible densité B: az.2 h10
+        Zone touristique d'habitation à faible densité C: az.15 h10`,
+      mixed: `
+        Zone mixte artisanale et habitation: h10
+        Zone touristique mixte A: az.8 h18
+        Zone touristique mixte B Les Plans Verneys: az.6
+        Zone touristique mixte C: az.5 h16`,
+      centre: `
+        Zone des villages
+        Zone d'extension des villages: h15
+        Zone mixte destinée à l'extension du village (selon plan spécial)`,
+      work: "Zone mixte artisanale et commerciale",
+      other: "Zone touristique de la Combe",
+    }),
+  municipality(6083, "Evolène", "Règlement communal des constructions et des zones d'Evolène, art. 55",
+    "https://www.commune-evolene.ch/data/documents/administration/technique/RCCZ.pdf", "2009-08-26", {
+      residential: `
+        Zone 3 = Zone d'habitations du village: az.6
+        Zone 4 = Zone d'habitations collectives: az.6
+        Zone 5 = Zone d'habitations individuelles: az.3`,
+      mixed: "Zone 8 = Zone mixte artisanale, commerciale et habitation: az.5",
+      centre: `
+        Zone 1 = Zone du centre des villages
+        Zone 2 = Zone extensive du vieux village: az.8`,
+      work: `
+        Zone 6 = Zone mixte artisanale, d'extraction et de dépôt
+        Zone 7 = Zone artisanale: az.6`,
+    }),
+  municipality(6156, "Troistorrents", "Règlement communal des constructions et des zones de Troistorrents, art. 127 et 136, homologué en octobre 2000",
+    "https://www.troistorrents.ch/data/documents/RCCZ_mj_2026.02.02_compressed.pdf", "2000-10-31", {
+      residential: `
+        Village, zone de moyenne densité: f2 az.4 h11
+        Village, zone de faible densité: f2 az.3 h9
+        Morgins, zone de moyenne densité: f3 az.5 h13
+        Morgins, zone de faible densité: f2 az.3 h9`,
+      mixed: `
+        Village, zone mixte A (moyenne densité et constructions publiques): f2 az.4 h11
+        Village, zone mixte B (moyenne densité et artisanat): f2 az.4 h11
+        Morgins, zone mixte hôtelière et touristique: f4 az.8 h16`,
+      centre: `
+        Village, zone village
+        Village, zone d'extension du village: f3 az.6 h13
+        Village, zone mixte A (village et constructions publiques): f3 h13
+        Village, zone mixte A (extension du village et constructions publiques): f3 az.6 h13
+        Morgins, zone du centre: f3 az.6 h13
+        Morgins, zone d'extension du centre: f5 az.8 h19`,
+      work: "Zone artisanale",
     }),
 ]);
