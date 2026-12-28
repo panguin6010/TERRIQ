@@ -73,6 +73,11 @@ afterAll(async () => {
 });
 
 describe("migrations", () => {
+  it("have a version number each, because Supabase stops at the first double one", async () => {
+    const versions = (await readdir("supabase/migrations")).map((name) => name.split("_")[0]);
+    expect(versions).toEqual([...new Set(versions)]);
+  });
+
   it("open the functions to the secret key only, and the tables to nobody", async () => {
     const { rows } = await sql.query<{ role: string; functions: number; tables: number }>(`
       select role, (select count(*)::int from pg_proc where pronamespace = 'public'::regnamespace and proname like 'terriq%' and has_function_privilege(role, oid, 'execute')) functions,
