@@ -4,7 +4,7 @@ import ag from "@/cantons/ag";
 import { registerMunicipality, storeMunicipality, type MunicipalityData } from "@/data/import";
 import { lookUpZone } from "@/data/lookup";
 import { claimLoad, municipalityStatus } from "@/data/municipalities";
-import { connect, migrate, type Database } from "@/db/client";
+import { connect, connectionOptions, migrate, type Database } from "@/db/client";
 import { getSender, listShortlist, removeShortlistEntry, saveSender, saveShortlistEntry } from "@/db/shortlist";
 import { getOutlines, getPlot, searchPlots } from "@/search/search";
 import { NO_CRITERIA, type Filters } from "@/search/types";
@@ -49,7 +49,22 @@ beforeAll(async () => {
 });
 afterAll(() => db?.close());
 
+describe("connection", () => {
+  it("verifies the certificate of a remote database, whatever the address says", () => {
+    const options = connectionOptions("postgres://a:b@aws-0-eu-central-2.pooler.supabase.com:6543/postgres?sslmode=no-verify&application_name=x");
+    expect(options.connectionString).toBe("postgres://a:b@aws-0-eu-central-2.pooler.supabase.com:6543/postgres?application_name=x");
+    expect(options.ssl).toMatchObject({ rejectUnauthorized: true });
+    expect(connectionOptions("postgres://a:b@127.0.0.1:5432/x").ssl).toBeUndefined();
+  });
+});
+
 describe("schema", () => {
+  it("closes every table to other database roles", async () => {
+    await db.transaction(async (tx) => {
+      const tables = await tx.query<{ name: string }>("select relname as name from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r' and not relrowsecurity and relowner = current_user::regrole");
+      expect(tables.map(({ name }) => name).filter((name) => name !== "spatial_ref_sys")).toEqual([]);
+    });
+  });
   it("does not wait for a running import once it is applied", async () => {
     await db.transaction(async (tx) => {
       await tx.query("lock table zones in row exclusive mode");

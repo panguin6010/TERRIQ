@@ -121,3 +121,15 @@ create table if not exists settings (
   key text primary key,
   value jsonb not null
 );
+
+-- Supabase offers every table of this schema through a public web API. Without a policy, row level security
+-- closes the tables to it. The app connects as their owner and is not affected.
+alter table municipalities enable row level security;
+alter table zones enable row level security;
+alter table plots enable row level security;
+alter table buildings enable row level security;
+alter table footprints enable row level security;
+alter table shortlist enable row level security;
+alter table confirmed_zones enable row level security;
+alter table looked_up_zones enable row level security;
+alter table settings enable row level security;

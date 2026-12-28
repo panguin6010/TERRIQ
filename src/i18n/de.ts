@@ -41,7 +41,6 @@ export const de = {
   openExtract: "Amtlichen Auszug öffnen", chooseZone: "Zone wählen", undoZone: "Bestätigung aufheben",
   uez: "Überbauungsziffer", height: "Gesamthöhe", covered: "Überbaute Fläche", coverable: "Überbaubare Fläche", lookUpZone: "Genaue Zone beim Kanton abfragen", lookingUp: "Zone wird abgefragt",
   lookupFailed: "Der Kanton hat keine Zone geliefert.",
-  checkZones: (n: number) => (n === 1 ? "Zone von 1 Parzelle prüfen" : `Zonen der ersten ${n} Parzellen prüfen`), checkingZones: (done: number, total: number) => `${done} von ${total} geprüft`,
   sharedLand: "Kann gemeinsames Land der Nachbargebäude sein, zum Beispiel ein Hof oder Parkplatz.",
   rules: "Bauordnung", rulesDate: (date: string) => `in Kraft seit ${date}`, document: "Rechtsdokument",
   save: "Merken", saved: "Gemerkt", remove: "Von der Merkliste entfernen",

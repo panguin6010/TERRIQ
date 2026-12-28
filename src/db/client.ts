@@ -1,7 +1,9 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { rootCertificates } from "node:tls";
 import pg from "pg";
+import { SUPABASE_CA } from "./supabase-ca";
 
 export type Row = Record<string, unknown>;
 export interface Queryable {
@@ -13,8 +15,21 @@ export interface Database extends Queryable {
   close(): Promise<void>;
 }
 
-export function connect(connectionString: string): Database {
-  const pool = new pg.Pool({ connectionString, max: 5 });
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
+/**
+ * Every database that is not on this machine is reached over TLS with a verified certificate. The driver would
+ * connect unencrypted when the address says nothing, and an sslmode in the address would replace these settings.
+ */
+export function connectionOptions(address: string): pg.PoolConfig {
+  const url = new URL(address);
+  if (LOCAL_HOSTS.has(url.hostname)) return { connectionString: address };
+  for (const name of [...url.searchParams.keys()]) if (name.startsWith("ssl") || name === "uselibpqcompat") url.searchParams.delete(name);
+  return { connectionString: url.toString(), ssl: { rejectUnauthorized: true, ca: [...rootCertificates, SUPABASE_CA] } };
+}
+
+export function connect(address: string): Database {
+  const pool = new pg.Pool({ ...connectionOptions(address), max: 5 });
   return {
     query: async <T>(sql: string, params?: unknown[]) => (await pool.query(sql, params)).rows as T[],
     exec: async (sql) => void (await pool.query(sql)),
