@@ -1,10 +1,14 @@
 import type { CantonAdapter } from "../types";
+import { rules } from "./rules";
+import { lookupZone, SERVICE } from "./zones";
 
-// National data only so far. See docs/adding-a-canton.md for how to add exact zones and rules.
+// Exact zones come plot by plot from the ÖREB service. The canton's own map service (WFS) asks for a token, so there is no
+// zone import for whole municipalities.
 const canton: CantonAdapter = {
   code: "VD",
-  rules: {},
-  restrictionsUrl: "https://www.rdppf.vd.ch/ws/RdppfSVC.svc/extract/pdf/",
+  rules,
+  lookupZone,
+  restrictionsUrl: `${SERVICE}/extract/pdf/`,
   owner: { url: () => "https://www.geo.vd.ch/?&mapresources=GEOVD_MENSURATION", dailyLimit: null },
 };
 export default canton;
