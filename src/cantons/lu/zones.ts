@@ -69,20 +69,19 @@ export function toExactZone(properties: LuzernZoneProperties, geometry: Geometry
   // Some municipalities write the abbreviation into the name: "Wohnzone 2a (W2a)".
   const [, plainName, inBrackets] = /^(.*?)\s*\(([A-Z][\w ]{0,5})\)$/.exec(properties.ZONTYP_BEZ) ?? [];
   const name = plainName ?? properties.ZONTYP_BEZ;
-  const total = positive(properties.GESHOE_MAX);
   const facade = positive(properties.FAHOE_MAX);
-  // Under the new law heights replace storeys. The types have no field for them, so the name carries them.
-  const heights = [total && `Gesamthöhe max. ${total} m`, facade && `Fassadenhöhe max. ${facade} m`].filter(Boolean).join(", ");
   const plan = /^[a-z]_([a-z]{4})_zopla\./.exec(properties.FILENAME_ORIGINAL ?? "")?.[1];
   return {
     sourceId: String(properties.OBJECTID),
     code: properties.ZONTYP_ABK || inBrackets || name,
-    name: heights ? `${name} (${heights})` : name,
+    // The types have a field for the total height only, so the name carries the facade height.
+    name: facade ? `${name} (Fassadenhöhe max. ${facade} m)` : name,
     use,
     floors: positive(properties.GESCHOSSZAHL) ?? storeysInName(name, use),
     azMin: null,
     azMax: positive(properties.AZ),
     uezMax: positive(properties.UEZ1_MAX),
+    heightMax: positive(properties.GESHOE_MAX),
     documentUrl: plan ? `${BUILDING_CODES}/${plan}_BZR.pdf` : null,
     inForce: properties.RECHTSTAT === IN_FORCE,
     geometry,

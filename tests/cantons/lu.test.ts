@@ -19,7 +19,7 @@ const emmen: LuzernZoneProperties = {
 describe("Luzern zones", () => {
   it("keeps the coverage ratio apart from the AZ", () =>
     expect(toExactZone(horw, square(0, 0, 1))).toMatchObject({
-      code: "W2d", name: "Wohnzone 2d (Gesamthöhe max. 11 m, Fassadenhöhe max. 6.5 m)", use: "residential", floors: 2,
+      code: "W2d", name: "Wohnzone 2d (Fassadenhöhe max. 6.5 m)", use: "residential", floors: 2, heightMax: 11,
       azMax: null, uezMax: 0.3, inForce: true,
       documentUrl: "https://www.geo.lu.ch/doc/ZONPLANX_COL/ZONPLANX_COL_V3/horw_BZR.pdf",
     }));
