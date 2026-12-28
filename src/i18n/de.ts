@@ -39,7 +39,7 @@ export const de = {
   reserve: "Reserve", width: "Breiteste Stelle",
   checkZone: "Zone bestätigen", checkZoneHint: "Öffne den amtlichen Auszug, lies die Zone ab und wähle sie hier.",
   openExtract: "Amtlichen Auszug öffnen", chooseZone: "Zone wählen", undoZone: "Bestätigung aufheben",
-  uez: "Überbauungsziffer", lookUpZone: "Genaue Zone beim Kanton abfragen", lookingUp: "Zone wird abgefragt",
+  uez: "Überbauungsziffer", height: "Gesamthöhe", covered: "Überbaute Fläche", coverable: "Überbaubare Fläche", lookUpZone: "Genaue Zone beim Kanton abfragen", lookingUp: "Zone wird abgefragt",
   lookupFailed: "Der Kanton hat keine Zone geliefert.",
   checkZones: (n: number) => (n === 1 ? "Zone von 1 Parzelle prüfen" : `Zonen der ersten ${n} Parzellen prüfen`), checkingZones: (done: number, total: number) => `${done} von ${total} geprüft`,
   sharedLand: "Kann gemeinsames Land der Nachbargebäude sein, zum Beispiel ein Hof oder Parkplatz.",

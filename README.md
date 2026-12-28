@@ -34,7 +34,7 @@ The first search in a municipality loads it from the official services, which ta
 
 - **Fits**: the exact zone is known and meets the request. **Check zone**: the exact zone or one of its figures is not known, and the app says which zones are possible.
 - **Empty**: no building in the register, and less than 25 m² of outlines on the map. This can be shared land of the houses next to it.
-- **Underused**: less than half of the allowed floor area exists. Floor area is the footprint times the storeys in the building register, or an estimate from the building's height.
+- **Underused**: less than half of the allowed floor area exists, or of the ground that may be covered where the zone limits coverage instead. Floor area is the footprint times the storeys in the building register, or an estimate from the building's height.
 - Owners are not in the data. Cantons publish them for one plot at a time and limit the number of lookups, so a person looks them up and pastes the result.
 
 Plot sizes, zones and figures come from official sources without guarantee. Only the canton's extract (ÖREB) and the municipality's building code are binding.

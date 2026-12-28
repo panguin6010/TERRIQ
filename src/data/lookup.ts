@@ -13,6 +13,7 @@ export function withRules(zone: PlotZone, rules: MunicipalRules | null): PlotZon
   return {
     ...zone, code: rule.code, use: rule.use, floors: zone.floors ?? rule.floors, azMin: zone.azMin ?? rule.azMin, azMax: zone.azMax ?? rule.azMax,
     azHousingMax: zone.azHousingMax ?? rule.azHousingMax, bmzMax: zone.bmzMax ?? rule.bmzMax, uezMax: zone.uezMax ?? rule.uezMax,
+    heightMax: zone.heightMax ?? rule.heightMax,
   };
 }
 

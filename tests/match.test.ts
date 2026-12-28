@@ -3,7 +3,7 @@ import { judgeDevelopment, judgeZone, looksLikeStreet } from "@/search/match";
 import { NO_CRITERIA, type ZoneInfo, type ZoneOption } from "@/search/types";
 
 const option = (change: Partial<ZoneOption>): ZoneOption => ({
-  code: "W3", name: "Wohnzone 3", use: "residential", floors: 3, azMin: null, azMax: 0.6, azHousingMax: null, bmzMax: null, uezMax: null, ...change,
+  code: "W3", name: "Wohnzone 3", use: "residential", floors: 3, azMin: null, azMax: 0.6, azHousingMax: null, bmzMax: null, uezMax: null, heightMax: null, ...change,
 });
 const zone = (...options: ZoneOption[]): ZoneInfo => ({ certainty: "exact", options, nationalName: null, share: 1, documentUrl: null });
 const wish = { ...NO_CRITERIA, azMin: 0.6, floorsMin: 3 };
@@ -26,12 +26,18 @@ describe("judgeZone", () => {
 describe("judgeDevelopment", () => {
   const plot = { buildings: 1, footprint: 150, buildableArea: 1000, floorArea: 200 };
   it("calls a plot underused below half of what is allowed", () => {
-    expect(judgeDevelopment(plot, [option({})], NO_CRITERIA)).toEqual({ development: "underused", allowedFloorArea: 600 });
+    expect(judgeDevelopment(plot, [option({})], NO_CRITERIA)).toEqual({ development: "underused", allowedFloorArea: 600, allowedFootprint: null });
     expect(judgeDevelopment({ ...plot, floorArea: 320 }, [option({})], NO_CRITERIA).development).toBe("built");
   });
   it("uses the lowest limit when the zone is open", () =>
     expect(judgeDevelopment(plot, [option({}), option({ azMax: 0.3 })], NO_CRITERIA).allowedFloorArea).toBe(300));
   it("ignores sheds", () => expect(judgeDevelopment({ ...plot, buildings: 0, footprint: 12 }, [option({})], NO_CRITERIA).development).toBe("empty"));
+  it("compares covered ground with a coverage limit", () => {
+    const coverage = [option({ azMax: null, uezMax: 0.4 })];
+    expect(judgeDevelopment(plot, coverage, wish)).toEqual({ development: "underused", allowedFloorArea: null, allowedFootprint: 400 });
+    expect(judgeDevelopment({ ...plot, footprint: 210 }, coverage, wish).development).toBe("built");
+    expect(judgeDevelopment({ ...plot, footprint: 0 }, coverage, wish).development).toBe("unknown");
+  });
   it("admits when the reserve is unknown", () => expect(judgeDevelopment(plot, [option({ azMax: null })], NO_CRITERIA).development).toBe("unknown"));
 });
 

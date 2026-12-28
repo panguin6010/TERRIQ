@@ -26,6 +26,8 @@ export interface ZoneRule {
   bmzMax?: number | null;
   /** Überbauungsziffer, the share of the plot that may be covered (0.3, not 30). Not comparable with an AZ. */
   uezMax?: number | null;
+  /** Highest total height (Gesamthöhe) in metres, where the plan limits height instead of storeys. */
+  heightMax?: number | null;
 }
 
 export interface MunicipalRules {
@@ -84,6 +86,8 @@ export interface CantonAdapter {
   lookupZone?: (plot: PlotRef) => Promise<PlotZone | null>;
   /** Building rules read from municipal building codes, keyed by BFS number. */
   rules: Record<number, MunicipalRules>;
+  /** Credit that the canton's terms ask for, e.g. "© Raumdatenpool Kanton Luzern". Shown with every result and plot. */
+  attribution?: string;
   /** Official extract of all public restrictions on a plot (ÖREB, PDF). Takes `?EGRID=`. */
   restrictionsUrl: string;
   /** Official page on which a person can look up the owner of a plot. */

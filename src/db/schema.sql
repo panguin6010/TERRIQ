@@ -30,10 +30,13 @@ create table if not exists zones (
   az_housing_max real,
   bmz_max real,
   uez_max real,
+  height_max real,
   document_url text,
   geom geometry(Geometry, 2056) not null,
   unique (bfs, kind, source_id)
 );
+-- Added later. Databases that already exist get the column here.
+alter table zones add column if not exists height_max real;
 create index if not exists zones_geom on zones using gist (geom);
 
 create table if not exists plots (

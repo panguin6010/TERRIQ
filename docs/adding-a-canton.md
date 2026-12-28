@@ -35,9 +35,12 @@ For `lookupZone`, missing figures are filled from `rules` when the code or the n
 
 - `null` means "not known". Do not use 0, and do not use it for "no limit".
 - `azMax` and `uezMax` are ratios: 40 % is 0.4. `bmzMax` is m³ per m².
+- `heightMax` is the highest total height in metres. Use it when a plan limits height instead of storeys, and leave `floors` empty then.
+- If the zone has no abbreviation, use its name for `code` as well. The app then shows it once.
 - Ausnützungsziffer (`azMax`), Baumassenziffer (`bmzMax`) and Überbauungsziffer (`uezMax`) measure different things. Never convert one into another. Under the newer harmonised rules (IVHB), some cantons use a Geschossflächenziffer, which counts more area than an AZ. Leave `azMax` empty for it and mention it in `name`.
 - `use` decides what a search finds. `residential`, `mixed`, `centre` and `work` count as building land. `public`, `restricted` and `other` never appear in results.
 - Return only zones that are in force.
+- If the terms of use ask for a credit, put it in `attribution`. The app shows it with the results and on each plot.
 
 ## Check it
 

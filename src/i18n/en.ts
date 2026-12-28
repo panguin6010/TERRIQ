@@ -41,7 +41,7 @@ export const en: Texts = {
   reserve: "Reserve", width: "Widest point",
   checkZone: "Confirm the zone", checkZoneHint: "Open the official extract, read the zone and pick it here.",
   openExtract: "Open official extract", chooseZone: "Pick the zone", undoZone: "Undo confirmation",
-  uez: "Site coverage ratio", lookUpZone: "Ask the canton for the exact zone", lookingUp: "Asking for the zone",
+  uez: "Site coverage ratio", height: "Total height", covered: "Covered ground", coverable: "Ground that may be covered", lookUpZone: "Ask the canton for the exact zone", lookingUp: "Asking for the zone",
   lookupFailed: "The canton gave no zone.",
   checkZones: (n) => (n === 1 ? "Check the zone of 1 plot" : `Check the zones of the first ${n} plots`), checkingZones: (done, total) => `${done} of ${total} checked`,
   sharedLand: "May be shared land of the buildings next to it, such as a courtyard or parking.",

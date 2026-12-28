@@ -62,13 +62,19 @@ export function judgeDevelopment(
   plot: { buildings: number; footprint: number; buildableArea: number; floorArea: number | null },
   options: ZoneOption[],
   criteria: Criteria,
-): { development: Development; allowedFloorArea: number | null } {
+): { development: Development; allowedFloorArea: number | null; allowedFootprint: number | null } {
   // With several possible zones, the lowest limit is the safe one.
-  const limits = options.map((option) => option.azMax);
-  const az = limits.length && limits.every((value) => value !== null) ? Math.min(...(limits as number[])) : null;
-  const allowedFloorArea = az === null ? null : Math.round(az * plot.buildableArea);
-  if (plot.buildings === 0 && plot.footprint < EMPTY_FOOTPRINT) return { development: "empty", allowedFloorArea };
+  const allowed = (limits: (number | null)[]) =>
+    limits.length && limits.every((value) => value !== null) ? Math.round(Math.min(...(limits as number[])) * plot.buildableArea) : null;
+  const allowedFloorArea = allowed(options.map((option) => option.azMax));
+  const allowedFootprint = allowed(options.map((option) => option.uezMax));
+  const judged = (development: Development) => ({ development, allowedFloorArea, allowedFootprint });
+  if (plot.buildings === 0 && plot.footprint < EMPTY_FOOTPRINT) return judged("empty");
+  // A coverage limit is compared with covered ground, never turned into a floor area. A register entry
+  // without an outline on the map says nothing about the ground it covers.
+  if (allowedFloorArea === null && allowedFootprint !== null)
+    return judged(plot.footprint < EMPTY_FOOTPRINT ? "unknown" : plot.footprint < allowedFootprint * UNDERUSED_SHARE ? "underused" : "built");
   const target = allowedFloorArea ?? (criteria.azMin === null ? null : criteria.azMin * plot.buildableArea);
-  if (target === null || plot.floorArea === null) return { development: "unknown", allowedFloorArea };
-  return { development: plot.floorArea < target * UNDERUSED_SHARE ? "underused" : "built", allowedFloorArea };
+  if (target === null || plot.floorArea === null) return judged("unknown");
+  return judged(plot.floorArea < target * UNDERUSED_SHARE ? "underused" : "built");
 }
