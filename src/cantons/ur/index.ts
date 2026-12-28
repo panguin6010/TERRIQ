@@ -1,10 +1,16 @@
 import type { CantonAdapter } from "../types";
+import { rules } from "./rules";
 
-// National data only so far. See docs/adding-a-canton.md for how to add exact zones and rules.
+const SERVICE = "https://prozessor-oereb.ur.ch/oereb";
+
+/**
+ * `lookupZone` is off: the extract service's robots.txt disallows automated access (checked 2026-12-29).
+ * `readZone` is ready and tested. With Lisag AG's permission, add: lookupZone: oerebLookup(SERVICE, readZone).
+ */
 const canton: CantonAdapter = {
   code: "UR",
-  rules: {},
-  restrictionsUrl: "https://prozessor-oereb.ur.ch/oereb/extract/pdf/",
+  rules,
+  restrictionsUrl: `${SERVICE}/extract/pdf/`,
   owner: { url: () => "https://geo.ur.ch/?basemap=AVGRAU", dailyLimit: null },
 };
 export default canton;
