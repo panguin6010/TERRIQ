@@ -1,4 +1,4 @@
-import { oerebLookup, type ReadZone } from "../shared/oereb";
+import type { ReadZone } from "../shared/oereb";
 import type { CantonAdapter } from "../types";
 import { rules } from "./rules";
 import { readZone, SERVICE } from "./zones";
@@ -10,9 +10,14 @@ export const readZoneOw: ReadZone = (restriction) => {
   return known ? { ...zone, name: known.name } : zone;
 };
 
+/**
+ * `lookupZone` is off: GIS Daten AG requires permission to use its web services beyond one's own use or commercially
+ * (terms of 2025-01-06, https://www.gis-daten.ch/geodaten/nutzungsbedingungen-fuer-geodaten-und-geodienste/).
+ * `readZoneOw` is ready and tested. With permission, add: lookupZone: oerebLookup(SERVICE, readZoneOw),
+ * and the credit the terms ask for: "Quelle: GIS Daten AG [Datum Datenbezug]".
+ */
 const canton: CantonAdapter = {
   code: "OW",
-  lookupZone: oerebLookup(SERVICE, readZoneOw),
   rules,
   restrictionsUrl: `${SERVICE}/extract/pdf/`,
   owner: { url: () => "https://www.gis-daten.ch/map/plan_fuer_grundbuch_bund_ow", dailyLimit: null },
