@@ -67,7 +67,7 @@ export function Results({ filters, answer, loads, notFound, busy, failed, select
             {answer.leftOut.built > 0 && <p>{t.leftOutBuilt(answer.leftOut.built)}</p>}
             {answer.leftOut.unknown > 0 && <p>{t.leftOutUnknown(answer.leftOut.unknown)}</p>}
             {showsPossible && nationalOnly.length > 0 && <p>{t.nationalOnly(nationalOnly.join(", "))}</p>}
-            <p>{t.source}</p>
+            <p>{t.source} {answer.attributions.join(" ")}</p>
           </div>
         </>
       )}

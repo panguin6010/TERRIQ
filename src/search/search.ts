@@ -6,7 +6,7 @@ import type { Filters, PlotResult, ZoneInfo, ZoneOption } from "./types";
 
 interface ZoneRow {
   id: number; kind: "national" | "exact"; code: string; name: string; use: ZoneUse; floors: number | null;
-  az_min: number | null; az_max: number | null; az_housing_max: number | null; bmz_max: number | null; uez_max: number | null; document_url: string | null;
+  az_min: number | null; az_max: number | null; az_housing_max: number | null; bmz_max: number | null; uez_max: number | null; height_max: number | null; document_url: string | null;
 }
 interface PlotRow {
   id: string; bfs: number; municipality: string; canton: string; egrid: string | null; number: string; address: string | null;
@@ -23,7 +23,7 @@ const PLOT_TABLES = `plots p join municipalities m on m.bfs = p.bfs left join co
 
 const fromRule = (rule: ZoneRule): ZoneOption => ({
   code: rule.code, name: rule.name, use: rule.use, floors: rule.floors, azMin: rule.azMin, azMax: rule.azMax,
-  azHousingMax: rule.azHousingMax ?? null, bmzMax: rule.bmzMax ?? null, uezMax: rule.uezMax ?? null,
+  azHousingMax: rule.azHousingMax ?? null, bmzMax: rule.bmzMax ?? null, uezMax: rule.uezMax ?? null, heightMax: rule.heightMax ?? null,
 });
 const round2 = (value: number | null) => (value === null ? null : Math.round(value * 100) / 100);
 
@@ -44,7 +44,7 @@ export function describeZone(plot: PlotRow, zones: Map<number, ZoneRow>): ZoneIn
       certainty: "exact", nationalName, share: exactMain.share, documentUrl: exact.document_url,
       options: [{
         code: exact.code, name: exact.name, use: exact.use, floors: exact.floors, azMin: round2(exact.az_min),
-        azMax: round2(exact.az_max), azHousingMax: round2(exact.az_housing_max), bmzMax: round2(exact.bmz_max), uezMax: round2(exact.uez_max),
+        azMax: round2(exact.az_max), azHousingMax: round2(exact.az_housing_max), bmzMax: round2(exact.bmz_max), uezMax: round2(exact.uez_max), heightMax: round2(exact.height_max),
       }],
     };
   if (plot.looked_up)
@@ -58,7 +58,7 @@ export function describeZone(plot: PlotRow, zones: Map<number, ZoneRow>): ZoneIn
     documentUrl: candidates.length ? rules!.source.url : null,
     options: candidates.length
       ? candidates.map(fromRule)
-      : [{ code: "", name: nationalMain.name, use: nationalMain.use, floors: null, azMin: null, azMax: null, azHousingMax: null, bmzMax: null, uezMax: null }],
+      : [{ code: "", name: nationalMain.name, use: nationalMain.use, floors: null, azMin: null, azMax: null, azHousingMax: null, bmzMax: null, uezMax: null, heightMax: null }],
   };
 }
 
@@ -83,7 +83,7 @@ function toResult(row: PlotRow, zones: Map<number, ZoneRow>, filters: Filters): 
 
 async function loadZones(db: Queryable, bfs: number[]): Promise<Map<number, ZoneRow>> {
   const rows = await db.query<ZoneRow>(
-    `select id::int, kind, code, name, use, floors, az_min, az_max, az_housing_max, bmz_max, uez_max, document_url from zones where bfs = any($1::int[])`,
+    `select id::int, kind, code, name, use, floors, az_min, az_max, az_housing_max, bmz_max, uez_max, height_max, document_url from zones where bfs = any($1::int[])`,
     [bfs],
   );
   return new Map(rows.map((row) => [row.id, row]));
@@ -98,6 +98,8 @@ export interface SearchAnswer {
   leftOut: { built: number; unknown: number };
   /** Municipalities the answer covers. `lookup`: the canton can name the exact zone plot by plot. */
   covered: { bfs: number; name: string; canton: string; exact: boolean; lookup: boolean }[];
+  /** Credits that cantons ask for. */
+  attributions: string[];
 }
 
 export async function searchPlots(db: Queryable, filters: Filters): Promise<SearchAnswer> {
@@ -126,7 +128,9 @@ export async function searchPlots(db: Queryable, filters: Filters): Promise<Sear
     filters.development === "all" ? plot.development === "empty" || plot.development === "underused" : plot.development === filters.development;
   const results = fitting.filter(wanted).sort(byPromise);
   const count = (test: (plot: PlotResult) => boolean, list = results) => list.filter(test).length;
+  const attributions = [...new Set(covered.flatMap(({ canton }) => (isCantonCode(canton) && cantons[canton].attribution) || []))];
   return {
+    attributions,
     results: results.slice(0, RESULT_LIMIT), total: results.length, covered,
     counts: {
       match: count((p) => p.verdict === "match"), possible: count((p) => p.verdict === "possible"),

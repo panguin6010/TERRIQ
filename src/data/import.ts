@@ -136,16 +136,16 @@ export async function storeMunicipality(db: Database, data: MunicipalityData): P
       })),
       ...(data.exactZones ?? []).map((zone) => ({
         kind: "exact", source_id: zone.sourceId, code: zone.code, name: zone.name, use: zone.use, floors: zone.floors,
-        az_min: zone.azMin, az_max: zone.azMax, az_housing_max: zone.azHousingMax ?? null, bmz_max: zone.bmzMax ?? null, uez_max: zone.uezMax ?? null,
+        az_min: zone.azMin, az_max: zone.azMax, az_housing_max: zone.azHousingMax ?? null, bmz_max: zone.bmzMax ?? null, uez_max: zone.uezMax ?? null, height_max: zone.heightMax ?? null,
         document_url: zone.documentUrl, geometry: zone.geometry,
       })),
     ];
     await insertAll(tx, zones, (json) => [
-      `insert into zones (bfs, kind, source_id, code, name, use, floors, az_min, az_max, az_housing_max, bmz_max, uez_max, document_url, geom)
-       select $1, kind, source_id, code, name, use, floors, az_min, az_max, az_housing_max, bmz_max, uez_max, document_url,
+      `insert into zones (bfs, kind, source_id, code, name, use, floors, az_min, az_max, az_housing_max, bmz_max, uez_max, height_max, document_url, geom)
+       select $1, kind, source_id, code, name, use, floors, az_min, az_max, az_housing_max, bmz_max, uez_max, height_max, document_url,
               st_collectionextract(st_makevalid(st_setsrid(st_geomfromgeojson(geometry::text), 2056)), 3)
        from json_to_recordset($2::json) as r(kind text, source_id text, code text, name text, use text, floors int,
-         az_min real, az_max real, az_housing_max real, bmz_max real, uez_max real, document_url text, geometry json)
+         az_min real, az_max real, az_housing_max real, bmz_max real, uez_max real, height_max real, document_url text, geometry json)
        on conflict do nothing`,
       [bfs, json],
     ]);

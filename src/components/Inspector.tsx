@@ -76,8 +76,10 @@ function Body({ details, onDetails, onEntry, onZoneChange }: { details: PlotDeta
           <Row label={t.buildings}>{plot.buildings || t.noBuildings}</Row>
           {plot.plannedBuildings > 0 && <Row label="">{t.planned(plot.plannedBuildings)}</Row>}
           {plot.development !== "empty" && <Row label={t.existingFloor}>{floorArea ?? t.unknownValue}</Row>}
-          <Row label={t.allowedFloor}>{plot.allowedFloorArea === null ? t.unknownValue : squareMetres(plot.allowedFloorArea)}</Row>
+          {(plot.allowedFloorArea !== null || plot.allowedFootprint === null) && <Row label={t.allowedFloor}>{plot.allowedFloorArea === null ? t.unknownValue : squareMetres(plot.allowedFloorArea)}</Row>}
           {reserve !== null && plot.development !== "empty" && <Row label={t.reserve}>{squareMetres(reserve)}</Row>}
+          {plot.allowedFootprint !== null && <Row label={t.covered}>{squareMetres(plot.footprint)}</Row>}
+          {plot.allowedFootprint !== null && <Row label={t.coverable}>{squareMetres(plot.allowedFootprint)}</Row>}
           <Row label={t.width}>{plot.usableWidth} m</Row>
         </dl>
         {plot.development === "empty" && <p className="secondary caption">{t.sharedLand}</p>}
@@ -134,6 +136,7 @@ function ZoneSection({ details, onDetails }: { details: PlotDetails; onDetails: 
       {details.rulesSource
         ? <p className="caption"><a href={details.rulesSource.url} target="_blank" rel="noreferrer">{t.rules}</a> <span className="secondary">{t.rulesDate(details.rulesSource.inForceSince.split("-").reverse().join("."))}</span></p>
         : zone.documentUrl && <p className="caption"><a href={zone.documentUrl} target="_blank" rel="noreferrer">{t.document}</a></p>}
+      {details.attribution && <p className="secondary caption">{details.attribution}</p>}
     </Section>
   );
 }
@@ -153,7 +156,8 @@ function ZoneFigures({ option, certain }: { option: ZoneOption; certain: boolean
           {(option.azMax !== null || !other) && <Row label={t.az}>{option.azMax === null ? t.unknownValue : azSpan(option, t.azRange)}{option.azHousingMax !== null && <small className="secondary">{t.azHousing(ratio(option.azHousingMax))}</small>}</Row>}
           {option.bmzMax !== null && <Row label={t.bmz}>{ratio(option.bmzMax)}</Row>}
           {option.uezMax !== null && <Row label={t.uez}>{ratio(option.uezMax)}</Row>}
-          <Row label={t.floors}>{option.floors ?? t.unknownValue}</Row>
+          {(option.floors !== null || option.heightMax === null) && <Row label={t.floors}>{option.floors ?? t.unknownValue}</Row>}
+          {option.heightMax !== null && <Row label={t.height}>{option.heightMax} m</Row>}
         </dl>
       )}
     </>

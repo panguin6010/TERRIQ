@@ -49,6 +49,7 @@ export interface ZoneOption {
   azHousingMax: number | null;
   bmzMax: number | null;
   uezMax: number | null;
+  heightMax: number | null;
 }
 
 /** exact = zoning plan, confirmed = checked by the user, candidates = one of several, national = type only. */
@@ -88,4 +89,6 @@ export interface PlotResult {
   floorAreaSource: "register" | "estimate" | null;
   /** Floor area the zone allows on this plot, where the AZ is known. */
   allowedFloorArea: number | null;
+  /** Ground the zone lets buildings cover, where it limits coverage (Überbauungsziffer). */
+  allowedFootprint: number | null;
 }
