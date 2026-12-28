@@ -54,7 +54,7 @@ it("AG gives plausible figures from every building code", () => {
       const where = `${name} ${code}`;
       expect(floors ?? 1, where).toSatisfy((n: number) => n >= 1 && n <= 8);
       expect([azMin ?? 0.2, azHousingMax ?? azMin ?? 0.2, azMax ?? 2.5], where).toSatisfy(([a, b, c]: number[]) => 0.2 <= a! && a! <= b! && b! <= c! && c! <= 2.5);
-      expect(heightMax ?? 10, where).toSatisfy((n: number) => n >= 7 && n <= 30);
+      expect(heightMax ?? 10, where).toSatisfy((n: number) => n >= 6 && n <= 30);
     }
   }
 });

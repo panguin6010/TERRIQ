@@ -2,10 +2,10 @@ import type { MunicipalRules, ZoneRule, ZoneUse } from "../types";
 
 /** What a code's leading letters usually stand for in Aargau. */
 const WORDS: Record<string, [word: string, use: ZoneUse]> = {
-  W: ["Wohnzone", "residential"], E: ["Einfamilienhauszone", "residential"], L: ["Landhauszone", "residential"],
+  W: ["Wohnzone", "residential"], E: ["Einfamilienhauszone", "residential"], EF: ["Einfamilienhauszone", "residential"], L: ["Landhauszone", "residential"],
   WA: ["Wohn- und Arbeitszone", "mixed"], WG: ["Wohn- und Gewerbezone", "mixed"],
   K: ["Kernzone", "centre"], D: ["Dorfzone", "centre"], DK: ["Dorfkernzone", "centre"], Z: ["Zentrumszone", "centre"],
-  A: ["Arbeitszone", "work"], AR: ["Arbeitszone", "work"], G: ["Gewerbezone", "work"], I: ["Industriezone", "work"],
+  A: ["Arbeitszone", "work"], AR: ["Arbeitszone", "work"], G: ["Gewerbezone", "work"], GE: ["Gewerbezone", "work"], I: ["Industriezone", "work"],
 };
 const USES: Record<string, ZoneUse | undefined> = { r: "residential", m: "mixed", c: "centre", w: "work" };
 const ITEM = /^([^:=]+?)(?::([rmcw]))?(?:=(.+?))? (\d|-)(?: (?:(\d*\.\d+)-)?(?:(\d*\.\d+)\/)?(\d*\.\d+)?)?(?: h([\d.]+))?(?: b([\d.]+))?$/;
@@ -19,7 +19,8 @@ const ITEM = /^([^:=]+?)(?::([rmcw]))?(?:=(.+?))? (\d|-)(?: (?:(\d*\.\d+)-)?(?:(
  *   Zones without an abbreviation have their name as code: "Kernzone:c -".
  */
 export function readZones(list: string, former = ""): ZoneRule[] {
-  return list.split(", ").map((item) => {
+  // Empty where only the former municipalities have codes.
+  return (list ? list.split(", ") : []).map((item) => {
     const [, code, use, ownName, floors, least, housing, most, height, bmz] = ITEM.exec(item) ?? [];
     const word = WORDS[/^[A-Z]+/.exec(code ?? "")?.[0] ?? ""];
     const kind = use ? USES[use] : word?.[1];
