@@ -8,12 +8,12 @@ export class UpstreamError extends Error {
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Fetches with a timeout. Retries only failures that can pass: network errors, 429 and 5xx. */
-export async function fetchRetry(url: string | URL, timeoutMs = 25_000, attempts = 3): Promise<Response> {
+export async function fetchRetry(url: string | URL, timeoutMs = 25_000, attempts = 3, headers: Record<string, string> = {}): Promise<Response> {
   const host = new URL(url).host;
   for (let attempt = 1; ; attempt++) {
     let failure: UpstreamError;
     try {
-      const response = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
+      const response = await fetch(url, { headers: { "user-agent": "building-land-search/1.0", ...headers }, signal: AbortSignal.timeout(timeoutMs) });
       if (response.ok) return response;
       failure = new UpstreamError(host, response.status, `HTTP ${response.status}`);
       if (response.status !== 429 && response.status < 500) throw failure;

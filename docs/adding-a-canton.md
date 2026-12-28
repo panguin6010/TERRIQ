@@ -22,6 +22,8 @@ Leave `src/cantons/index.ts` and `src/cantons/types.ts`, `src/data`, `src/db`, `
 
 If a service refuses requests from our servers, do not work around that. Note it in a comment in the canton's `index.ts`.
 
+**Plots.** JU, LU, NE, NW, OW and VD are missing in the national download of plots. If such a canton publishes its plots as open data, add `fetchPlots`. It returns every plot of the municipality with an `id` such as `VD-<EGRID>`.
+
 ## Figures from building codes
 
 Zoning plans often name the zone without its figures. Those are in the municipal building code. Add one file per municipality, `<bfs>-<name>.ts`, and list it under `rules`. Example: `src/cantons/ag/4289-zofingen.ts`.

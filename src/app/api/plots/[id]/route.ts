@@ -4,18 +4,17 @@ import { getDb } from "@/db/client";
 import { getShortlistEntry } from "@/db/shortlist";
 import { lookUpZone } from "@/data/lookup";
 import { handler, NotFound } from "@/lib/api";
-import { getOutlines, getPlot } from "@/search/search";
+import { getOutlines, getPlot, NATIONAL_CREDITS } from "@/search/search";
 
 export const maxDuration = 60;
 type Context = { params: Promise<{ id: string }> };
 
 async function details(id: string) {
   const db = await getDb();
-  const [plot, outline, entry, [point]] = await Promise.all([
-    getPlot(db, id), getOutlines(db, [id]), getShortlistEntry(db, id),
-    db.query<{ e: number; n: number }>("select st_x(center) e, st_y(center) n from plots where id = $1", [id]),
-  ]);
-  if (!plot || !point || !isCantonCode(plot.canton)) throw new NotFound();
+  const [found, outline, entry] = await Promise.all([getPlot(db, id), getOutlines(db, [id]), getShortlistEntry(db, id)]);
+  if (!found) throw new NotFound();
+  const { plot, point } = found;
+  if (!isCantonCode(plot.canton)) throw new NotFound();
   const canton = cantons[plot.canton];
   const rules = municipalRules(plot.canton, plot.bfs);
   return {
@@ -27,7 +26,7 @@ async function details(id: string) {
     zoneChoices: plot.zone.certainty === "exact" ? [] : (rules?.zones ?? []).map(({ code, name }) => ({ code, name })),
     /** The canton can name the exact zone of this one plot, and nobody has asked yet. */
     canLookUpZone: Boolean(canton.lookupZone) && (plot.zone.certainty === "candidates" || plot.zone.certainty === "national"),
-    attribution: canton.attribution ?? null,
+    attribution: [...NATIONAL_CREDITS, ...(canton.attribution ? [canton.attribution] : [])].join(" · "),
     rulesSource: rules?.source ?? null,
   };
 }
@@ -47,16 +46,12 @@ export const PATCH = handler<Context>(async (request, { params }) => {
   const { id } = await params;
   const { confirmedZone } = z.object({ confirmedZone: z.string().max(40).nullable() }).parse(await request.json());
   const db = await getDb();
-  const [plot] = await db.query<{ canton: string; bfs: number }>("select canton, bfs from plots where id = $1", [id]);
-  if (!plot) throw new NotFound();
-  if (confirmedZone === null) await db.query("delete from confirmed_zones where plot_id = $1", [id]);
-  else {
-    const known = municipalRules(plot.canton, plot.bfs)?.zones.map((zone) => zone.code) ?? [];
+  const found = await getPlot(db, id);
+  if (!found) throw new NotFound();
+  if (confirmedZone !== null) {
+    const known = municipalRules(found.plot.canton, found.plot.bfs)?.zones.map((zone) => zone.code) ?? [];
     z.enum(known as [string, ...string[]]).parse(confirmedZone);
-    await db.query(
-      "insert into confirmed_zones (plot_id, code) values ($1, $2) on conflict (plot_id) do update set code = excluded.code, confirmed_at = now()",
-      [id, confirmedZone],
-    );
   }
+  await db.call("confirm_zone", { id, code: confirmedZone });
   return details(id);
 });

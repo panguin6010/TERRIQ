@@ -1,10 +1,12 @@
+import { readdir, readFile } from "node:fs/promises";
 import type { MultiPolygon, Polygon } from "geojson";
+import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import ag from "@/cantons/ag";
-import { registerMunicipality, storeMunicipality, type MunicipalityData } from "@/data/import";
+import { storeMunicipality, type Extent, type MunicipalityData } from "@/data/import";
 import { lookUpZone } from "@/data/lookup";
 import { claimLoad, municipalityStatus } from "@/data/municipalities";
-import { connect, connectionOptions, migrate, type Database } from "@/db/client";
+import { connectLocal, type Database } from "@/db/client";
 import { getSender, listShortlist, removeShortlistEntry, saveSender, saveShortlistEntry } from "@/db/shortlist";
 import { getOutlines, getPlot, searchPlots } from "@/search/search";
 import { NO_CRITERIA, type Filters } from "@/search/types";
@@ -16,61 +18,78 @@ const box = (x: number, y: number, width: number, height: number): Polygon => ({
   type: "Polygon", coordinates: [[[E + x, N + y], [E + x + width, N + y], [E + x + width, N + y + height], [E + x, N + y + height], [E + x, N + y]]],
 });
 const boundary: MultiPolygon = { type: "MultiPolygon", coordinates: [box(-500, -500, 1500, 1500).coordinates] };
-const plot = (number: string, geometry: Polygon) => ({ id: number, geometry, properties: { ak: "AG", number, egris_egrid: `CH${number}` } });
+const plot = (number: string, { coordinates }: Polygon) => ({ id: `AG-CH${number}`, egrid: `CH${number}`, number, geometry: { type: "MultiPolygon" as const, coordinates: [coordinates] } });
 
 const filters: Filters = {
   ...NO_CRITERIA, places: [{ kind: "municipality", bfs: BFS, name: "Zofingen", canton: "AG" }], areaMin: 1500, azMin: 0.6, floorsMin: 3, use: "housing",
 };
 let db: Database;
+/** Direct access, for what the app itself never does. */
+let sql: pg.Pool;
+
+async function migrations(): Promise<string[]> {
+  const names = (await readdir("supabase/migrations")).filter((name) => name.endsWith(".sql")).sort();
+  return Promise.all(names.map((name) => readFile(`supabase/migrations/${name}`, "utf8")));
+}
 
 beforeAll(async () => {
   const url = process.env.TEST_DATABASE_URL ?? "postgres://terriq:terriq@127.0.0.1:5432/terriq_test";
   // Everything in this database is thrown away, so never point it at a real one.
   if (!new URL(url).pathname.endsWith("_test")) throw new Error("The test database's name must end in _test.");
-  db = connect(url);
-  await db.exec("drop schema public cascade; create schema public");
-  // Several servers meet the empty database at once, as on the first visits to a new installation.
-  const servers = Array.from({ length: 4 }, () => connect(url));
-  await Promise.all(servers.map(migrate));
-  await Promise.all(servers.map((server) => server.close()));
-  const [house] = await db.query<{ geometry: string }>("select st_asgeojson(st_transform(st_setsrid(st_geomfromgeojson($1), 2056), 4326)) geometry", [JSON.stringify(box(110, 10, 12, 10))]);
-  const data = {
-    bfs: BFS, name: "Zofingen", canton: "AG", boundary, exactZones: null,
-    nationalZones: [{ id: 1, geometry: box(0, 0, 400, 300), properties: { bfs_no: BFS, ch_code_hn: "11", ch_bez_d: "Wohnzonen" } }],
+  sql = new pg.Pool({ connectionString: url, max: 1 });
+  await sql.query("drop schema public cascade; create schema public; drop schema if exists terriq cascade; drop schema if exists extensions cascade");
+  // Supabase brings these roles along.
+  await sql.query(`do $$ declare r text; begin foreach r in array array['anon', 'authenticated', 'service_role'] loop
+    if not exists (select from pg_roles where rolname = r) then execute format('create role %I', r); end if; end loop; end $$`);
+  for (const file of (await migrations())) await sql.query(file);
+  db = await connectLocal(url);
+
+  const { rows: [house] } = await sql.query<{ geometry: string }>("select extensions.st_asgeojson(extensions.st_transform(extensions.st_setsrid(extensions.st_geomfromgeojson($1::text), 2056), 4326)) geometry", [JSON.stringify(box(110, 10, 12, 10))]);
+  const data: MunicipalityData = {
+    exactZones: null,
+    nationalZones: [
+      { id: "1", geometry: box(0, 0, 400, 300), code: "11", name: "Wohnzonen", use: "residential" },
+      { id: "2", geometry: box(5000, 5000, 10, 10), code: "11", name: "Wohnzonen", use: "residential" },
+    ],
     plots: [plot("1", box(0, 0, 50, 40)), plot("2", box(100, 0, 60, 40)), plot("3", box(0, 100, 400, 6)), plot("4", box(200, 0, 40, 40)), plot("5", box(600, 600, 60, 60))],
     buildings: [
-      { id: 9, geometry: null, properties: { egid: "900", egrid: "CH2", gstat: 1004, garea: 120, gastw: 2, gbauj: 1960, gkode: E + 115, gkodn: N + 15, strname_deinr: "Weg 1", plz_plz6: "4800/00", dplzname: "Zofingen" } },
-      { id: 10, geometry: null, properties: { egid: "901", egrid: "CH4", gstat: 1004, garea: 400, gastw: 4, gbauj: 2010, gkode: E + 220, gkodn: N + 20, strname_deinr: "Weg 2", plz_plz6: "4800/00", dplzname: "Zofingen" } },
+      { egid: "900", status: 1004, footprint: 120, floors: 2, year: 1960, e: E + 115, n: N + 15, address: "Weg 1, 4800 Zofingen" },
+      { egid: "901", status: 1004, footprint: 400, floors: 4, year: 2010, e: E + 220, n: N + 20, address: "Weg 2, 4800 Zofingen" },
     ],
     footprints: [{ height: 6, geometry: JSON.parse(house!.geometry) }],
-  } as unknown as MunicipalityData;
-  await registerMunicipality(db, data);
-  await storeMunicipality(db, data);
+  };
+  // Twice, because loading a municipality again must replace it.
+  for (let round = 0; round < 2; round++) {
+    const extent = await db.call<Extent>("import_start", { bfs: BFS, name: "Zofingen", canton: "AG", boundary });
+    expect(extent).toMatchObject({ box: [E - 500, N - 500, E + 1000, N + 1000], hasExactZones: false });
+    expect(await storeMunicipality(db, BFS, "AG", data)).toEqual({ plots: 4, empty: 2 });
+  }
 });
-afterAll(() => db?.close());
-
-describe("connection", () => {
-  it("verifies the certificate of a remote database, whatever the address says", () => {
-    const options = connectionOptions("postgres://a:b@aws-0-eu-central-2.pooler.supabase.com:6543/postgres?sslmode=no-verify&application_name=x");
-    expect(options.connectionString).toBe("postgres://a:b@aws-0-eu-central-2.pooler.supabase.com:6543/postgres?application_name=x");
-    expect(options.ssl).toMatchObject({ rejectUnauthorized: true });
-    expect(connectionOptions("postgres://a:b@127.0.0.1:5432/x").ssl).toBeUndefined();
-  });
+afterAll(async () => {
+  await db?.close();
+  await sql?.end();
 });
 
-describe("schema", () => {
-  it("closes every table to other database roles", async () => {
-    await db.transaction(async (tx) => {
-      const tables = await tx.query<{ name: string }>("select relname as name from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r' and not relrowsecurity and relowner = current_user::regrole");
-      expect(tables.map(({ name }) => name).filter((name) => name !== "spatial_ref_sys")).toEqual([]);
-    });
+describe("migrations", () => {
+  it("open the functions to the secret key only, and the tables to nobody", async () => {
+    const { rows } = await sql.query<{ role: string; functions: number; tables: number }>(`
+      select role, (select count(*)::int from pg_proc where pronamespace = 'public'::regnamespace and proname like 'terriq%' and has_function_privilege(role, oid, 'execute')) functions,
+        (select count(*)::int from pg_class where relnamespace = 'terriq'::regnamespace and relkind in ('r', 'v') and has_table_privilege(role, oid, 'select')) tables
+      from unnest(array['anon', 'authenticated', 'service_role']) role`);
+    expect(rows).toEqual([
+      { role: "anon", functions: 0, tables: 0 }, { role: "authenticated", functions: 0, tables: 0 }, { role: "service_role", functions: expect.any(Number), tables: 0 },
+    ]);
+    expect(rows[2]!.functions).toBeGreaterThan(15);
   });
-  it("does not wait for a running import once it is applied", async () => {
-    await db.transaction(async (tx) => {
-      await tx.query("lock table zones in row exclusive mode");
-      const started = migrate(db).then(() => "ready");
-      expect(await Promise.race([started, new Promise((resolve) => setTimeout(resolve, 2000, "waiting"))])).toBe("ready");
-    });
+  it("refuse a database that holds other tables", async () => {
+    const client = await sql.connect();
+    try {
+      await client.query("begin; create table public.other_app (id int)");
+      await expect(client.query((await migrations())[0]!)).rejects.toThrow("already holds other tables (other_app)");
+    } finally {
+      await client.query("rollback");
+      client.release();
+    }
   });
 });
 
@@ -100,14 +119,14 @@ describe("exact zone of one plot", () => {
     try {
       expect(await lookUpZone(db, "AG-CH1")).toBe(true);
       expect(lookup).toHaveBeenCalledWith(expect.objectContaining({ egrid: "CH1", number: "1", bfs: BFS }));
-      expect((await getPlot(db, "AG-CH1"))?.zone).toMatchObject({ certainty: "exact", share: 0.98, options: [{ code: "W4", floors: 4, azMax: 0.8 }] });
+      expect((await getPlot(db, "AG-CH1"))?.plot.zone).toMatchObject({ certainty: "exact", share: 0.98, options: [{ code: "W4", floors: 4, azMax: 0.8 }] });
       expect((await searchPlots(db, filters)).results.find(({ number }) => number === "1")?.verdict).toBe("match");
-      await db.query("insert into confirmed_zones (plot_id, code) values ('AG-CH1', 'W2')");
+      await db.call("confirm_zone", { id: "AG-CH1", code: "W2" });
       expect((await searchPlots(db, filters)).results.map(({ number }) => number)).toEqual(["2"]);
     } finally {
       delete ag.lookupZone;
-      await db.query("delete from confirmed_zones; ");
-      await db.query("delete from looked_up_zones");
+      await db.call("confirm_zone", { id: "AG-CH1", code: null });
+      await sql.query("delete from terriq.looked_up_zones");
     }
   });
   it("says so when the canton has no such service", async () => expect(await lookUpZone(db, "AG-CH1")).toBe(false));
@@ -130,7 +149,7 @@ it("lets only one load of a municipality run at a time", async () => {
   expect(await claimLoad(db, 1, "Test", "AG")).not.toBeNull();
   expect(await claimLoad(db, 1, "Test", "AG")).toBeNull();
   expect(await municipalityStatus(db, 1)).toMatchObject({ status: "loading", searchable: false });
-  await db.query("update municipalities set started_at = now() - interval '7 minutes' where bfs = 1");
+  await sql.query("update terriq.municipalities set started_at = now() - interval '7 minutes' where bfs = 1");
   expect(await municipalityStatus(db, 1)).toMatchObject({ status: "error" });
   expect(await claimLoad(db, 1, "Test", "AG")).not.toBeNull();
 });

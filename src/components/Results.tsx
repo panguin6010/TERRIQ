@@ -34,7 +34,9 @@ export function Results({ filters, answer, loads, notFound, busy, failed, select
       {notFound.map((name) => <p key={name} className="note warning">{t.notFound(name)}</p>)}
       {filters.places.length === 0 && <p className="note">{t.noPlace}</p>}
       {failed && <p className="note warning" role="alert">{t.offline} <button type="button" className="link" onClick={onAgain}>{t.retry}</button></p>}
-      {loads.map((load) => load.failed ? (
+      {loads.map((load) => load.unavailable ? (
+        <p key={load.bfs} className="note warning" role="status">{t.placeUnavailable(load.name)}</p>
+      ) : load.failed ? (
         <p key={load.bfs} className="note warning" role="alert">{t.loadFailed(load.name)} <button type="button" className="link" onClick={onAgain}>{t.retry}</button></p>
       ) : (
         <div key={load.bfs} className="loading" role="status">
@@ -53,6 +55,7 @@ export function Results({ filters, answer, loads, notFound, busy, failed, select
               {answer.counts.possible > 0 && <span className="dot possible">{answer.counts.possible} {t.possible}</span>}
             </p>
           </div>
+          {showsPossible && nationalOnly.length > 0 && <p className="note">{t.nationalOnly(nationalOnly.length > 3 ? `${nationalOnly.slice(0, 3).join(", ")} …` : nationalOnly.join(", "))}</p>}
           {answer.total === 0 && <div className="empty-state"><h3>{t.noResults}</h3><p className="secondary">{t.noResultsHint}</p></div>}
           <ul className="plot-list">
             {answer.results.map((plot) => (
@@ -63,8 +66,7 @@ export function Results({ filters, answer, loads, notFound, busy, failed, select
             {answer.total > answer.results.length && <p>{t.shown(answer.results.length)}</p>}
             {answer.leftOut.built > 0 && <p>{t.leftOutBuilt(answer.leftOut.built)}</p>}
             {answer.leftOut.unknown > 0 && <p>{t.leftOutUnknown(answer.leftOut.unknown)}</p>}
-            {showsPossible && nationalOnly.length > 0 && <p>{t.nationalOnly(nationalOnly.join(", "))}</p>}
-            <p>{t.source} {answer.attributions.join(" ")}</p>
+            <p>{t.source} {answer.attributions.join(" · ")}</p>
           </div>
         </>
       )}
