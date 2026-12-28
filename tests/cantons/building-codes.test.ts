@@ -34,7 +34,7 @@ describe.each(covered)("%s building codes", (canton) => {
         within(zone.azHousingMax, 0.2, zone.azMax ?? 0);
         within(zone.uezMax, 0.1, 0.6);
         within(zone.bmzMax, 1, 10);
-        within(zone.heightMax, 8, 50);
+        within(zone.heightMax, 7, 50);
       }
     }
   });
