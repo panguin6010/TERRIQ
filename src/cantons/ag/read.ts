@@ -8,12 +8,12 @@ const WORDS: Record<string, [word: string, use: ZoneUse]> = {
   A: ["Arbeitszone", "work"], AR: ["Arbeitszone", "work"], G: ["Gewerbezone", "work"], I: ["Industriezone", "work"],
 };
 const USES: Record<string, ZoneUse | undefined> = { r: "residential", m: "mixed", c: "centre", w: "work" };
-const ITEM = /^([^:=]+?)(?::([rmcw]))?(?:=(.+?))? (\d|-)(?: (?:(\d*\.\d+)-)?(?:(\d*\.\d+)\/)?(\d*\.\d+))?(?: h([\d.]+))?(?: b([\d.]+))?$/;
+const ITEM = /^([^:=]+?)(?::([rmcw]))?(?:=(.+?))? (\d|-)(?: (?:(\d*\.\d+)-)?(?:(\d*\.\d+)\/)?(\d*\.\d+)?)?(?: h([\d.]+))?(?: b([\d.]+))?$/;
 
 /**
  * Reads the building zones of one code from a compact list:
  * - "W2 2 .5" is zone W2 with 2 storeys and an AZ of 0.5 (always with a point); "-" means that no storeys are set.
- * - "WG3 3 .6/.7" caps pure housing at 0.6 and the whole at 0.7. "W3 3 .5-.7" also has a lowest AZ of 0.5.
+ * - "WG3 3 .6/.7" caps pure housing at 0.6 and the whole at 0.7. "W3 3 .5-.7" also has a lowest AZ of 0.5, ".25-" only a lowest one.
  * - "h14" is the highest total height in metres, "b4.5" a Baumassenziffer.
  * - "V:r=Villenzone -" gives the use (residential, mixed, centre, work) and the name where the letters don't say it.
  *   Zones without an abbreviation have their name as code: "Kernzone:c -".
