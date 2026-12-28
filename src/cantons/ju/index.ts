@@ -7,6 +7,6 @@ const canton: CantonAdapter = {
   code: "JU",
   rules,
   restrictionsUrl: "https://geo.jura.ch/crdppf_server/extract/pdf",
-  owner: { url: () => "https://geo.jura.ch/theme/Cadastre", dailyLimit: null },
+  owner: { url: () => "https://geo.jura.ch/theme/Cadastre", dailyLimit: null, check: "unknown" },
 };
 export default canton;

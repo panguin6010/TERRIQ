@@ -12,6 +12,7 @@ const canton: CantonAdapter = {
   lookupZone,
   attribution: "Source: Etat de Fribourg",
   restrictionsUrl: `${SERVICE}/extract/pdf/`,
-  owner: { url: () => "https://map.geo.fr.ch/?dataTheme=Mensuration%20officielle", dailyLimit: null },
+  // RFpublic, linked from https://www.fr.ch/territoire-amenagement-et-constructions/registre-foncier/consultation-en-ligne-du-registre-foncier
+  owner: { url: () => "https://keycloak.fr.ch/rfpublic/", dailyLimit: null, check: "unknown" },
 };
 export default canton;

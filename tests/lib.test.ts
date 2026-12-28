@@ -13,6 +13,11 @@ describe("owners", () => {
   it("reads a company", () => expect(readOwners("Beispiel Immobilien AG, Postfach, 4800 Zofingen")).toEqual([{ name: "Beispiel Immobilien AG", address: "Postfach\n4800 Zofingen" }]));
   it("joins several owners", () =>
     expect(combineOwners(readOwners("Muster, Anna, Seeweg 1, 8000 Zürich\nMuster, Beat, Seeweg 1, 8000 Zürich"))).toEqual({ name: "Anna Muster\nBeat Muster", address: "Seeweg 1\n8000 Zürich" }));
+  it("reads details that stand on several lines", () => {
+    expect(readOwners("Eigentümer:\nMuster Anna\nSeestrasse 1\n8000 Zürich")).toEqual([{ name: "Muster Anna", address: "Seestrasse 1\n8000 Zürich" }]);
+    expect(readOwners("Name: Beispiel AG\nAdresse: Weg 2, 4800 Zofingen\n\nMuster Beat\nPostfach\n3000 Bern")).toEqual([
+      { name: "Beispiel AG", address: "Weg 2\n4800 Zofingen" }, { name: "Muster Beat", address: "Postfach\n3000 Bern" }]);
+  });
   it("ignores other text", () => expect(readOwners("Grundstück 1234, Zofingen")).toEqual([]));
 });
 

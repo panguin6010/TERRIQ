@@ -49,14 +49,31 @@ export async function fetchBoundary(bfs: number): Promise<{ name: string; canton
   };
 }
 
-/** The plot at one point. Only for a single plot that a person opened. */
-export async function fetchPlotAt(e: number, n: number): Promise<{ egrid: string | null; number: string } | null> {
+interface CadastralHit {
+  number: string;
+  egris_egrid: string | null;
+  /** The land register district, such as "LU04GBPER112". */
+  identnd: string | null;
+}
+
+async function identifyPlot(e: number, n: number): Promise<CadastralHit | null> {
   const url = new URL(`${API}/api/MapServer/identify`);
   url.search = new URLSearchParams({
     geometryType: "esriGeometryPoint", geometry: `${e},${n}`, sr: "2056", imageDisplay: "0,0,0", mapExtent: "0,0,0,0", tolerance: "0",
     layers: "all:ch.kantone.cadastralwebmap-farbe", returnGeometry: "false", geometryFormat: "geojson", lang: "de",
   }).toString();
-  const { results } = await fetchJson<{ results: { properties: { number: string; egris_egrid: string | null } }[] }>(url, 8_000);
-  const plot = results[0]?.properties;
+  const { results } = await fetchJson<{ results: { properties: CadastralHit }[] }>(url, 8_000);
+  return results[0]?.properties ?? null;
+}
+
+/** The plot at one point. Only for a single plot that a person opened. */
+export async function fetchPlotAt(e: number, n: number): Promise<{ egrid: string | null; number: string } | null> {
+  const plot = await identifyPlot(e, n);
   return plot ? { egrid: plot.egris_egrid || null, number: plot.number } : null;
+}
+
+/** Number and land register district of the plot at one point. Some owner pages need both. */
+export async function fetchRegister(e: number, n: number): Promise<{ number: string; district: string } | null> {
+  const plot = await identifyPlot(e, n);
+  return plot?.identnd ? { number: plot.number, district: plot.identnd } : null;
 }

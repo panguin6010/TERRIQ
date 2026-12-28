@@ -2,11 +2,10 @@
 import { useState, type ReactNode } from "react";
 import type { PlotDetails } from "@/app/api/plots/[id]/route";
 import { useLanguage } from "@/i18n/context";
-import { combineOwners, readOwners } from "@/lib/owner";
 import { STATUSES, type ShortlistEntry, type ShortlistPatch, type Status } from "@/lib/shortlist";
 import type { ZoneOption } from "@/search/types";
 import { api } from "./client";
-import { LetterDialog } from "./LetterDialog";
+import { OwnerStep } from "./OwnerStep";
 import { Icon, SaveNote, useAutosave } from "./ui";
 import { ratio, squareMetres } from "./zoneText";
 
@@ -86,7 +85,7 @@ function Body({ details, onDetails, onEntry, onZoneChange }: { details: PlotDeta
         {plot.development === "empty" && <p className="secondary caption">{t.sharedLand}</p>}
       </Section>
 
-      <OwnerSection details={details} store={store} />
+      <Section title={t.owner}><OwnerStep details={details} store={store} onDetails={onDetails} onEntry={onEntry} /></Section>
       {entry && <TrackSection entry={entry} store={store} />}
       {worked && <button type="button" className="link danger" onClick={() => void toggle()}>{t.remove}</button>}
     </>
@@ -162,42 +161,6 @@ function ZoneFigures({ option, certain }: { option: ZoneOption; certain: boolean
         </dl>
       )}
     </>
-  );
-}
-
-function OwnerSection({ details, store }: { details: PlotDetails; store: (patch: ShortlistPatch) => Promise<void> }) {
-  const { t } = useLanguage();
-  const { entry } = details;
-  const [owner, setOwner] = useState({ ownerName: entry?.ownerName ?? "", ownerAddress: entry?.ownerAddress ?? "" });
-  const [pasted, setPasted] = useState(false);
-  const [writing, setWriting] = useState(false);
-  const [state, save] = useAutosave(store);
-  const change = (next: typeof owner) => {
-    setOwner(next);
-    save(next);
-  };
-  return (
-    <Section title={t.owner}>
-      {!owner.ownerName && <p className="secondary caption">{t.ownerHint} {details.ownerDailyLimit !== null && t.ownerLimit(details.ownerDailyLimit)}</p>}
-      <a className="button wide" href={details.ownerUrl} target="_blank" rel="noreferrer">{t.ownerOpen} <Icon name="external" size={15} /></a>
-      {!owner.ownerName && (
-        <label className="field"><span>{t.ownerPaste}</span>
-          <textarea rows={2} onChange={(event) => {
-            const found = combineOwners(readOwners(event.target.value));
-            if (!found) return;
-            setPasted(true);
-            change({ ownerName: found.name, ownerAddress: found.address });
-          }} />
-        </label>
-      )}
-      {pasted && <p className="caption" role="status">{t.ownerPasted}</p>}
-      <label className="field"><span>{t.ownerName}</span><textarea rows={owner.ownerName.split("\n").length} value={owner.ownerName} onChange={(event) => change({ ...owner, ownerName: event.target.value })} /></label>
-      <label className="field"><span>{t.ownerAddress}</span><textarea rows={2} value={owner.ownerAddress} onChange={(event) => change({ ...owner, ownerAddress: event.target.value })} /></label>
-      <SaveNote state={state} />
-      <button type="button" className="button wide" disabled={!owner.ownerName} onClick={() => setWriting(true)}><Icon name="letter" /> {t.writeLetter}</button>
-      {!owner.ownerName && <p className="secondary caption">{t.letterNeedsOwner}</p>}
-      {writing && <LetterDialog plot={details.plot} owner={owner} letter={entry?.letter ?? null} store={store} onClose={() => setWriting(false)} />}
-    </Section>
   );
 }
 

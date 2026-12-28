@@ -102,5 +102,34 @@ export interface CantonAdapter {
   /** Official extract of all public restrictions on a plot (ÖREB, PDF). Takes `?EGRID=`. */
   restrictionsUrl: string;
   /** Official page on which a person can look up the owner of a plot. */
-  owner: { url: (plot: PlotRef) => string; dailyLimit: number | null };
+  owner: OwnerLookup;
+}
+
+/** What a person has to do before the canton shows an owner. `offline`: no public online lookup is known. */
+export type OwnerCheck = "none" | "captcha" | "sms" | "account" | "unknown" | "offline";
+
+export interface OwnerAnswer {
+  owners: { name: string; address: string }[];
+  /** Lookups that the canton still allows today, when it says so. */
+  left: number | null;
+}
+
+/**
+ * Owners are public for one plot at a time, and cantons must prevent serial lookups (Art. 27 GBV). So the app only acts
+ * when a person clicks, counts the lookups of the day, and never answers a captcha or a code itself.
+ */
+export interface OwnerLookup {
+  /** Without a server request. Opens as close to the plot as the canton's page allows. */
+  url: (plot: PlotRef) => string;
+  /** A closer page that takes one more question to find. Asked after the click. Null falls back to `url`. */
+  findUrl?: (plot: PlotRef) => Promise<string | null>;
+  /** Lookups per person and day. Only a figure that the canton publishes, otherwise null. */
+  dailyLimit: number | null;
+  check: OwnerCheck;
+  /** For a canton with a form that needs no captcha: the person's own number and code, passed on from the app. */
+  inApp?: {
+    termsUrl: string;
+    sendCode: (phone: string) => Promise<void>;
+    ask: (plot: PlotRef, phone: string, code: string) => Promise<OwnerAnswer>;
+  };
 }

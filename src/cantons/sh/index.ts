@@ -7,6 +7,6 @@ const canton: CantonAdapter = {
   code: "SH",
   rules,
   restrictionsUrl: "https://oereb.geo.sh.ch/extract/pdf/",
-  owner: { url: () => "https://map.geo.sh.ch", dailyLimit: null },
+  owner: { url: ({ e, n }) => `https://map.geo.sh.ch/geoportal/?center=${Math.round(e)},${Math.round(n)}&scale=1000`, dailyLimit: null, check: "unknown" },
 };
 export default canton;

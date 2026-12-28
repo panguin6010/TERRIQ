@@ -7,6 +7,6 @@ const canton: CantonAdapter = {
   code: "BL",
   rules,
   restrictionsUrl: "https://oereb.geo.bl.ch/extract/pdf/",
-  owner: { url: () => "https://geoview.bl.ch/", dailyLimit: null },
+  owner: { url: () => "https://geoview.bl.ch/", dailyLimit: null, check: "unknown" },
 };
 export default canton;

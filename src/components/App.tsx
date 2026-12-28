@@ -67,6 +67,10 @@ export function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, [select]);
 
+  // An answer can arrive after the person moved on to another plot. Shortlist entries only change through onEntry.
+  const onDetails = useCallback((next: PlotDetails) => {
+    setDetails((known) => (known?.plot.id === next.plot.id ? { ...next, entry: known.entry } : known));
+  }, []);
   const onEntry = useCallback((id: string, entry: ShortlistEntry | null) => {
     setDetails((known) => (known?.plot.id === id ? { ...known, entry } : known));
     setEntries((all) => {
@@ -160,7 +164,7 @@ export function App() {
       )}
       {open && (
         <Inspector details={details?.plot.id === selected ? details : null} failed={detailsFailed} onClose={() => select(null)}
-          onRetry={() => { setDetailsFailed(false); setAttempt(attempt + 1); }} onDetails={setDetails} onEntry={onEntry} onZoneChange={search.again} />
+          onRetry={() => { setDetailsFailed(false); setAttempt(attempt + 1); }} onDetails={onDetails} onEntry={onEntry} onZoneChange={search.again} />
       )}
     </main>
   );

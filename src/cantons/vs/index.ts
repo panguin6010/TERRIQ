@@ -7,6 +7,7 @@ const canton: CantonAdapter = {
   code: "VS",
   rules,
   restrictionsUrl: "https://rdppf.apps.vs.ch/extract/pdf/",
-  owner: { url: () => "https://sitonline.vs.ch/urbanisation/mo/#/?lang=fr", dailyLimit: null },
+  // 10 lookups per person and day, after registering. The page links the lookup and lists the municipalities it covers.
+  owner: { url: () => "https://www.vs.ch/fr/web/srf/consultation-en-ligne-du-registre-foncier", dailyLimit: 10, check: "account" },
 };
 export default canton;

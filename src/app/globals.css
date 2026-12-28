@@ -173,6 +173,17 @@ progress { width: 100%; height: 6px; accent-color: var(--accent); }
 .section dt { color: var(--secondary); }
 .section dd { text-align: right; font-weight: 550; font-variant-numeric: tabular-nums; }
 .section dd small { display: block; font-weight: 400; font-size: 12.5px; }
+
+.allowance { display: grid; gap: 6px; }
+.allowance-dots { display: flex; gap: 4px; }
+.allowance-dots i { flex: 1; max-width: 28px; height: 5px; border-radius: 999px; background: var(--fill-hover); }
+.allowance-dots i[data-left] { background: var(--accent); }
+.allowance-text { font-size: 14px; font-weight: 550; }
+.steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; display: grid; gap: 8px; justify-items: start; padding-left: 32px; min-height: 22px; font-size: 14px; counter-increment: step; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--fill); font-size: 12.5px; font-weight: 650; }
+.owner-form { display: grid; gap: 10px; }
+.check { display: flex; gap: 8px; align-items: baseline; font-size: 14px; }
 .zone-name strong { font-size: 17px; margin-right: 4px; }
 .zone-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .zone-table th { text-align: left; font-weight: 600; }

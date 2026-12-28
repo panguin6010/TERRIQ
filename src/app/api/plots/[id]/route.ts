@@ -3,6 +3,7 @@ import { cantons, isCantonCode, municipalRules } from "@/cantons";
 import { getDb } from "@/db/client";
 import { getShortlistEntry } from "@/db/shortlist";
 import { lookUpZone, namePlot } from "@/data/lookup";
+import { ownerLookups } from "@/data/owner";
 import { handler, NotFound } from "@/lib/api";
 import { getOutlines, getPlot, NATIONAL_CREDITS } from "@/search/search";
 
@@ -11,7 +12,7 @@ type Context = { params: Promise<{ id: string }> };
 
 async function details(id: string) {
   const db = await getDb();
-  const [found, outline, entry] = await Promise.all([getPlot(db, id), getOutlines(db, [id]), getShortlistEntry(db, id)]);
+  const [found, outline, entry, lookups] = await Promise.all([getPlot(db, id), getOutlines(db, [id]), getShortlistEntry(db, id), ownerLookups(db, id)]);
   if (!found) throw new NotFound();
   const { point } = found;
   const plot = found.plot.number ? found.plot : { ...found.plot, ...(await namePlot(db, id, point)) };
@@ -20,8 +21,12 @@ async function details(id: string) {
   const rules = municipalRules(plot.canton, plot.bfs);
   return {
     plot, outline, entry,
-    ownerUrl: canton.owner.url({ egrid: plot.egrid, number: plot.number, bfs: plot.bfs, ...point }),
-    ownerDailyLimit: canton.owner.dailyLimit,
+    owner: {
+      ...lookups, limit: canton.owner.dailyLimit, check: canton.owner.check,
+      url: canton.owner.url({ egrid: plot.egrid, number: plot.number, bfs: plot.bfs, ...point }),
+      /** Set when the lookup runs inside the app: the terms that the person accepts before the first code. */
+      termsUrl: canton.owner.inApp?.termsUrl ?? null,
+    },
     restrictionsUrl: plot.egrid ? `${canton.restrictionsUrl}?EGRID=${encodeURIComponent(plot.egrid)}` : null,
     /** Zones a person can pick after reading the official extract. */
     zoneChoices: plot.zone.certainty === "exact" ? [] : (rules?.zones ?? []).map(({ code, name }) => ({ code, name })),

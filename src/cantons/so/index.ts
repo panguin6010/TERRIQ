@@ -5,6 +5,6 @@ const canton: CantonAdapter = {
   code: "SO",
   rules: {},
   restrictionsUrl: "https://geo.so.ch/api/oereb/extract/pdf/",
-  owner: { url: () => "https://geo.so.ch/map", dailyLimit: null },
+  owner: { url: ({ e, n }) => `https://geo.so.ch/map?c=${Math.round(e)},${Math.round(n)}&s=1000`, dailyLimit: null, check: "unknown" },
 };
 export default canton;

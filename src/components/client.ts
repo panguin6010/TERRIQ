@@ -1,8 +1,16 @@
 import type { SearchResponse } from "@/app/api/search/route";
 import type { PlotDetails } from "@/app/api/plots/[id]/route";
+import type { OwnerFound, OwnerStart } from "@/data/owner";
 import type { MunicipalityStatus } from "@/data/municipalities";
 import type { Sender, ShortlistEntry, ShortlistPatch } from "@/lib/shortlist";
 import type { Filters, Place } from "@/search/types";
+
+/** An answer other than success. `reason` and `detail` are what the server said, see src/lib/api.ts. */
+export class ApiError extends Error {
+  constructor(message: string, readonly reason: string, readonly detail: string) {
+    super(message);
+  }
+}
 
 async function call<T>(url: string, method = "GET", body?: unknown, signal?: AbortSignal): Promise<T> {
   const response = await fetch(url, {
@@ -11,7 +19,10 @@ async function call<T>(url: string, method = "GET", body?: unknown, signal?: Abo
   });
   // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- also stops everything still running
   if (response.status === 401) window.location.assign("/login");
-  if (!response.ok) throw new Error(`${method} ${url}: HTTP ${response.status}`);
+  if (!response.ok) {
+    const { error = "", detail = "" } = (await response.json().catch(() => ({}))) as { error?: string; detail?: string };
+    throw new ApiError(`${method} ${url}: HTTP ${response.status}`, error, detail);
+  }
   return (await response.json()) as T;
 }
 
@@ -27,6 +38,9 @@ export const api = {
   plot: (id: string, signal: AbortSignal) => call<PlotDetails>(plotUrl(id), "GET", undefined, signal),
   confirmZone: (id: string, confirmedZone: string | null) => call<PlotDetails>(plotUrl(id), "PATCH", { confirmedZone }),
   lookUpZone: (id: string) => call<PlotDetails>(plotUrl(id), "POST"),
+  startOwner: (id: string) => call<OwnerStart>(`${plotUrl(id)}/owner`, "POST", { step: "open" }),
+  sendOwnerCode: (id: string, phone: string) => call<unknown>(`${plotUrl(id)}/owner`, "POST", { step: "code", phone }),
+  askOwner: (id: string, phone: string, code: string) => call<OwnerFound>(`${plotUrl(id)}/owner`, "POST", { step: "ask", phone, code }),
   shortlist: () => call<{ entries: ShortlistEntry[] }>("/api/shortlist"),
   save: (id: string, patch: ShortlistPatch) => call<{ entry: ShortlistEntry }>(entryUrl(id), "PUT", patch),
   remove: (id: string) => call<unknown>(entryUrl(id), "DELETE"),

@@ -11,7 +11,9 @@ const canton: CantonAdapter = {
   owner: {
     url: ({ e, n }) =>
       `https://www.ag.ch/geoportal/apps/onlinekarten/?layers=va_avdaten::topicmaps.geo.ag.ch;1;true&basemap=base_landeskarten_sw::topicmaps.geo.ag.ch,1,true&center=${e.toFixed(2)},${n.toFixed(2)}&z=11`,
+    // 10 per day and verified mobile number, with an account: https://www.ag.ch/media/kanton-aargau/dfr/dokumente/geoportal/agisviewer-handbuch.pdf
     dailyLimit: 10,
+    check: "account",
   },
 };
 export default canton;

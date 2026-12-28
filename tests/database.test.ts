@@ -1,10 +1,12 @@
 import { readdir, readFile } from "node:fs/promises";
 import type { MultiPolygon, Polygon } from "geojson";
 import pg from "pg";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import ag from "@/cantons/ag";
 import { storeMunicipality, type Extent, type MunicipalityData } from "@/data/import";
 import { lookUpZone } from "@/data/lookup";
+import { askOwner, ownerLookups, startOwner } from "@/data/owner";
+import { OwnerRefused } from "@/lib/owner";
 import { claimLoad, municipalityStatus } from "@/data/municipalities";
 import { connectLocal, type Database } from "@/db/client";
 import { getSender, listShortlist, removeShortlistEntry, saveSender, saveShortlistEntry } from "@/db/shortlist";
@@ -130,6 +132,42 @@ describe("exact zone of one plot", () => {
     }
   });
   it("says so when the canton has no such service", async () => expect(await lookUpZone(db, "AG-CH1")).toBe(false));
+});
+
+describe("owner lookups", () => {
+  afterEach(async () => {
+    vi.unstubAllGlobals();
+    await sql.query("delete from terriq.owner_lookups");
+    delete ag.owner.inApp;
+  });
+  const limit = ag.owner.dailyLimit!;
+  const useUp = (count: number) => sql.query("insert into terriq.owner_lookups select (now() at time zone 'Europe/Zurich')::date, 'AG', 'x' || i from generate_series(1, $1) i", [count]);
+
+  it("counts a plot once a day and stops at the canton's limit", async () => {
+    expect(await ownerLookups(db, "AG-CH1")).toEqual({ used: 0, started: false });
+    expect(await startOwner(db, "AG-CH1")).toMatchObject({ used: 1, started: true, url: expect.stringContaining("ag.ch") });
+    expect(await startOwner(db, "AG-CH1")).toMatchObject({ used: 1 });
+    await useUp(limit - 1);
+    await expect(startOwner(db, "AG-CH2")).rejects.toMatchObject({ reason: "limit" });
+    expect(await startOwner(db, "AG-CH1")).toMatchObject({ used: limit });
+    expect(await ownerLookups(db, "ZH-1")).toEqual({ used: 0, started: false });
+  });
+  it("gives only one of two simultaneous clicks the last lookup, and starts again the next day", async () => {
+    await useUp(limit - 1);
+    const answers = await Promise.allSettled([startOwner(db, "AG-CH1"), startOwner(db, "AG-CH2")]);
+    expect(answers.map(({ status }) => status).sort()).toEqual(["fulfilled", "rejected"]);
+    await sql.query("update terriq.owner_lookups set day = day - 1");
+    expect(await startOwner(db, "AG-CH2")).toMatchObject({ used: 1 });
+  });
+  it("saves the owner that the canton names in the app, and gives a refused lookup back", async () => {
+    const ask = vi.fn(async () => ({ owners: [{ name: "Beispiel AG", address: "Weg 1\n4800 Zofingen" }], left: 4 }));
+    ag.owner.inApp = { termsUrl: "", sendCode: async () => {}, ask };
+    ask.mockRejectedValueOnce(new OwnerRefused("canton", "PIN falsch"));
+    await expect(askOwner(db, "AG-CH1", "0791234567", "1")).rejects.toMatchObject({ detail: "PIN falsch" });
+    expect(await ownerLookups(db, "AG-CH1")).toEqual({ used: 0, started: false });
+    expect(await askOwner(db, "AG-CH1", "0791234567", "2")).toMatchObject({ used: 6, entry: { status: "owner_found", ownerName: "Beispiel AG", ownerAddress: "Weg 1\n4800 Zofingen" } });
+    await removeShortlistEntry(db, "AG-CH1");
+  });
 });
 
 it("keeps the shortlist", async () => {

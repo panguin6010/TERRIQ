@@ -7,6 +7,7 @@ const canton: CantonAdapter = {
   code: "TG",
   rules,
   restrictionsUrl: "https://map.geo.tg.ch/services/oereb/extract/pdf/",
-  owner: { url: () => "https://map.geo.tg.ch?topic=grundbuchvermessung", dailyLimit: null },
+  // Captcha, renewed after ten lookups: https://www.gr.ch/DE/institutionen/parlament/PV/Seiten/20190830Derungs10.aspx
+  owner: { url: () => "https://map.geo.tg.ch?topic=grundbuchvermessung", dailyLimit: null, check: "captcha" },
 };
 export default canton;

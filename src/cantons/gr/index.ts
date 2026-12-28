@@ -7,6 +7,7 @@ const canton: CantonAdapter = {
   code: "GR",
   rules,
   restrictionsUrl: "https://oereb.geo.gr.ch/oereb/extract/pdf/",
-  owner: { url: () => "https://geogr.mapplus.ch/viewer/geogr/?lang=de&basemap=av", dailyLimit: null },
+  // The limit was 5 a day. In 2021 the government proposed to lift it, and no current figure was found (2026-12-29).
+  owner: { url: () => "https://map.geo.gr.ch/", dailyLimit: null, check: "captcha" },
 };
 export default canton;
