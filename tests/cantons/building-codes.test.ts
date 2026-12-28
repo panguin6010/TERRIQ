@@ -1,0 +1,50 @@
+import { describe, expect, it } from "vitest";
+import { cantons } from "@/cantons";
+import { municipality, zones } from "@/cantons/shared/figures";
+
+const covered = ["BL", "BS", "GE", "GR", "JU", "SH", "TG", "VS", "ZG"] as const;
+
+it("reads zones with and without an abbreviation and figures", () => {
+  expect(zones({ residential: "W3 = Wohnzone 3 (GFZ 1.05): h16", centre: "\n  Dorfkernzone: f3 az.55\n  K = Kernzone\n" })).toEqual([
+    { code: "W3", name: "Wohnzone 3 (GFZ 1.05)", use: "residential", floors: null, azMin: null, azMax: null, heightMax: 16 },
+    { code: "Dorfkernzone", name: "Dorfkernzone", use: "centre", floors: 3, azMin: null, azMax: 0.55 },
+    { code: "K", name: "Kernzone", use: "centre", floors: null, azMin: null, azMax: null },
+  ]);
+  expect(() => zones({ mixed: "WA3 = Wohn- und Arbeitszone: x3" })).toThrow('Cannot read "x3"');
+  expect(municipality(1, "A", "T", "https://a.ch", "2020-01-01", {}).source.checkedOn).toMatch(/^\d{4}-\d\d-\d\d$/);
+});
+
+describe.each(covered)("%s building codes", (canton) => {
+  const all = Object.entries(cantons[canton].rules);
+
+  it("lists each zone once per use, with believable figures", () => {
+    expect(all.length).toBeGreaterThan(0);
+    for (const [bfs, rules] of all) {
+      expect(rules.bfs).toBe(Number(bfs));
+      expect(rules.source.url).toMatch(/^https:\/\//);
+      expect(rules.source.inForceSince).toMatch(/^\d{4}-\d\d-\d\d$/);
+      expect(new Set(rules.zones.map(({ code, use }) => `${code} ${use}`)).size, rules.name).toBe(rules.zones.length);
+      for (const zone of rules.zones) {
+        const label = `${rules.name} ${zone.code}`;
+        const within = (value: number | null | undefined, low: number, high: number) =>
+          expect(value == null || (value >= low && value <= high), label).toBe(true);
+        within(zone.floors, 1, 7);
+        within(zone.azMax, 0.15, 2.2);
+        within(zone.azMin, 0.2, zone.azMax ?? 1.5);
+        within(zone.azHousingMax, 0.2, zone.azMax ?? 0);
+        within(zone.uezMax, 0.1, 0.6);
+        within(zone.bmzMax, 1, 10);
+        within(zone.heightMax, 8, 50);
+      }
+    }
+  });
+});
+
+it("keeps figures as the codes state them", () => {
+  const zone = (canton: (typeof covered)[number], bfs: number, code: string) => cantons[canton].rules[bfs]!.zones.find((found) => found.code === code);
+  expect(zone("ZG", 1711, "W3")).toMatchObject({ floors: 3, azMax: 0.65 });
+  expect(zone("BL", 2769, "W3")).toMatchObject({ floors: 3, azMax: null, uezMax: 0.25 });
+  expect(zone("TG", 4401, "W3")).toMatchObject({ floors: null, azMax: null, heightMax: 16 });
+  expect(zone("JU", 6711, "HCa")).toMatchObject({ azMin: 0.65, azMax: null });
+  expect(zone("GE", 6645, "5")).toMatchObject({ use: "residential", azMax: 0.25 });
+});
