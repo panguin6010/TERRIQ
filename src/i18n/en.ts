@@ -38,7 +38,7 @@ export const en: Texts = {
   zoneOneOf: "One of", unknownValue: "Unknown",
   zoneExact: "From the canton’s zoning plan", zoneConfirmed: "Confirmed by you", zoneNational: "National zone type",
   buildings: "Buildings", noBuildings: "None", planned: (n) => (n === 1 ? "1 planned building" : `${n} planned buildings`),
-  plannedWarning: "A building project is already registered here.",
+  projectShort: "Project registered", plannedWarning: "A building project is already registered here.",
   existingFloor: "Existing floor area", allowedFloor: "Possible floor area", estimated: "estimated",
   reserve: "Reserve", width: "Widest point",
   checkZone: "Confirm the zone", checkZoneHint: "Open the official extract, read the zone and pick it here.",

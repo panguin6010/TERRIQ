@@ -7,7 +7,7 @@ import { storeMunicipality, type Extent, type MunicipalityData } from "@/data/im
 import { lookUpZone } from "@/data/lookup";
 import { askOwner, ownerLookups, startOwner } from "@/data/owner";
 import { OwnerRefused } from "@/lib/owner";
-import { claimLoad, municipalityStatus } from "@/data/municipalities";
+import { claimLoad, isOutdated, municipalityStatus } from "@/data/municipalities";
 import { connectLocal, type Database } from "@/db/client";
 import { getSender, listShortlist, removeShortlistEntry, saveSender, saveShortlistEntry } from "@/db/shortlist";
 import { getOutlines, getPlot, searchPlots } from "@/search/search";
@@ -64,7 +64,7 @@ beforeAll(async () => {
   for (let round = 0; round < 2; round++) {
     const extent = await db.call<Extent>("import_start", { bfs: BFS, name: "Zofingen", canton: "AG", boundary });
     expect(extent).toMatchObject({ box: [E - 500, N - 500, E + 1000, N + 1000], hasExactZones: false });
-    expect(await storeMunicipality(db, BFS, "AG", data)).toEqual({ plots: 4, empty: 2 });
+    expect(await storeMunicipality(db, BFS, "AG", data)).toEqual({ plots: 3, empty: 1 });
   }
 });
 afterAll(async () => {
@@ -196,6 +196,31 @@ it("does not wait for another load while preparing", async () => {
     await other.query("rollback");
     other.release();
   }
+});
+
+it("makes room by dropping what nobody searched, but never a municipality with work in it", async () => {
+  const load = async (bfs: number, maxPlots: number) => {
+    await db.call("import_start", { bfs, name: "Test", canton: "AG", boundary });
+    await sql.query("insert into terriq.next_plots (id, bfs, canton, number, geom, center, area, buildable_area, usable_width) select $1 || p.id, $1::int, canton, number, geom, center, area, buildable_area, usable_width from terriq.plots p where p.bfs = $2", [bfs, BFS]);
+    await db.call("import_finish", { bfs, maxPlots });
+  };
+  await saveShortlistEntry(db, "AG-CH1", {});
+  await load(11, 100);
+  await load(12, 100);
+  await db.call("used", { bfs: [11] });
+  await load(13, 9);
+  const left = await Promise.all([BFS, 11, 12, 13].map((bfs) => municipalityStatus(db, bfs)));
+  expect(left.map(({ searchable }) => searchable)).toEqual([true, true, false, true]);
+  await removeShortlistEntry(db, "AG-CH1");
+});
+
+it("loads again what is old, or older than a release for a canton with a plan", () => {
+  const row = (canton: string, loaded_at: string) => ({ canton, loaded_at });
+  const now = Date.parse("2027-01-10");
+  expect(isOutdated(row("ZH", "2027-01-01"), "2027-01-02", now)).toBe(true);
+  expect(isOutdated(row("ZH", "2027-01-03"), "2027-01-02", now)).toBe(false);
+  expect(isOutdated(row("UR", "2027-01-01"), "2027-01-02", now)).toBe(false);
+  expect(isOutdated(row("UR", "2026-09-01"), "2027-01-02", now)).toBe(true);
 });
 
 it("lets only one load of a municipality run at a time", async () => {

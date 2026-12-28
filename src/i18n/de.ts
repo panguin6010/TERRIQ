@@ -36,6 +36,7 @@ export const de = {
   zoneOneOf: "Eine von", unknownValue: "Unbekannt",
   zoneExact: "Aus dem Zonenplan des Kantons", zoneConfirmed: "Von dir bestätigt", zoneNational: "Nationaler Zonentyp",
   buildings: "Gebäude", noBuildings: "Keine", planned: (n: number) => (n === 1 ? "1 geplantes Gebäude" : `${n} geplante Gebäude`),
+  projectShort: "Bauprojekt registriert",
   plannedWarning: "Hier ist bereits ein Bauprojekt registriert.",
   existingFloor: "Bestehende Geschossfläche", allowedFloor: "Mögliche Geschossfläche", estimated: "geschätzt",
   reserve: "Reserve", width: "Breiteste Stelle",

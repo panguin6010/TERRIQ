@@ -91,7 +91,7 @@ function PlotRow({ plot, selected, hovered, saved, onSelect, onHover }: { plot: 
           {saved && <span className="saved-mark" title={t.saved}><Icon name="bookmark" size={14} filled /><span className="visually-hidden">{t.saved}</span></span>}
         </span>
         <span className="plot-row-title">{plot.address ? plot.address.split(",")[0] : plot.number ? t.plot(plot.number) : t.unbuiltArea}<span className="secondary"> · {plot.municipality}</span></span>
-        <span className="secondary caption">{[zoneNames(plot.zone.options), az && `${t.az} ${az}`, t[plot.development]].filter(Boolean).join(" · ")}</span>
+        <span className="secondary caption">{[zoneNames(plot.zone.options), az && `${t.az} ${az}`, t[plot.development], plot.plannedBuildings > 0 && t.projectShort].filter(Boolean).join(" · ")}</span>
       </button>
     </li>
   );
