@@ -1,6 +1,6 @@
 -- Counts the owner lookups of each day, because every canton limits them. Holds which plot was looked up, never by whom
 -- or what came out.
-create table terriq.owner_lookups (
+create table if not exists terriq.owner_lookups (
   day date not null,
   canton text not null,
   plot_id text not null,
@@ -9,14 +9,14 @@ create table terriq.owner_lookups (
 alter table terriq.owner_lookups enable row level security;
 
 -- {id, canton} -> {used, started}. `used` counts today's plots in the canton, `started` says that this one is among them.
-create function public.terriq_owner_lookups(args jsonb) returns jsonb
+create or replace function public.terriq_owner_lookups(args jsonb) returns jsonb
 language sql stable security definer set search_path = terriq, extensions, pg_temp as $$
   select jsonb_build_object('used', count(*), 'started', coalesce(bool_or(plot_id = args->>'id'), false))
   from owner_lookups where day = (now() at time zone 'Europe/Zurich')::date and canton = args->>'canton'
 $$;
 
 -- {id, canton, limit} -> {allowed, fresh, used}. A plot counts once a day. A null limit counts without refusing.
-create function public.terriq_owner_claim(args jsonb) returns jsonb
+create or replace function public.terriq_owner_claim(args jsonb) returns jsonb
 language plpgsql security definer set search_path = terriq, extensions, pg_temp as $$
 declare
   today date := (now() at time zone 'Europe/Zurich')::date;
@@ -38,7 +38,7 @@ begin
 end $$;
 
 -- {id, canton}. Takes today's lookup back when the canton refused it.
-create function public.terriq_owner_release(args jsonb) returns void
+create or replace function public.terriq_owner_release(args jsonb) returns void
 language sql security definer set search_path = terriq, extensions, pg_temp as $$
   delete from owner_lookups where day = (now() at time zone 'Europe/Zurich')::date and canton = args->>'canton' and plot_id = args->>'id'
 $$;
