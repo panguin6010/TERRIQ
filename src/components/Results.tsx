@@ -1,14 +1,12 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import type { SearchResponse } from "@/app/api/search/route";
 import { useLanguage } from "@/i18n/context";
 import type { Filters, PlotResult } from "@/search/types";
-import { api } from "./client";
 import { Icon } from "./ui";
 import type { PlaceLoad } from "./useSearch";
 import { azText, squareMetres, zoneNames } from "./zoneText";
 
-const BATCH = 20;
 
 interface Props {
   filters: Filters;
@@ -55,7 +53,6 @@ export function Results({ filters, answer, loads, notFound, busy, failed, select
               {answer.counts.possible > 0 && <span className="dot possible">{answer.counts.possible} {t.possible}</span>}
             </p>
           </div>
-          <CheckZones answer={answer} onDone={onAgain} />
           {answer.total === 0 && <div className="empty-state"><h3>{t.noResults}</h3><p className="secondary">{t.noResultsHint}</p></div>}
           <ul className="plot-list">
             {answer.results.map((plot) => (
@@ -96,37 +93,4 @@ function PlotRow({ plot, selected, hovered, saved, onSelect, onHover }: { plot: 
       </button>
     </li>
   );
-}
-
-/** For cantons that name the zone one plot at a time. A click checks the first plots, two at a time. */
-function CheckZones({ answer, onDone }: { answer: SearchResponse; onDone: () => void }) {
-  const { t } = useLanguage();
-  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
-  const alive = useRef(true);
-  useEffect(() => {
-    alive.current = true;
-    return () => void (alive.current = false);
-  }, []);
-  const withLookup = new Set(answer.covered.filter((row) => row.lookup).map((row) => row.bfs));
-  const open = answer.results.filter((plot) => withLookup.has(plot.bfs) && (plot.zone.certainty === "national" || plot.zone.certainty === "candidates")).slice(0, BATCH);
-  if (open.length === 0) return null;
-  const run = async () => {
-    const queue = open.map((plot) => plot.id);
-    let done = 0;
-    setProgress({ done, total: open.length });
-    const work = async () => {
-      for (let id = queue.shift(); id && alive.current; id = queue.shift()) {
-        await api.lookUpZone(id).catch(() => {}); // The plot then simply stays "check zone".
-        done++;
-        if (alive.current) setProgress({ done, total: open.length });
-      }
-    };
-    await Promise.all([work(), work()]);
-    if (!alive.current) return;
-    setProgress(null);
-    onDone();
-  };
-  return progress
-    ? <div className="loading" role="status"><progress max={progress.total} value={progress.done} /><p className="secondary caption">{t.checkingZones(progress.done, progress.total)}</p></div>
-    : <button type="button" className="button wide" onClick={() => void run()}>{t.checkZones(open.length)}</button>;
 }
