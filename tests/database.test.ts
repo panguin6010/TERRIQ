@@ -169,6 +169,11 @@ describe("owner lookups", () => {
     await sql.query("update terriq.owner_lookups set day = day - 1");
     expect(await startOwner(db, "AG-CH2")).toMatchObject({ used: 1 });
   });
+  it("says that the count is unknown when it cannot be read", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(await ownerLookups({ call: () => Promise.reject(new Error("down")) } as unknown as Database, "AG-CH1")).toEqual({ used: null, started: false });
+    log.mockRestore();
+  });
   it("saves the owner that the canton names in the app, and gives a refused lookup back", async () => {
     const ask = vi.fn(async () => ({ owners: [{ name: "Beispiel AG", address: "Weg 1\n4800 Zofingen" }], left: 4 }));
     ag.owner.inApp = { termsUrl: "", sendCode: async () => {}, ask };

@@ -54,6 +54,7 @@ export const de = {
   ownerLeft: (left: number, limit: number) => `Heute noch ${left} von ${limit} Abfragen in diesem Kanton`,
   ownerNoLeft: (limit: number) => `Die ${limit} Abfragen von heute sind aufgebraucht. Morgen geht es weiter.`,
   ownerNoLimit: (used: number) => `Für diesen Kanton ist uns keine feste Tageslimite bekannt. Heute gesucht: ${used}.`,
+  ownerCountUnknown: (limit: number | null) => `Wie viele Abfragen heute schon gemacht wurden, ist gerade nicht bekannt.${limit === null ? "" : ` Erlaubt sind ${limit} pro Tag.`}`,
   ownerWhyLimit: "Kantone geben Eigentümer nur einzeln heraus und sperren Serienabfragen. Darum wird erst gesucht, wenn du klickst.",
   ownerChecks: {
     none: "Der Kanton zeigt den Eigentümer ohne weitere Prüfung.", captcha: "Löse das Captcha des Kantons.",
@@ -68,7 +69,7 @@ export const de = {
   ownerPhone: "Deine Schweizer Handynummer", ownerSendCode: "Code per SMS senden", ownerCode: "Code aus der SMS", ownerShow: "Eigentümer anzeigen", ownerHaveCode: "Ich habe schon einen Code",
   ownerTerms: "Ich akzeptiere die", ownerTermsLink: "Bedingungen des Kantons",
   ownerPrivacy: "Die App gibt Nummer und Code an den Kanton weiter, der jede Abfrage protokolliert. Die App selbst behält beides nur in diesem Browser. Der Code gilt 7 Tage.",
-  ownerBusy: "Der Kanton wird gefragt", ownerOutage: "Der Kanton antwortet gerade nicht. Versuche es später nochmals.", ownerOfficial: "Seite des Kantons öffnen",
+  ownerBusy: "Der Kanton wird gefragt", ownerOutage: "Der Kanton antwortet gerade nicht. Versuche es später nochmals.", ownerFailed: "Das hat in der App nicht geklappt. Versuche es nochmals.", ownerOfficial: "Seite des Kantons öffnen",
   ownerErrors: { phone: "Das ist keine Schweizer Handynummer.", plot: "Die Parzelle konnte nicht zugeordnet werden. Öffne dafür die Seite des Kantons." },
   ownerNobody: "Der Kanton zeigt für diese Parzelle keinen Eigentümer. Er kann gesperrt sein. Das Grundbuchamt gibt Auskunft.",
   ownerManual: "Von Hand eintragen",

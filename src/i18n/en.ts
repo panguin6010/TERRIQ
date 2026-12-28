@@ -55,6 +55,7 @@ export const en: Texts = {
   ownerLeft: (left, limit) => `${left} of ${limit} lookups left today in this canton`,
   ownerNoLeft: (limit) => `Today’s ${limit} lookups are used up. You can go on tomorrow.`,
   ownerNoLimit: (used) => `We know of no fixed daily limit for this canton. Looked up today: ${used}.`,
+  ownerCountUnknown: (limit) => `We can’t tell right now how many lookups were made today.${limit === null ? "" : ` ${limit} a day are allowed.`}`,
   ownerWhyLimit: "Cantons only name owners one plot at a time and block serial lookups. That’s why nothing is looked up until you click.",
   ownerChecks: {
     none: "The canton shows the owner without any further check.", captcha: "Solve the canton’s captcha.",
@@ -69,7 +70,7 @@ export const en: Texts = {
   ownerPhone: "Your Swiss mobile number", ownerSendCode: "Send code by text message", ownerCode: "Code from the text message", ownerShow: "Show owner", ownerHaveCode: "I already have a code",
   ownerTerms: "I accept the", ownerTermsLink: "canton’s terms",
   ownerPrivacy: "The app passes your number and code on to the canton, which logs each lookup. The app itself keeps them only in this browser. The code is valid for 7 days.",
-  ownerBusy: "Asking the canton", ownerOutage: "The canton isn’t answering right now. Try again later.", ownerOfficial: "Open the canton’s page",
+  ownerBusy: "Asking the canton", ownerOutage: "The canton isn’t answering right now. Try again later.", ownerFailed: "Something went wrong in the app. Try again.", ownerOfficial: "Open the canton’s page",
   ownerErrors: { phone: "That isn’t a Swiss mobile number.", plot: "The plot couldn’t be matched. Use the canton’s page for this one." },
   ownerNobody: "The canton shows no owner for this plot. The entry may be blocked. The land registry can tell you.",
   ownerManual: "Enter by hand",

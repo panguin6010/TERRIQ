@@ -6,8 +6,8 @@ import { NotFound } from "@/lib/not-found";
 import { combineOwners, OwnerRefused } from "@/lib/owner";
 import type { ShortlistEntry } from "@/lib/shortlist";
 
-/** `used`: plots looked up today in this canton. `started`: this plot is one of them, and asking again is free. */
-export interface OwnerCount { used: number; started: boolean }
+/** `used`: plots looked up today in this canton, null when the count could not be read. `started`: this plot is one of them, and asking again is free. */
+export interface OwnerCount { used: number | null; started: boolean }
 export interface OwnerStart extends OwnerCount { url: string }
 /** `entry` is null when the canton shows nobody for the plot. */
 export interface OwnerFound extends OwnerCount { entry: ShortlistEntry | null }
@@ -21,7 +21,7 @@ export async function ownerLookups(db: Database, id: string): Promise<OwnerCount
     return await db.call<OwnerCount>("owner_lookups", { id, canton: cantonOf(id) });
   } catch (error) {
     console.error("Owner lookups could not be counted", error);
-    return { used: 0, started: false };
+    return { used: null, started: false };
   }
 }
 
