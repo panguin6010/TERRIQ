@@ -1,9 +1,11 @@
 import type { CantonAdapter } from "../types";
+import { rules } from "./rules";
 
-// National data only so far. See docs/adding-a-canton.md for how to add exact zones and rules.
+// No exact zones: the cantonal server answers with errors. The app shows the zones a plot can be in;
+// figures come from municipal building codes on oereblex.sh.ch. See docs/adding-a-canton.md.
 const canton: CantonAdapter = {
   code: "SH",
-  rules: {},
+  rules,
   restrictionsUrl: "https://oereb.geo.sh.ch/extract/pdf/",
   owner: { url: () => "https://map.geo.sh.ch", dailyLimit: null },
 };
