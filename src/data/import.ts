@@ -3,6 +3,7 @@ import polylabel from "polylabel";
 import type { Database } from "@/db/client";
 import { cantons, isCantonCode } from "@/cantons";
 import type { ExactZone } from "@/cantons/types";
+import { MIN_USABLE_WIDTH } from "@/search/match";
 import { fetchBuildings, type Building } from "./buildings";
 import { fetchFootprints, type Footprint } from "./footprints";
 import { fetchBoundary } from "./geoadmin";
@@ -21,6 +22,8 @@ const REGISTER_PLANNED = [1001, 1002, 1003];
 const CHUNK_ROWS = 500;
 const CHUNK_BYTES = 1_500_000;
 const PARALLEL = 3;
+/** About 350 MB, so that a free database of 500 MB never fills up. */
+const MAX_PLOTS = 400_000;
 
 type Box = [number, number, number, number];
 export interface Extent { box: Box; wgs: Box; hasExactZones: boolean }
@@ -109,7 +112,7 @@ export async function storeMunicipality(
   await db.call("import_analyze");
   await db.call("import_join", { bfs, existing: REGISTER_EXISTING, planned: REGISTER_PLANNED });
   await report(0.95);
-  return db.call<ImportSummary>("import_finish", { bfs });
+  return db.call<ImportSummary>("import_finish", { bfs, minWidth: MIN_USABLE_WIDTH, maxPlots: MAX_PLOTS });
 }
 
 export function chunks<T extends object>(rows: T[], maxRows = CHUNK_ROWS, maxBytes = CHUNK_BYTES): T[][] {
