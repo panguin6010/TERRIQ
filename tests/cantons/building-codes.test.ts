@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { cantons } from "@/cantons";
 import { municipality, zones } from "@/cantons/shared/figures";
 
-const covered = ["BL", "BS", "GE", "GR", "JU", "SH", "TG", "VS", "ZG"] as const;
+const covered = ["BE", "BL", "BS", "GE", "GR", "JU", "SH", "SO", "TG", "VS", "ZG"] as const;
 
 it("reads zones with and without an abbreviation and figures", () => {
   expect(zones({ residential: "W3 = Wohnzone 3 (GFZ 1.05): h16", centre: "\n  Dorfkernzone: f3 az.55\n  K = Kernzone\n" })).toEqual([
@@ -44,6 +44,8 @@ it("keeps figures as the codes state them", () => {
   const zone = (canton: (typeof covered)[number], bfs: number, code: string) => cantons[canton].rules[bfs]!.zones.find((found) => found.code === code);
   expect(zone("ZG", 1711, "W3")).toMatchObject({ floors: 3, azMax: 0.65 });
   expect(zone("BL", 2769, "W3")).toMatchObject({ floors: 3, azMax: null, uezMax: 0.25 });
+  expect(zone("SO", 2473, "K2")).toMatchObject({ floors: 3, azMax: 0.5, azHousingMax: 0.4 });
+  expect(zone("BE", 351, "WG, BK 4")).toMatchObject({ use: "mixed", floors: 4, azMax: null });
   expect(zone("TG", 4401, "W3")).toMatchObject({ floors: null, azMax: null, heightMax: 16 });
   expect(zone("JU", 6711, "HCa")).toMatchObject({ azMin: 0.65, azMax: null });
   expect(zone("GE", 6645, "5")).toMatchObject({ use: "residential", azMax: 0.25 });
