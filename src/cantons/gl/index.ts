@@ -1,9 +1,11 @@
 import type { CantonAdapter } from "../types";
+import { fetchGlarusZones, rules } from "./zones";
 
-// National data only so far. See docs/adding-a-canton.md for how to add exact zones and rules.
 const canton: CantonAdapter = {
   code: "GL",
-  rules: {},
+  fetchExactZones: fetchGlarusZones,
+  rules,
+  attribution: "© Kanton Glarus, swisstopo",
   restrictionsUrl: "https://map.geo.gl.ch/oereb/extract/pdf/",
   owner: { url: () => "https://map.geo.gl.ch", dailyLimit: null },
 };
