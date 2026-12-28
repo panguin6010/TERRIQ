@@ -166,4 +166,49 @@ export const rules = byNumber([
       ZPA = Zone für publikumsintensive Anlagen`,
     other: "SA = Sonderzone Alterszentrum: f5",
   }),
+  municipality(2543, "Bettlach", "Zonenreglement der Einwohnergemeinde Bettlach, Anhang I",
+    "https://bettlach.ch/documents/EGB-DOC-2532.PDF", "2024-11-22", {
+    residential: `
+      W2a = Wohnzone W2a: f2 uz.35
+      W2b = Wohnzone W2b: f2 uz.35
+      W2c = Wohnzone W2c: f2 uz.35
+      W3 = Wohnzone W3: f3 uz.3
+      HZ = Hochhauszone`,
+    mixed: "GW = Gewerbezone mit Wohnnutzung: f3 uz.7",
+    centre: "K3 = Kernzone K3: f3 uz.4",
+    work: "A = Arbeitszone: uz.7",
+  }),
+  municipality(2519, "Gerlafingen", "Zonenreglement der Gemeinde Gerlafingen, § 7",
+    "https://www.gerlafingen.ch/_docn/5425402/Zonenreglement_230317.pdf", "2022-12-20", {
+    residential: `
+      W3E = Wohnzone W3E für Einfamilienhäuser (GFZo 0.50): f3
+      W3 = Wohnzone W3 (GFZo 0.60): f3
+      W4 = Wohnzone W4 (GFZo 0.80): f4`,
+    mixed: "M = Mischzone (GFZo 0.60 bis 0.75): f4",
+    centre: `
+      K3 = Kernzone K3 (GFZo 0.75): f3
+      K4 = Kernzone K4 (GFZo 0.85): f4`,
+    work: `
+      G = Gewerbezone: f4
+      I = Industriezone: h20`,
+  }),
+  municipality(2583, "Schönenwerd", "Zonenreglement der Einwohnergemeinde Schönenwerd, §§ 48–49",
+    "https://www.schoenenwerd.ch/_doc/4930663", "2023-07-04", {
+    residential: `
+      W2 = Wohnzone W2: f2 uz.25
+      W2+ = Wohnzone W2+: f2 uz.3
+      W3 = Wohnzone W3: f3 uz.25
+      W4 = Wohnzone W4: f4 uz.25`,
+    mixed: `
+      MZA = Mischzone Aare: f4
+      GW = Gewerbezone mit Wohnnutzung: f2 uz.5`,
+    centre: `
+      K = Kernzone (ausserhalb des Ortsbildschutzes höchstens 3 Geschosse)
+      ZZ = Zentrumszone: f4 uz.5
+      ZZN = Zentrumszone Nabholz (3 bis 5 Geschosse): uz.4`,
+    work: `
+      A = Arbeitszone: uz.75
+      A+ = Arbeitszone plus: uz.75`,
+    other: "SKH = Spezialzone Kosthaus",
+  }),
 ]);
