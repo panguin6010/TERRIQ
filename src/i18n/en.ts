@@ -65,7 +65,7 @@ export const en: Texts = {
   ownerPasteButton: "Paste copied details", ownerUnread: "No name and address recognised. Paste the text here, or enter both below.",
   ownerPhone: "Your Swiss mobile number", ownerSendCode: "Send code by text message", ownerCode: "Code from the text message", ownerShow: "Show owner", ownerHaveCode: "I already have a code",
   ownerTerms: "I accept the", ownerTermsLink: "canton’s terms",
-  ownerPrivacy: "The canton logs each lookup with your number. Otherwise your number and code stay in this browser. The code is valid for 7 days.",
+  ownerPrivacy: "The app passes your number and code on to the canton, which logs each lookup. The app itself keeps them only in this browser. The code is valid for 7 days.",
   ownerBusy: "Asking the canton", ownerOutage: "The canton isn’t answering right now. Try again later.", ownerOfficial: "Open the canton’s page",
   ownerErrors: { phone: "That isn’t a Swiss mobile number.", plot: "The plot couldn’t be matched. Use the canton’s page for this one." },
   ownerNobody: "The canton shows no owner for this plot. The entry may be blocked. The land registry can tell you.",

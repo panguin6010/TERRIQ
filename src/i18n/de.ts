@@ -63,7 +63,7 @@ export const de = {
   ownerPasteButton: "Kopierte Angaben einfügen", ownerUnread: "Name und Adresse wurden nicht erkannt. Füge den Text hier ein oder trage beides unten ein.",
   ownerPhone: "Deine Schweizer Handynummer", ownerSendCode: "Code per SMS senden", ownerCode: "Code aus der SMS", ownerShow: "Eigentümer anzeigen", ownerHaveCode: "Ich habe schon einen Code",
   ownerTerms: "Ich akzeptiere die", ownerTermsLink: "Bedingungen des Kantons",
-  ownerPrivacy: "Der Kanton merkt sich jede Abfrage mit deiner Nummer. Nummer und Code bleiben sonst nur in diesem Browser. Der Code gilt 7 Tage.",
+  ownerPrivacy: "Die App gibt Nummer und Code an den Kanton weiter, der jede Abfrage protokolliert. Die App selbst behält beides nur in diesem Browser. Der Code gilt 7 Tage.",
   ownerBusy: "Der Kanton wird gefragt", ownerOutage: "Der Kanton antwortet gerade nicht. Versuche es später nochmals.", ownerOfficial: "Seite des Kantons öffnen",
   ownerErrors: { phone: "Das ist keine Schweizer Handynummer.", plot: "Die Parzelle konnte nicht zugeordnet werden. Öffne dafür die Seite des Kantons." },
   ownerNobody: "Der Kanton zeigt für diese Parzelle keinen Eigentümer. Er kann gesperrt sein. Das Grundbuchamt gibt Auskunft.",
