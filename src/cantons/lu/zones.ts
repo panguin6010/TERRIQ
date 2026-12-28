@@ -5,8 +5,9 @@ import { fetchJson } from "@/data/http";
 import type { ExactZone, MunicipalityContext, ZoneUse } from "../types";
 
 /**
- * The zoning plans of all municipalities in canton Luzern, as open data. Free use with the source
- * named: "© Raumdatenpool Kanton Luzern", https://geoportal.lu.ch/nutzungsbedingungen
+ * The zoning plans of all municipalities in canton Luzern. The layer's metadata marks them "Open-By", which allows
+ * commercial and other use with the credit "© <year>, rawi Kanton Luzern": https://geoportal.lu.ch/nutzungsbedingungen
+ * Excessive use can be blocked (https://geoportal.lu.ch/Disclaimer), so a municipality is read once, page by page.
  */
 const QUERY = "https://public.geo.lu.ch/ogd/rest/services/managed/ZONPLANX_COL_V3_MP/MapServer/19/query";
 /** The building code of each municipality, as linked in the canton's own ÖREB extracts. */
