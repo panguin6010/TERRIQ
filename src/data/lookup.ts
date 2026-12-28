@@ -1,5 +1,6 @@
 import type { Database } from "@/db/client";
 import { cantons, isCantonCode, municipalRules } from "@/cantons";
+import { fetchPlotAt } from "./geoadmin";
 import type { MunicipalRules, PlotRef, PlotZone } from "@/cantons/types";
 
 const plain = (text: string) => text.toLowerCase().replace(/\s+/g, " ").trim();
@@ -26,4 +27,16 @@ export async function lookUpZone(db: Database, plotId: string): Promise<boolean>
   if (!zone) return false;
   await db.call("save_zone", { id: plotId, zone: withRules(zone, municipalRules(canton, bfs)) });
   return true;
+}
+
+/** Fills in the plot number of an unbuilt area. An outage only means that the number stays open until the next visit. */
+export async function namePlot(db: Database, id: string, point: { e: number; n: number }): Promise<{ egrid: string | null; number: string } | null> {
+  try {
+    const plot = await fetchPlotAt(point.e, point.n);
+    if (plot) await db.call("name_plot", { id, ...plot });
+    return plot;
+  } catch (error) {
+    console.warn(`No plot number for ${id}`, error);
+    return null;
+  }
 }

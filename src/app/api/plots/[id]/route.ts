@@ -2,7 +2,7 @@ import { z } from "zod";
 import { cantons, isCantonCode, municipalRules } from "@/cantons";
 import { getDb } from "@/db/client";
 import { getShortlistEntry } from "@/db/shortlist";
-import { lookUpZone } from "@/data/lookup";
+import { lookUpZone, namePlot } from "@/data/lookup";
 import { handler, NotFound } from "@/lib/api";
 import { getOutlines, getPlot, NATIONAL_CREDITS } from "@/search/search";
 
@@ -13,7 +13,8 @@ async function details(id: string) {
   const db = await getDb();
   const [found, outline, entry] = await Promise.all([getPlot(db, id), getOutlines(db, [id]), getShortlistEntry(db, id)]);
   if (!found) throw new NotFound();
-  const { plot, point } = found;
+  const { point } = found;
+  const plot = found.plot.number ? found.plot : { ...found.plot, ...(await namePlot(db, id, point)) };
   if (!isCantonCode(plot.canton)) throw new NotFound();
   const canton = cantons[plot.canton];
   const rules = municipalRules(plot.canton, plot.bfs);

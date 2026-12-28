@@ -1,6 +1,7 @@
 import type { Database } from "@/db/client";
 import { cantons, isCantonCode, municipalRules } from "@/cantons";
 import type { PlotZone, ZoneRule, ZoneUse } from "@/cantons/types";
+import { isArea } from "@/data/unbuilt";
 import { judgeDevelopment, judgeZone, looksLikeStreet, MIN_USABLE_WIDTH } from "./match";
 import type { Filters, PlotResult, ZoneInfo, ZoneOption } from "./types";
 
@@ -66,7 +67,7 @@ function toResult(row: PlotRow, zones: Map<number, ZoneRow>, filters: Filters): 
     buildings: row.buildings, footprint: row.footprint, buildableArea: row.buildable_area, floorArea: row.floor_area,
   };
   return {
-    id: row.id, bfs: row.bfs, municipality: row.municipality, canton: row.canton, number: row.number, egrid: row.egrid,
+    id: row.id, isArea: isArea(row.id), bfs: row.bfs, municipality: row.municipality, canton: row.canton, number: row.number, egrid: row.egrid,
     address: row.address, area: Math.round(row.area), buildableArea: Math.round(row.buildable_area),
     usableWidth: Math.round(row.usable_width), center: [row.lon, row.lat], verdict: judged.verdict,
     unverified: judged.unverified, zone: { ...zone, options: judged.options },
@@ -90,8 +91,8 @@ export interface SearchAnswer {
   counts: { match: number; possible: number; empty: number; underused: number };
   /** Plots that fit by zone and size but are left out because of what stands on them. */
   leftOut: { built: number; unknown: number };
-  /** Municipalities the answer covers. `lookup`: the canton can name the exact zone plot by plot. */
-  covered: { bfs: number; name: string; canton: string; exact: boolean; lookup: boolean }[];
+  /** Municipalities the answer covers. `areas`: unbuilt areas instead of plots. `lookup`: the canton can name the exact zone plot by plot. */
+  covered: { bfs: number; name: string; canton: string; exact: boolean; lookup: boolean; areas: boolean }[];
   /** Credits that cantons ask for. */
   attributions: string[];
 }
@@ -99,11 +100,11 @@ export interface SearchAnswer {
 export async function searchPlots(db: Database, filters: Filters): Promise<SearchAnswer> {
   const bfsWanted = filters.places.flatMap((place) => (place.kind === "municipality" ? [place.bfs] : []));
   const cantonsWanted = filters.places.flatMap((place) => (place.kind === "canton" ? [place.canton] : []));
-  const found = await db.call<{ covered: Omit<SearchAnswer["covered"][number], "lookup">[]; plots: PlotRow[]; zones: ZoneRow[] }>("search", {
+  const found = await db.call<{ covered: Omit<SearchAnswer["covered"][number], "lookup" | "areas">[]; plots: PlotRow[]; zones: ZoneRow[] }>("search", {
     bfs: bfsWanted, cantons: cantonsWanted, everywhere: filters.places.length === 0,
     areaMin: filters.areaMin, areaMax: filters.areaMax, minWidth: MIN_USABLE_WIDTH,
   });
-  const covered = found.covered.map((row) => ({ ...row, lookup: isCantonCode(row.canton) && Boolean(cantons[row.canton].lookupZone) }));
+  const covered = found.covered.map((row) => ({ ...row, lookup: isCantonCode(row.canton) && Boolean(cantons[row.canton].lookupZone), areas: found.plots.some((plot) => plot.bfs === row.bfs && isArea(plot.id)) }));
   const zones = byId(found.zones);
   const fitting = found.plots
     .filter((row) => !looksLikeStreet(row.usable_width, row.buildable_area))

@@ -1,6 +1,5 @@
 import type { MultiPolygon } from "geojson";
 import type { CadastralPlot, CantonCode } from "@/cantons/types";
-import { cantons, isCantonCode } from "@/cantons";
 import { UpstreamError } from "./http";
 import { readDbf, readPolygons, type Attributes } from "./shapefile";
 import { readRemoteZip } from "./zip";
@@ -11,11 +10,8 @@ import { readRemoteZip } from "./zip";
  */
 const ARCHIVES = "https://api3.geo.admin.ch/featureattachments/ch.swisstopo-vd.amtliche-vermessung/DM01AVCH24D/SHP";
 const LAYER = "de/Li_Liegenschaft_A";
-/** These cantons do not take part in the open data yet (list checked on 2026-12-28). */
+/** These cantons do not take part in the open data yet (list checked on 2026-12-28). Unbuilt areas stand in for their plots. */
 export const WITHOUT_PLOTS: ReadonlySet<string> = new Set<CantonCode>(["JU", "LU", "NE", "NW", "OW", "VD"]);
-
-/** Whether plots exist for a canton at all, from the national download or from its own source. */
-export const hasPlots = (canton: string) => !WITHOUT_PLOTS.has(canton) || (isCantonCode(canton) && Boolean(cantons[canton].fetchPlots));
 
 export type Plot = CadastralPlot;
 

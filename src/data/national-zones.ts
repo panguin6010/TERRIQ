@@ -27,8 +27,12 @@ type Box = [number, number, number, number];
 export type PackedZone = [id: number, type: number, rings: number[][]];
 
 export async function readNationalZones(canton: string, box: Box): Promise<NationalZone[]> {
-  const packed = await promisify(gunzip)(await readFile(path.join(process.cwd(), "data/zones", `${canton}.json.gz`)));
-  return unpackZones(JSON.parse(packed.toString("utf8")) as PackedZone[], box);
+  return unpackZones(await readPacked("zones", canton), box);
+}
+
+export async function readPacked(folder: "zones" | "unbuilt", canton: string): Promise<PackedZone[]> {
+  const packed = await promisify(gunzip)(await readFile(path.join(process.cwd(), "data", folder, `${canton}.json.gz`)));
+  return JSON.parse(packed.toString("utf8")) as PackedZone[];
 }
 
 /** Only zones whose surrounding box touches the given one. */

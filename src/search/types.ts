@@ -67,6 +67,8 @@ export interface ZoneInfo {
 export type Unverified = "az" | "floors" | "use";
 
 export interface PlotResult {
+  /** An unbuilt area of the federal dataset, in cantons that do not publish their plots. */
+  isArea: boolean;
   id: string;
   bfs: number;
   municipality: string;

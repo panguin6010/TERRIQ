@@ -1,5 +1,4 @@
 import { municipalityStatus } from "@/data/municipalities";
-import { hasPlots } from "@/data/plots";
 import { getDb } from "@/db/client";
 import { handler } from "@/lib/api";
 import { getOutlines, searchPlots } from "@/search/search";
@@ -21,7 +20,7 @@ async function search(request: Request) {
     /** Requested municipalities that the answer does not cover yet. */
     missing: municipalities.flatMap((place) => {
       const state = states.find(({ bfs }) => bfs === place.bfs)!;
-      return state.searchable ? [] : [{ ...state, name: place.name, canton: place.canton, unavailable: !hasPlots(place.canton) }];
+      return state.searchable ? [] : [{ ...state, name: place.name, canton: place.canton }];
     }),
   };
 }

@@ -48,3 +48,15 @@ export async function fetchBoundary(bfs: number): Promise<{ name: string; canton
     },
   };
 }
+
+/** The plot at one point. Only for a single plot that a person opened. */
+export async function fetchPlotAt(e: number, n: number): Promise<{ egrid: string | null; number: string } | null> {
+  const url = new URL(`${API}/api/MapServer/identify`);
+  url.search = new URLSearchParams({
+    geometryType: "esriGeometryPoint", geometry: `${e},${n}`, sr: "2056", imageDisplay: "0,0,0", mapExtent: "0,0,0,0", tolerance: "0",
+    layers: "all:ch.kantone.cadastralwebmap-farbe", returnGeometry: "false", geometryFormat: "geojson", lang: "de",
+  }).toString();
+  const { results } = await fetchJson<{ results: { properties: { number: string; egris_egrid: string | null } }[] }>(url, 8_000);
+  const plot = results[0]?.properties;
+  return plot ? { egrid: plot.egris_egrid || null, number: plot.number } : null;
+}
