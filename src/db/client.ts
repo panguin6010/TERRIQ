@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import pg from "pg";
@@ -37,8 +38,32 @@ export function connect(connectionString: string): Database {
   };
 }
 
+const SCHEMA_LOCK = 7_265_514;
+
+async function hasSchema(db: Queryable, version: string): Promise<boolean> {
+  const [found] = await db.query<{ settings: string | null }>("select to_regclass('settings')::text as settings");
+  if (!found?.settings) return false;
+  const [row] = await db.query<{ value: string }>("select value from settings where key = 'schema'");
+  return row?.value === version;
+}
+
+/**
+ * Applies the schema when it changed. Several servers can start at the same moment, so only one applies it
+ * while the others wait. An unchanged schema is left alone, because applying it waits for running imports.
+ */
 export async function migrate(db: Database): Promise<Database> {
-  await db.exec(await readFile(path.join(process.cwd(), "src/db/schema.sql"), "utf8"));
+  const schema = await readFile(path.join(process.cwd(), "src/db/schema.sql"), "utf8");
+  const version = createHash("sha256").update(schema).digest("hex");
+  if (await hasSchema(db, version)) return db;
+  await db.transaction(async (tx) => {
+    await tx.query("select pg_advisory_xact_lock($1)", [SCHEMA_LOCK]);
+    if (await hasSchema(tx, version)) return;
+    await tx.query(schema);
+    await tx.query(
+      "insert into settings (key, value) values ('schema', $1::jsonb) on conflict (key) do update set value = excluded.value",
+      [JSON.stringify(version)],
+    );
+  });
   return db;
 }
 
