@@ -1,0 +1,31 @@
+import type { CantonCode } from "@/cantons/types";
+
+/** Kept apart from the canton adapters, which run on the server only. */
+export const CANTON_NAMES: Record<CantonCode, { de: string; en: string }> = {
+  AG: { de: "Aargau", en: "Aargau" },
+  AI: { de: "Appenzell Innerrhoden", en: "Appenzell Innerrhoden" },
+  AR: { de: "Appenzell Ausserrhoden", en: "Appenzell Ausserrhoden" },
+  BE: { de: "Bern", en: "Bern" },
+  BL: { de: "Basel-Landschaft", en: "Basel-Landschaft" },
+  BS: { de: "Basel-Stadt", en: "Basel-Stadt" },
+  FR: { de: "Freiburg", en: "Fribourg" },
+  GE: { de: "Genf", en: "Geneva" },
+  GL: { de: "Glarus", en: "Glarus" },
+  GR: { de: "Graubünden", en: "Graubünden" },
+  JU: { de: "Jura", en: "Jura" },
+  LU: { de: "Luzern", en: "Lucerne" },
+  NE: { de: "Neuenburg", en: "Neuchâtel" },
+  NW: { de: "Nidwalden", en: "Nidwalden" },
+  OW: { de: "Obwalden", en: "Obwalden" },
+  SG: { de: "St. Gallen", en: "St. Gallen" },
+  SH: { de: "Schaffhausen", en: "Schaffhausen" },
+  SO: { de: "Solothurn", en: "Solothurn" },
+  SZ: { de: "Schwyz", en: "Schwyz" },
+  TG: { de: "Thurgau", en: "Thurgau" },
+  TI: { de: "Tessin", en: "Ticino" },
+  UR: { de: "Uri", en: "Uri" },
+  VD: { de: "Waadt", en: "Vaud" },
+  VS: { de: "Wallis", en: "Valais" },
+  ZG: { de: "Zug", en: "Zug" },
+  ZH: { de: "Zürich", en: "Zurich" },
+};

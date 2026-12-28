@@ -1,0 +1,14 @@
+import type { CantonAdapter } from "../types";
+import { fetchZurichZones } from "./zones";
+
+const canton: CantonAdapter = {
+  code: "ZH",
+  fetchExactZones: fetchZurichZones,
+  rules: {}, // The figures come with each polygon of the zoning plan.
+  restrictionsUrl: "https://maps.zh.ch/oereb/v2/extract/pdf/",
+  owner: {
+    url: ({ e, n }) => `https://geo.zh.ch/maps?x=${Math.round(e)}&y=${Math.round(n)}&scale=750`,
+    dailyLimit: 5,
+  },
+};
+export default canton;
