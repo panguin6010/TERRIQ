@@ -21,12 +21,13 @@ interface Props {
   onSelect: (id: string) => void;
   onHover: (id: string | null) => void;
   onAgain: () => void;
+  cantonLoad: { done: number; total: number } | null;
+  onLoadCantons: () => void;
+  onStopLoading: () => void;
 }
 
-export function Results({ filters, answer, loads, notFound, busy, failed, selected, hovered, saved, onSelect, onHover, onAgain }: Props) {
+export function Results({ filters, answer, loads, notFound, busy, failed, selected, hovered, saved, onSelect, onHover, onAgain, cantonLoad, onLoadCantons, onStopLoading }: Props) {
   const { t } = useLanguage();
-  const canton = filters.places.some((place) => place.kind === "canton");
-  const loadedInCantons = answer?.covered.filter((row) => filters.places.some((place) => place.kind === "canton" && place.canton === row.canton)).length ?? 0;
   const nationalOnly = answer?.covered.filter((row) => !row.exact && !row.lookup).map((row) => row.name) ?? [];
   const areas = [...new Set(answer?.covered.filter((row) => row.areas).map((row) => row.canton))];
   const showsPossible = answer?.results.some((plot) => plot.verdict === "possible");
@@ -44,7 +45,16 @@ export function Results({ filters, answer, loads, notFound, busy, failed, select
           <p className="secondary caption">{t.loadingHint}</p>
         </div>
       ))}
-      {canton && answer && <p className="note">{loadedInCantons ? t.cantonCovered(loadedInCantons) : t.cantonNone}</p>}
+      {cantonLoad ? (
+        <div className="loading" role="status">
+          <strong>{t.cantonLoading(cantonLoad.done, cantonLoad.total)}</strong>
+          <progress max={cantonLoad.total} value={cantonLoad.done} aria-label={t.cantonLoading(cantonLoad.done, cantonLoad.total)} />
+          <p className="secondary caption">{t.cantonLoadingHint} <button type="button" className="link" onClick={onStopLoading}>{t.stop}</button></p>
+        </div>
+      ) : answer?.cantons.map(({ canton, total, missing }) => missing.length > 0 && (
+        <p key={canton} className="note">{t.cantonCovered(canton, total - missing.length, total)} <button type="button" className="link" onClick={onLoadCantons}>{t.cantonLoad(missing.length)}</button></p>
+      ))}
+      {answer?.capped && <p className="note">{t.capped}</p>}
       {answer && answer.covered.length > 0 && (
         <>
           <div className="result-head">

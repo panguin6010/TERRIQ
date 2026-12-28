@@ -6,12 +6,23 @@ import { api } from "./client";
 
 export interface PlaceLoad { bfs: number; name: string; progress: number; failed: boolean }
 
+const CANTON_PARALLEL = 2;
+
+async function loadOne(bfs: number, signal: AbortSignal): Promise<void> {
+  await api.load(bfs);
+  while (!signal.aborted) {
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    if (signal.aborted || (await api.status(bfs, signal)).status !== "loading") return;
+  }
+}
+
 /** The search as the page sees it: a sentence becomes filters, filters become plots, missing places get loaded. */
 export function useSearch() {
   const [filters, setFilters] = useState<Filters | null>(null);
   const [notFound, setNotFound] = useState<string[]>([]);
   const [answer, setAnswer] = useState<SearchResponse | null>(null);
   const [loads, setLoads] = useState<PlaceLoad[]>([]);
+  const [cantonLoad, setCantonLoad] = useState<{ done: number; total: number } | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const running = useRef<AbortController | null>(null);
@@ -22,6 +33,7 @@ export function useSearch() {
     const { signal } = (running.current = new AbortController());
     latest.current = next;
     setFilters(next);
+    setCantonLoad(null);
     setFailed(false);
     const url = new URL(window.location.href);
     url.searchParams.set("f", JSON.stringify(next));
@@ -109,9 +121,43 @@ export function useSearch() {
     return () => running.current?.abort();
   }, [search]);
 
+  /** Loads every missing municipality of the requested cantons. Goes on until it is done, stopped, or another search starts. */
+  const loadCantons = useCallback(async () => {
+    const wanted = latest.current;
+    const waiting = answer?.cantons.flatMap(({ missing }) => missing) ?? [];
+    if (!wanted || waiting.length === 0) return;
+    running.current?.abort();
+    const { signal } = (running.current = new AbortController());
+    const total = waiting.length;
+    let done = 0;
+    setCantonLoad({ done, total });
+    const show = async () => {
+      const found = await api.search(wanted, signal).catch(() => null);
+      if (found && !signal.aborted) setAnswer(found);
+    };
+    const worker = async () => {
+      for (let bfs = waiting.shift(); bfs !== undefined && !signal.aborted; bfs = waiting.shift()) {
+        // One town that fails is left out. It stays in the list for the next attempt.
+        await loadOne(bfs, signal).catch(console.error);
+        if (signal.aborted) return;
+        setCantonLoad({ done: ++done, total });
+        if (done % 6 === 0) await show();
+      }
+    };
+    await Promise.all(Array.from({ length: CANTON_PARALLEL }, worker));
+    if (signal.aborted) return;
+    await show();
+    setCantonLoad(null);
+  }, [answer]);
+
+  const stopLoading = useCallback(() => {
+    running.current?.abort();
+    setCantonLoad(null);
+  }, []);
+
   const again = useCallback(() => {
     if (latest.current) void search(latest.current);
   }, [search]);
 
-  return { filters, notFound, answer, loads, busy, failed, ask, search, again };
+  return { filters, notFound, answer, loads, busy, failed, ask, search, again, cantonLoad, loadCantons, stopLoading };
 }

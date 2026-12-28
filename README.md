@@ -43,6 +43,7 @@ All storage is in `supabase/migrations`. Supabase applies new files there when t
 | Unbuilt areas | ARE unbuilt building zones 2022, in `data/unbuilt` | Stand in for the plots of those six cantons. The plot number is looked up when a person opens an area. |
 | Buildings | Federal register of buildings (BFS), one archive per municipality | |
 | Broad zones | ARE building zones 2022, in `data/zones` | Packed by `scripts/pack-zones.py`. |
+| List of municipalities | BFS, in `data/municipalities.json` | As of 28 December 2026. Changes every 1 January. |
 | Outlines, map, 3D | swisstopo | |
 
 ## What the results mean

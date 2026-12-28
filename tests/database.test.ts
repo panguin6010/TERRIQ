@@ -106,6 +106,11 @@ describe("search", () => {
     expect((await searchPlots(db, { ...filters, development: "underused" })).results.map(({ number }) => number)).toEqual(["2"]);
     expect((await searchPlots(db, { ...filters, areaMin: 2100 })).results.map(({ number }) => number)).toEqual(["2"]);
   });
+  it("looks only at the largest plots when there are too many", async () => {
+    const answer = await db.call<{ capped: boolean; plots: { number: string }[]; zones: unknown[] }>("search", { bfs: [BFS], cantons: [], everywhere: false, minWidth: 0, limit: 1 });
+    expect(answer).toMatchObject({ capped: true, plots: [{ number: "2" }] });
+    expect(answer.zones).toHaveLength(1);
+  });
   it("covers a whole canton", async () => {
     expect((await searchPlots(db, { ...filters, places: [{ kind: "canton", canton: "AG" }] })).total).toBe(2);
     expect((await searchPlots(db, { ...filters, places: [{ kind: "canton", canton: "ZH" }] })).covered).toEqual([]);

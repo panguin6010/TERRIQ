@@ -1,3 +1,4 @@
+import allMunicipalities from "../../../../data/municipalities.json";
 import { after } from "next/server";
 import { municipalityStatus, refresh } from "@/data/municipalities";
 import { getDb } from "@/db/client";
@@ -20,6 +21,13 @@ async function search(request: Request) {
   return {
     ...answer,
     outlines: await getOutlines(db, answer.results.map((plot) => plot.id)),
+    /** Municipalities of the requested cantons that nobody has loaded yet. */
+    cantons: filters.places.flatMap((place) => {
+      if (place.kind !== "canton") return [];
+      const all = (allMunicipalities as unknown as Record<string, [number, string][]>)[place.canton] ?? [];
+      const loaded = new Set(answer.covered.map(({ bfs }) => bfs));
+      return [{ canton: place.canton, total: all.length, missing: all.filter(([bfs]) => !loaded.has(bfs)).map(([bfs]) => bfs) }];
+    }),
     /** Requested municipalities that the answer does not cover yet. */
     missing: municipalities.flatMap((place) => {
       const state = states.find(({ bfs }) => bfs === place.bfs)!;
