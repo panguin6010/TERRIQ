@@ -88,6 +88,8 @@ export const RESULT_LIMIT = 300;
 export interface SearchAnswer {
   results: PlotResult[];
   total: number;
+  /** The area holds more plots than one search looks at, so the smallest were left out. */
+  capped: boolean;
   counts: { match: number; possible: number; empty: number; underused: number };
   /** Plots that fit by zone and size but are left out because of what stands on them. */
   leftOut: { built: number; unknown: number };
@@ -100,7 +102,7 @@ export interface SearchAnswer {
 export async function searchPlots(db: Database, filters: Filters): Promise<SearchAnswer> {
   const bfsWanted = filters.places.flatMap((place) => (place.kind === "municipality" ? [place.bfs] : []));
   const cantonsWanted = filters.places.flatMap((place) => (place.kind === "canton" ? [place.canton] : []));
-  const found = await db.call<{ covered: Omit<SearchAnswer["covered"][number], "lookup" | "areas">[]; plots: PlotRow[]; zones: ZoneRow[] }>("search", {
+  const found = await db.call<{ covered: Omit<SearchAnswer["covered"][number], "lookup" | "areas">[]; plots: PlotRow[]; zones: ZoneRow[]; capped: boolean }>("search", {
     bfs: bfsWanted, cantons: cantonsWanted, everywhere: filters.places.length === 0,
     areaMin: filters.areaMin, areaMax: filters.areaMax, minWidth: MIN_USABLE_WIDTH,
   });
@@ -116,7 +118,7 @@ export async function searchPlots(db: Database, filters: Filters): Promise<Searc
   const attributions = [...new Set([...NATIONAL_CREDITS, ...covered.flatMap(({ canton }) => (isCantonCode(canton) && cantons[canton].attribution) || [])])];
   return {
     attributions,
-    results: results.slice(0, RESULT_LIMIT), total: results.length, covered,
+    results: results.slice(0, RESULT_LIMIT), total: results.length, capped: found.capped, covered,
     counts: {
       match: count((p) => p.verdict === "match"), possible: count((p) => p.verdict === "possible"),
       empty: count((p) => p.development === "empty"), underused: count((p) => p.development === "underused"),

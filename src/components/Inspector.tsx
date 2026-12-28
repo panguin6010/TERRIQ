@@ -60,7 +60,7 @@ function Body({ details, onDetails, onEntry, onZoneChange }: { details: PlotDeta
         <p className="secondary">{plot.municipality} {plot.canton} · {plot.number ? t.plot(plot.number) : t.unbuiltArea}</p>
         <h2>{squareMetres(plot.buildableArea)}</h2>
         <p>{plot.address ?? " "}</p>
-        <p className="badges"><span className="badge neutral">{t[plot.development]}</span>{plot.zone.certainty !== "exact" && plot.zone.certainty !== "confirmed" && <span className="badge possible">{t.possible}</span>}</p>
+        <p className="badges"><span className="badge neutral">{t[plot.development]}</span>{plot.zone.certainty !== "exact" && plot.zone.certainty !== "confirmed" && <span className="badge possible">{t.zoneOpen}</span>}</p>
       </header>
       <button type="button" className={`button large ${entry ? "" : "primary"}`} aria-pressed={Boolean(entry)} disabled={worked} onClick={() => void toggle()}>
         <Icon name="bookmark" filled={Boolean(entry)} /> {entry ? t.saved : t.save}
