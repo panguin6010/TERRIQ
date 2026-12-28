@@ -4,7 +4,7 @@ import { byNumber } from "../shared/rules";
 /**
  * The French-speaking codes call the AZ "indice u". Where a code allows more with a special plan, the figure without it is given.
  * Limits on ridges (Monthey) and façades (Sion, Evolène) are not total heights, so those are left out.
- * Storeys do not count the attic in Troistorrents.
+ * Saas-Fee's Bauvolumenziffer is only given in the zone's name. Storeys do not count the attic in Troistorrents.
  */
 export const rules = byNumber([
   municipality(6002, "Brig-Glis", "Bau- und Zonenreglement der Stadtgemeinde Brig-Glis, Art. 58-66",
@@ -248,5 +248,60 @@ export const rules = byNumber([
         Morgins, zone du centre: f3 az.6 h13
         Morgins, zone d'extension du centre: f5 az.8 h19`,
       work: "Zone artisanale",
+    }),
+  municipality(6265, "Savièse", "Règlement de constructions et de zones de Savièse, art. 143",
+    "https://www.saviese.ch/data/documents/reglements/communaux-bourgeoisiaux/reglement-constructions-zones.pdf", "1998-06-23", {
+      residential: `
+        R30 = Zone résidentielle R30: az.4 h9
+        R20 = Zone résidentielle R20: az.3 h9
+        Zone touristique: az.2 h8.5
+        Zone des Mayens de la Zour: az.3 h8.5`,
+      centre: `
+        Zone des villages: h13
+        E50 = Zone d'extension des villages: az.6 h12`,
+      work: `
+        Zone mixte artisanale et commerciale: uz.5 h9.5
+        Zone artisanale (selon plan d'aménagement détaillé): h9.5
+        Zone de dépôts`,
+      other: "Zone d'équipements touristiques et de commerces",
+    }),
+  municipality(6141, "Saxon", "Règlement communal des constructions de Saxon, art. 64",
+    "https://www.saxon.ch/wp-content/uploads/2020/11/R%C3%A8glement-Communal-des-Constructions.pdf", "2013-11-20", {
+      residential: `
+        Zone forte densité: f5 az.7 h18
+        Zone moyenne densité: f4 az.4 h14.5
+        Zone faible densité: f2 az.4 h9
+        Zone de coteau: f2 az.5 h9
+        Zone chalets, résidence individuelle: f2 az.2 h10
+        Zone chalets, résidence collective: f2 az.3 h12.5`,
+      mixed: `
+        Zone mixte artisanale et d'habitations Quiess – Avouillat: az.6 home.4 h10
+        Zone mixte Bains – Rottes (selon cahier des charges): min.4`,
+      centre: `
+        Zone village: f3
+        Zone centre: f5 h17`,
+      work: `
+        Zone artisanale: uz.6 h10
+        Zone industrielle: uz.5 h10
+        Zone plan de quartier Alpwater`,
+      other: "Zone plan de quartier Ecône",
+    }),
+  municipality(6290, "Saas-Fee", "Bau- und Zonenreglement der Gemeinde Saas-Fee, Art. 45-56",
+    "https://www.3906.ch/_doc/4000226", "2007-09-19", {
+      residential: `
+        WZ1 = Wohnzone 1 (Bauvolumenziffer 3.35)
+        WZ2 = Wohnzone 2 (Bauvolumenziffer 2.90)
+        WZ2A = Wohnzone 2 A Halte – Oberi Wildi (Bauvolumenziffer 3.35)
+        WZ3 = Wohnzone 3 (Bauvolumenziffer 1.90)
+        WZ4 = Wohnzone 4 Leeni (Bauvolumenziffer 1.90)
+        WZ5 = Wohnzone 5 Wichulti (Bauvolumenziffer 1.45)`,
+      centre: `
+        KZ = Kernzone (Bauvolumenziffer 3.85)
+        OSZ = Ortsbildschutzzone
+        SSZ = Stadelschutzzone`,
+      work: "GZ = Gewerbezone",
+      public: `
+        OEBA = Zone für öffentliche Bauten und Anlagen
+        OETBA = Zone für öffentliche und touristische Bauten und Anlagen`,
     }),
 ]);
