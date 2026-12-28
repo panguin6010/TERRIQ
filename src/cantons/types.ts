@@ -1,0 +1,91 @@
+import type { Geometry } from "geojson";
+
+export const CANTON_CODES = [
+  "AG", "AI", "AR", "BE", "BL", "BS", "FR", "GE", "GL", "GR", "JU", "LU", "NE",
+  "NW", "OW", "SG", "SH", "SO", "SZ", "TG", "TI", "UR", "VD", "VS", "ZG", "ZH",
+] as const;
+export type CantonCode = (typeof CANTON_CODES)[number];
+
+/** What may be built in a zone. Mirrors the national harmonised types, reduced to what the search needs. */
+export type ZoneUse = "residential" | "mixed" | "centre" | "work" | "public" | "restricted" | "other";
+
+/** The rules of one municipal zone. `null` always means "not known", never "no limit". */
+export interface ZoneRule {
+  /** The municipality's own abbreviation, e.g. "W3" or "WA4". */
+  code: string;
+  name: string;
+  use: ZoneUse;
+  /** Full storeys allowed. */
+  floors: number | null;
+  /** Ausnützungsziffer, as a ratio (0.6, not 60). */
+  azMin: number | null;
+  azMax: number | null;
+  /** Cap on the residential part of the AZ, where the municipality sets one. */
+  azHousingMax?: number | null;
+  /** Baumassenziffer in m3 per m2, used instead of an AZ by some municipalities. */
+  bmzMax?: number | null;
+  /** Überbauungsziffer, the share of the plot that may be covered (0.3, not 30). Not comparable with an AZ. */
+  uezMax?: number | null;
+}
+
+export interface MunicipalRules {
+  bfs: number;
+  name: string;
+  /** Every building zone in the municipality's building code that has figures. */
+  zones: ZoneRule[];
+  source: { title: string; url: string; inForceSince: string; checkedOn: string };
+}
+
+/** One polygon of the legally binding zoning plan, in EPSG:2056 (LV95). */
+export interface ExactZone extends ZoneRule {
+  sourceId: string;
+  geometry: Geometry;
+  documentUrl: string | null;
+  inForce: boolean;
+}
+
+export interface MunicipalityContext {
+  bfs: number;
+  name: string;
+  /** [minE, minN, maxE, maxN] in LV95 metres. */
+  bbox: [number, number, number, number];
+}
+
+export interface PlotRef {
+  egrid: string | null;
+  number: string;
+  bfs: number;
+  /** Plot centre in LV95. */
+  e: number;
+  n: number;
+}
+
+/** The main zone of one plot, looked up on demand. */
+export interface PlotZone extends ZoneRule {
+  /** Share of the plot in this zone, from 0 to 1. */
+  share: number;
+  documentUrl: string | null;
+}
+
+/**
+ * Everything the app knows about one canton. Each canton owns its own folder, so cantons can be
+ * extended independently. A canton without `fetchExactZones` still works: it shows real plots with
+ * the national zone type, and says that the exact zone is unknown.
+ */
+export interface CantonAdapter {
+  code: CantonCode;
+  /** The canton's own zoning plan, when it can be read by machine. */
+  fetchExactZones?: (municipality: MunicipalityContext) => Promise<ExactZone[]>;
+  /**
+   * For cantons that only answer for one plot at a time (ÖREB extract as data). Called when a person
+   * opens or checks a plot, never in bulk, and the answer is kept. Null when the plot has no building
+   * zone in the extract. Figures left null are filled from `rules` where code or name agree.
+   */
+  lookupZone?: (plot: PlotRef) => Promise<PlotZone | null>;
+  /** Building rules read from municipal building codes, keyed by BFS number. */
+  rules: Record<number, MunicipalRules>;
+  /** Official extract of all public restrictions on a plot (ÖREB, PDF). Takes `?EGRID=`. */
+  restrictionsUrl: string;
+  /** Official page on which a person can look up the owner of a plot. */
+  owner: { url: (plot: PlotRef) => string; dailyLimit: number | null };
+}
