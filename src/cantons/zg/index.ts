@@ -1,8 +1,9 @@
 import type { CantonAdapter } from "../types";
 import { rules } from "./rules";
 
-// No exact zones: the cantonal servers refuse automated requests. The app shows the zones a plot can be in;
-// figures come from municipal building codes on oereblex.zg.ch. See docs/adding-a-canton.md.
+// No exact zones: the cantonal servers refuse automated requests. The canton's terms allow this use with the credit
+// "Quelle: GIS Kanton Zug", so a zoning plan downloaded by hand (services.geo.zg.ch/datarepo/Nutzungsplanung) may be
+// built in. Until then the app shows the zones a plot can be in. Figures come from the towns' building codes.
 const canton: CantonAdapter = {
   code: "ZG",
   rules,
