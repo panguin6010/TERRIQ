@@ -45,6 +45,7 @@ it("keeps figures as the codes state them", () => {
   expect(zone("ZG", 1711, "W3")).toMatchObject({ floors: 3, azMax: 0.65 });
   expect(zone("BL", 2769, "W3")).toMatchObject({ floors: 3, azMax: null, uezMax: 0.25 });
   expect(zone("SO", 2473, "K2")).toMatchObject({ floors: 3, azMax: 0.5, azHousingMax: 0.4 });
+  expect(zone("SO", 2546, "W, BK 3 Hang")).toMatchObject({ floors: 4, azMax: 0.7 });
   expect(zone("BE", 351, "WG, BK 4")).toMatchObject({ use: "mixed", floors: 4, azMax: null });
   expect(zone("TG", 4401, "W3")).toMatchObject({ floors: null, azMax: null, heightMax: 16 });
   expect(zone("JU", 6711, "HCa")).toMatchObject({ azMin: 0.65, azMax: null });

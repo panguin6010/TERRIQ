@@ -81,4 +81,21 @@ export const rules = byNumber([
       A3 = Arbeitszone 3
       A4 = Arbeitszone 4`,
   }),
+  municipality(551, "Urtenen-Schönbühl", "Baureglement der Einwohnergemeinde Urtenen-Schönbühl (Fassung April 2018), Art. 50",
+    "https://www.urtenen-schoenbuehl.ch/_docn/1638260/Baureglement_04.2018.pdf", "2006-03-23", {
+    residential: `
+      W1 = Wohnzone W1: f1
+      W2 = Wohnzone W2: f2
+      W3 = Wohnzone W3: f3 min.5 az.7
+      W4 = Wohnzone W4: f4 min.6 az.8`,
+    mixed: `
+      WG2 = Wohn- und Gewerbezone WG2: f2
+      WG3 = Wohn- und Gewerbezone WG3: f3 min.6 az.8`,
+    centre: `
+      K = Kernzone: f3 az1.4
+      LDZ = Ländliche Dorfzone: f2`,
+    work: `
+      ArbZ1 = Arbeitszone 1
+      ArbZ2 = Arbeitszone 2`,
+  }),
 ]);
