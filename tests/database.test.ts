@@ -29,7 +29,10 @@ beforeAll(async () => {
   if (!new URL(url).pathname.endsWith("_test")) throw new Error("The test database's name must end in _test.");
   db = connect(url);
   await db.exec("drop schema public cascade; create schema public");
-  await migrate(db);
+  // Several servers meet the empty database at once, as on the first visits to a new installation.
+  const servers = Array.from({ length: 4 }, () => connect(url));
+  await Promise.all(servers.map(migrate));
+  await Promise.all(servers.map((server) => server.close()));
   const [house] = await db.query<{ geometry: string }>("select st_asgeojson(st_transform(st_setsrid(st_geomfromgeojson($1), 2056), 4326)) geometry", [JSON.stringify(box(110, 10, 12, 10))]);
   const data = {
     bfs: BFS, name: "Zofingen", canton: "AG", boundary, exactZones: null,
@@ -45,6 +48,16 @@ beforeAll(async () => {
   await storeMunicipality(db, data);
 });
 afterAll(() => db?.close());
+
+describe("schema", () => {
+  it("does not wait for a running import once it is applied", async () => {
+    await db.transaction(async (tx) => {
+      await tx.query("lock table zones in row exclusive mode");
+      const started = migrate(db).then(() => "ready");
+      expect(await Promise.race([started, new Promise((resolve) => setTimeout(resolve, 2000, "waiting"))])).toBe("ready");
+    });
+  });
+});
 
 describe("search", () => {
   it("finds the empty and the underused plot, and leaves out the street, the full plot and the farmland", async () => {
