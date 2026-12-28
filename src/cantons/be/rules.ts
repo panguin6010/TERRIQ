@@ -66,4 +66,19 @@ export const rules = byNumber([
       Ab = Arbeitszone Ab
       Ac = Arbeitszone Ac`,
   }),
+  municipality(362, "Ittigen", "Baureglement der Gemeinde Ittigen (Publikumsversion vom 12.08.2025), Art. 211–212",
+    "https://www.ittigen.ch/_docn/6680228/Baureglement_Gemeinde_Ittigen,_Publikumsversion_vom_12._August_2025.pdf", "2025-08-07", {
+    residential: `
+      W2 = Wohnzone W2 (GFZo 0.65): f2
+      W3 = Wohnzone W3 (GFZo 0.85): f3
+      W spez = Wohnzone spez (nach Bestand)`,
+    mixed: `
+      MA2 = Mischzone A2 (GFZo 0.75): f2
+      MA3 = Mischzone A3 (GFZo 0.90): f3
+      MA spez = Mischzone A spez (nach Bestand)
+      MB spez = Mischzone B spez (nach Bestand)`,
+    work: `
+      A3 = Arbeitszone 3
+      A4 = Arbeitszone 4`,
+  }),
 ]);

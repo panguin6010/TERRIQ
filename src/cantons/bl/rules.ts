@@ -258,4 +258,102 @@ export const rules = byNumber([
     mixed: "WG2 = Wohn- und Geschäftszone WG2: f2 uz.25",
     centre: "K = Kernzone",
   }),
+  municipality(2767, "Bottmingen", "Zonenreglement Siedlung der Gemeinde Bottmingen, D/1.1", code(1464), "2004-11-30", {
+    residential: `
+      W2a = Wohnzone W2a: f2 uz.2
+      W2b = Wohnzone W2b: f2 uz.23
+      W3 = Wohnzone W3: f3 uz.22`,
+    mixed: `
+      WG2 = Wohn- und Geschäftszone WG2: f2 uz.25
+      WG2a = Wohn- und Geschäftszone WG2a: f2 uz.25
+      WG3 = Wohn- und Geschäftszone WG3: f3 uz.22
+      WG3a = Wohn- und Geschäftszone WG3a: f3 uz.22`,
+    work: "G = Gewerbezone",
+  }),
+  municipality(2787, "Laufen", "Zonenreglement Siedlung der Gemeinde Laufen, Art. 3", code(13767), "2019-05-28", {
+    residential: `
+      W2a = Wohnzone W2a (GFZ 0.40): f2
+      W2b = Wohnzone W2b (GFZ 0.50): f2
+      W3 = Wohnzone W3 (GFZ 0.75): f3`,
+    mixed: "WG2 = Wohn- und Geschäftszone WG2 (GFZ 0.50): f2",
+    centre: `
+      Z1 = Zentrumszone 1 (GFZ 0.90): f3
+      Z2 = Zentrumszone 2 (GFZ 1.20): f4`,
+    work: `
+      G = Gewerbezone
+      J1 = Industriezone 1
+      J2 = Industriezone 2
+      J3 = Industriezone 3
+      GS = Zone für das steinverarbeitende Gewerbe`,
+  }),
+  municipality(2828, "Lausen", "Zonenreglement Siedlung der Gemeinde Lausen, § 25", code(21572), "2022-03-29", {
+    residential: `
+      W1 = Wohnzone W1: az.48 uz.27
+      W2 = Wohnzone W2: az.65 uz.27
+      W3 = Wohnzone W3: az.75 uz.25`,
+    mixed: `
+      WG2 = Wohn- und Geschäftszone WG2: az.7 uz.27
+      WG3 = Wohn- und Geschäftszone WG3: az.8 uz.25`,
+    centre: `
+      Z = Zentrumszone: az.85 uz.24
+      K = Kernzone: uz.35
+      K I = Kernzone Ergänzung I: az.33 uz.22
+      K II = Kernzone Ergänzung II: az.8 uz.25
+      K III = Kernzone Ergänzung III: az.65 uz.27`,
+    work: `
+      G1 = Gewerbezone G1
+      G2 = Gewerbezone G2
+      I1 = Industriezone I1`,
+  }),
+  municipality(2823, "Bubendorf", "Zonenreglement Siedlung der Gemeinde Bubendorf, Ziff. 3", code(17614), "2021-06-22", {
+    residential: `
+      W1 = Wohnzone W1: uz.28
+      W2 = Wohnzone W2: uz.28
+      W2a = Wohnzone W2a: uz.25`,
+    mixed: "WG2 = Wohn- und Geschäftszone WG2: uz.28",
+    centre: "K2 = Kernzone K2: uz.4",
+    work: `
+      G1 = Gewerbezone G1
+      G2 = Gewerbezone G2
+      G3 = Gewerbezone G3`,
+  }),
+  municipality(2788, "Liesberg", "Zonenreglement Siedlung der Gemeinde Liesberg, § 3", code(11414), "2017-05-30", {
+    residential: "W2 = Wohnzone W2: f2 az.45",
+    mixed: "WG2 = Wohn- und Geschäftszone WG2: f2 az.45",
+    centre: "Dorfkern (eigener Teilzonenplan)",
+    work: `
+      G = Gewerbezone
+      I = Industriezone`,
+  }),
+  municipality(2893, "Reigoldswil", "Zonenreglement Siedlung der Gemeinde Reigoldswil, Art. 2", code(19165), "2024-09-17", {
+    residential: `
+      W1 = Wohnzone W1: uz.3
+      W2 = Wohnzone W2: uz.3`,
+    mixed: "WG2 = Wohn- und Geschäftszone WG2: uz.3",
+    centre: `
+      K2 = Kernzone K2: f2 uz.5
+      K3 = Kernzone K3: f3 uz.5`,
+    work: `
+      G1 = Gewerbezone G1
+      G2 = Gewerbezone G2
+      G3 = Gewerbezone G3`,
+  }),
+  municipality(2822, "Augst", "Zonenreglement Siedlung der Gemeinde Augst, D 1.1", code(14645), "2020-05-05", {
+    residential: "W2 = Wohnzone W2: f2 uz.24",
+    mixed: `
+      WG2 = Wohn- und Geschäftszone WG2: f2 uz.25
+      WG3 = Wohn- und Geschäftszone WG3: f3 uz.25`,
+    centre: "K2 = Kernzone K2: f2 uz.35",
+    work: `
+      G1 = Gewerbezone G1
+      G2 = Gewerbezone G2`,
+  }),
+  municipality(2883, "Bretzwil", "Zonenreglement Siedlung der Gemeinde Bretzwil, Art. 2", code(18740), "2024-02-27", {
+    residential: `
+      W1 = Wohnzone W1: uz.25
+      W2 = Wohnzone W2: uz.27`,
+    mixed: "WG2 = Wohn- und Geschäftszone WG2: uz.28",
+    centre: "K2 = Kernzone K2: f2 uz.38",
+    work: "G1 = Gewerbezone G1",
+  }),
 ]);

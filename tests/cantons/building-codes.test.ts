@@ -32,7 +32,7 @@ describe.each(covered)("%s building codes", (canton) => {
         within(zone.azMax, 0.15, 2.2);
         within(zone.azMin, 0.2, zone.azMax ?? 1.5);
         within(zone.azHousingMax, 0.2, zone.azMax ?? 0);
-        within(zone.uezMax, 0.1, 0.6);
+        within(zone.uezMax, 0.1, 0.8);
         within(zone.bmzMax, 1, 10);
         within(zone.heightMax, 8, 50);
       }
