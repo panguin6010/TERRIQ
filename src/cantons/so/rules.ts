@@ -211,4 +211,44 @@ export const rules = byNumber([
       A+ = Arbeitszone plus: uz.75`,
     other: "SKH = Spezialzone Kosthaus",
   }),
+  municipality(2581, "Olten", "Baureglement der Einwohnergemeinde der Stadt Olten, Art. 20–40",
+    "https://www.olten.ch/_docn/1981522/511.a_Baureglement.pdf", "1999-11-16", {
+    residential: `
+      W3 = Wohnzone W3: f3 az.8
+      W2 = Wohnzone W2: f2 az.6
+      EH = Eigenheimzone (am Hang 3 Geschosse und 0.60): f2 az.5
+      L = Landhauszone: f2 az.4`,
+    mixed: `
+      M3 = Mischzone M3: f3
+      M2 = Mischzone M2: f2`,
+    centre: `
+      K = Kernzone: f5
+      KR = Kernrandzone: f4
+      A = Altstadtzone
+      S = Schutzzone (nach Bestand)`,
+    work: `
+      G = Gewerbezone
+      I = Industriezone`,
+  }),
+  municipality(2546, "Grenchen", "Zonenreglement der Stadt Grenchen (Stand 1.10.2010), §§ 12–20",
+    "https://www.grenchen.ch/_doc/3104998", "2010-10-01", {
+    residential: `
+      W, BK 2 = Wohnzone, Bauklasse 2: f2 az.5
+      W, BK 2 Hang = Wohnzone, Bauklasse 2 Hang: f3 az.6
+      W, BK 3 = Wohnzone, Bauklasse 3: f3 az.6
+      W, BK 3 Hang = Wohnzone, Bauklasse 3 Hang: f4 az.7
+      W, BK 4 = Wohnzone, Bauklasse 4: f4 az1.0
+      W, BK 5 = Wohnzone, Bauklasse 5: f5 az1.2`,
+    centre: `
+      Z, BK 2 Hang = Zentrumszone, Bauklasse 2 Hang: f3
+      Z, BK 3 = Zentrumszone, Bauklasse 3: f3
+      Z, BK 4 = Zentrumszone, Bauklasse 4: f4
+      Z, BK 5 = Zentrumszone, Bauklasse 5: f5
+      Z, BK 6 = Zentrumszone, Bauklasse 6: f6`,
+    work: `
+      A1 = Arbeitszone 1 (bis zur Hälfte Wohnen, Höhe nach Bauklasse)
+      A2 = Arbeitszone 2 (Höhe nach Bauklasse)`,
+    restricted: "Weilerzone Staad",
+    other: "Flughafenzone",
+  }),
 ]);
