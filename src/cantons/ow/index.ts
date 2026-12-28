@@ -20,6 +20,7 @@ const canton: CantonAdapter = {
   code: "OW",
   rules,
   restrictionsUrl: `${SERVICE}/extract/pdf/`,
-  owner: { url: () => "https://www.gis-daten.ch/map/plan_fuer_grundbuch_bund_ow", dailyLimit: null },
+  // Single lookups only: https://www.gis-daten.ch/info_nutzungsbestimmungen_grundeigentumerabfrage/
+  owner: { url: () => "https://www.gis-daten.ch/map/plan_fuer_grundbuch_bund_ow", dailyLimit: null, check: "unknown" },
 };
 export default canton;

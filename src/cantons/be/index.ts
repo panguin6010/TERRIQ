@@ -7,6 +7,7 @@ const canton: CantonAdapter = {
   code: "BE",
   rules,
   restrictionsUrl: "https://www.oereb2.apps.be.ch/extract/pdf/",
-  owner: { url: () => "https://www.topo.apps.be.ch/pub/map/?lang=de&gpk=MOPUBE_GPK", dailyLimit: null },
+  // GRUDIS public, with a BE-Login account.
+  owner: { url: () => "https://www.gba.dij.be.ch/de/start/dienstleistungen/online-abfragen/grudis-public.html", dailyLimit: null, check: "account" },
 };
 export default canton;

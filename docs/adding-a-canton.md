@@ -44,6 +44,12 @@ For `lookupZone`, missing figures are filled from `rules` when the code or the n
 - Return only zones that are in force.
 - If the terms of use ask for a credit, put it in `attribution`. The app shows it with the results and on each plot.
 
+## Owner lookup
+
+`owner` in the canton's `index.ts` describes how a person finds the owner of one plot. `dailyLimit` and `check` need an official source in a comment. Without one, use `null` and `"unknown"`. Open the page as close to the plot as its address allows.
+
+Add `inApp` only if the canton's form has no captcha and its terms and robots.txt do not rule out such requests. Example: `src/cantons/lu/owner.ts`. The app then passes on the person's own number and code, one request per click. Never store them, never answer a captcha, never look up a list.
+
 ## Check it
 
 1. Write a test with a few real answers of the service, shortened, in `tests/cantons/<code>.test.ts`. Tests must not call the service.

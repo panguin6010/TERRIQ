@@ -11,6 +11,6 @@ const canton: CantonAdapter = {
   code: "UR",
   rules,
   restrictionsUrl: `${SERVICE}/extract/pdf/`,
-  owner: { url: () => "https://geo.ur.ch/?basemap=AVGRAU", dailyLimit: null },
+  owner: { url: ({ e, n }) => `https://geo.ur.ch/?basemap=AVGRAU&center=${Math.round(e)},${Math.round(n)}&zoom=24`, dailyLimit: null, check: "unknown" },
 };
 export default canton;

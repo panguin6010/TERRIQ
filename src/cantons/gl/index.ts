@@ -7,6 +7,6 @@ const canton: CantonAdapter = {
   rules,
   attribution: "© Kanton Glarus, swisstopo",
   restrictionsUrl: "https://map.geo.gl.ch/oereb/extract/pdf/",
-  owner: { url: () => "https://map.geo.gl.ch", dailyLimit: null },
+  owner: { url: ({ e, n }) => `https://map.geo.gl.ch/?c=${Math.round(e)},${Math.round(n)}&s=1000`, dailyLimit: null, check: "unknown" },
 };
 export default canton;

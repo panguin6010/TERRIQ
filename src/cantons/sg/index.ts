@@ -15,6 +15,6 @@ const canton: CantonAdapter = {
   lookupZone: oerebLookup(SERVICE, readZone),
   rules,
   restrictionsUrl: `${SERVICE}/extract/pdf/`,
-  owner: { url: () => "https://www.geoportal.ch/ktsg/map/40", dailyLimit: null },
+  owner: { url: ({ e, n }) => `https://www.geoportal.ch/ktsg/map/40?y=${Math.round(e)}&x=${Math.round(n)}&scale=1000&rotation=0`, dailyLimit: null, check: "unknown" },
 };
 export default canton;

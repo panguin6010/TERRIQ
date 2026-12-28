@@ -7,6 +7,6 @@ const canton: CantonAdapter = {
   code: "GE",
   rules,
   restrictionsUrl: "https://rdppf.app.ge.ch/oereb/extract/pdf/",
-  owner: { url: () => "https://map.sitg.ge.ch/app/?mapresources=CADASTRE", dailyLimit: null },
+  owner: { url: () => "https://www.ge.ch/consulter-registre-foncier/consulter-certaines-donnees-depourvues-foi-publique", dailyLimit: null, check: "unknown" },
 };
 export default canton;

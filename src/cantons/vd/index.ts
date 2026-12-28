@@ -12,6 +12,7 @@ const canton: CantonAdapter = {
   lookupZone,
   attribution: "© Etat de Vaud",
   restrictionsUrl: `${SERVICE}/extract/pdf/`,
-  owner: { url: () => "https://www.geo.vd.ch/?&mapresources=GEOVD_MENSURATION", dailyLimit: null },
+  // 5 plots per person and day, with an SMS code: https://www.vd.ch/territoire-et-construction/registre-foncier/consultation-du-registre-foncier
+  owner: { url: () => "https://intercapi-public.vd.ch/territoire/intercapi-public/", dailyLimit: 5, check: "sms" },
 };
 export default canton;

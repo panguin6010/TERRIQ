@@ -12,6 +12,7 @@ const canton: CantonAdapter = {
   lookupZone,
   attribution: "Fonte: Amministrazione cantonale – Canton Ticino",
   restrictionsUrl: `${SERVICE}/extract/pdf/`,
-  owner: { url: () => "https://www.ti.ch/mu", dailyLimit: null },
+  // No public online lookup found (checked 2026-12-29). The page lists the land registry offices.
+  owner: { url: () => "https://www4.ti.ch/di/dg/rf/home", dailyLimit: null, check: "offline" },
 };
 export default canton;

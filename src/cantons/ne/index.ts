@@ -5,6 +5,6 @@ const canton: CantonAdapter = {
   code: "NE",
   rules: {},
   restrictionsUrl: "https://sitn.ne.ch/crdppf/extract/pdf/",
-  owner: { url: () => "https://sitn.ne.ch/theme/cadastre", dailyLimit: null },
+  owner: { url: ({ e, n }) => `https://sitn.ne.ch/theme/cadastre?map_x=${Math.round(e)}&map_y=${Math.round(n)}&map_zoom=10`, dailyLimit: null, check: "unknown" },
 };
 export default canton;

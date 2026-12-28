@@ -7,6 +7,6 @@ const canton: CantonAdapter = {
   code: "ZG",
   rules,
   restrictionsUrl: "https://oereb.zg.ch/ors/extract/pdf/",
-  owner: { url: () => "https://zugmap.ch/bmcl/", dailyLimit: null },
+  owner: { url: () => "https://zugmap.ch/bmcl/", dailyLimit: null, check: "unknown" },
 };
 export default canton;
