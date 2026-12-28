@@ -1,0 +1,69 @@
+import { municipality } from "../shared/figures";
+import { byNumber } from "../shared/rules";
+
+/**
+ * Bern sets the storeys in a second plan (Bauklassenplan), so each zone is listed once per Bauklasse.
+ * Thun and Langenthal limit façade or eaves heights, not storeys or total heights, so those are left out.
+ */
+export const rules = byNumber([
+  municipality(351, "Bern", "Bauordnung der Stadt Bern (SSSB 721.1, Stand 28.03.2024, gelesen in einer Kopie), Art. 18–28 und 45–46",
+    "https://habitatmobilite.ch/wp-content/uploads/2024/07/Bauordnung-der-Stadt-Bern_2024.pdf", "2024-03-28", {
+    residential: `
+      W, BK 2 = Wohnzone W, Bauklasse 2: f2
+      W, BK 3 = Wohnzone W, Bauklasse 3: f3
+      W, BK 4 = Wohnzone W, Bauklasse 4: f4
+      W, BK 5 = Wohnzone W, Bauklasse 5: f5
+      W, BK 6 = Wohnzone W, Bauklasse 6: f6
+      W, BK E = Wohnzone W, Bauklasse E (Bestand)`,
+    mixed: `
+      WG, BK 2 = Gemischte Wohnzone WG, Bauklasse 2: f2
+      WG, BK 3 = Gemischte Wohnzone WG, Bauklasse 3: f3
+      WG, BK 4 = Gemischte Wohnzone WG, Bauklasse 4: f4
+      WG, BK 5 = Gemischte Wohnzone WG, Bauklasse 5: f5
+      WG, BK 6 = Gemischte Wohnzone WG, Bauklasse 6: f6
+      WG, BK E = Gemischte Wohnzone WG, Bauklasse E (Bestand)`,
+    centre: `
+      K, BK 2 = Kernzone K, Bauklasse 2: f2
+      K, BK 3 = Kernzone K, Bauklasse 3: f3
+      K, BK 4 = Kernzone K, Bauklasse 4: f4
+      K, BK 5 = Kernzone K, Bauklasse 5: f5
+      K, BK 6 = Kernzone K, Bauklasse 6: f6
+      K, BK E = Kernzone K, Bauklasse E (Bestand)
+      Obere Altstadt
+      Untere Altstadt
+      Gewerbe- und Wohngebiet Matte`,
+    work: `
+      D = Dienstleistungszone D (Geschosse nach Bauklassenplan)
+      IG = Industrie- und Gewerbezone IG (Höhe nach Bauklassenplan)`,
+  }),
+  municipality(942, "Thun", "Baureglement der Stadt Thun, Art. 41–42",
+    "https://www.thun.ch/_docn/6548405/72.01_Baureglement_2022_(Stand_10.10.2025).pdf", "2025-10-10", {
+    residential: `
+      W2 = Wohnen W2
+      W3 = Wohnen W3
+      W4 = Wohnen W4`,
+    mixed: `
+      WA3 = Wohnen/Arbeiten WA3
+      WA4 = Wohnen/Arbeiten WA4
+      WA5 = Wohnen/Arbeiten WA5`,
+    centre: "A = Altstadtgebiete",
+    work: "A = Arbeiten",
+  }),
+  municipality(329, "Langenthal", "Baureglement der Stadt Langenthal, Art. 31",
+    "https://www.langenthal.ch/_docn/6571589/5_1_R_Baureglement_mit_revidiertem_Anhang_I_und_II,_Referenz_07.01.2026_in_Kraft_ab_19.12.2025.pdf", "2025-12-19", {
+    residential: `
+      W2/A = Wohnzone W2/A: az.3
+      W2/B = Wohnzone W2/B: az.4
+      W2/C = Wohnzone W2/C: az.5
+      W3 = Wohnzone W3: az.65
+      W4 = Wohnzone W4: az.8`,
+    mixed: `
+      MZ2 = Mischzone MZ 2: az.6
+      MZ3 = Mischzone MZ 3: az.8`,
+    centre: "K = Kernzone (Zonen mit Planungspflicht)",
+    work: `
+      Aa = Arbeitszone Aa
+      Ab = Arbeitszone Ab
+      Ac = Arbeitszone Ac`,
+  }),
+]);

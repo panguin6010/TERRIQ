@@ -150,4 +150,112 @@ export const rules = byNumber([
       G3 = Gewerbezone G3
       I1 = Industriezone I1`,
   }),
+  municipality(2831, "Pratteln", "Zonenreglement Siedlung der Gemeinde Pratteln, Tabelle zu Art. 16–26", code(14765), "2018-05-08", {
+    residential: `
+      W1a = Wohnzone W1a (NZ 35 %): f2 uz.25
+      W1b = Wohnzone W1b (NZ 40 %): f2 uz.25
+      W2a = Wohnzone W2a (NZ 50 %): f2 uz.28
+      W2b = Wohnzone W2b (NZ 55 %): f2 uz.28
+      W3 = Wohnzone W3 (NZ 70 %): f3 uz.28`,
+    mixed: `
+      WG2 = Wohn- und Geschäftszone WG2 (NZ 55 %): f2 uz.28
+      WG3 = Wohn- und Geschäftszone WG3 (NZ 70 %): f3 uz.28`,
+    centre: "K = Kernzone",
+    work: `
+      Ga = Gewerbezone Ga
+      Gb = Gewerbezone Gb
+      Gc = Gewerbezone Gc
+      Gf = Gewerbezone Gf
+      Gg = Gewerbezone Gg
+      Gh = Gewerbezone Gh
+      Gi = Gewerbezone Gi
+      Ir = Industriezone Ir
+      Is = Industriezone Is
+      It = Industriezone It
+      Iv = Industriezone Iv
+      Iw = Industriezone Iw
+      Ix = Industriezone Ix
+      Iy = Industriezone Iy`,
+  }),
+  municipality(2763, "Arlesheim", "Zonenreglement Siedlung der Gemeinde Arlesheim, § 45.2", code(5585), "2017-07-04", {
+    residential: `
+      W1 = Wohnzone W1 (mit Flachdach 1 Geschoss mehr): f1 az.4
+      W2 = Wohnzone W2 (mit Flachdach 1 Geschoss mehr): f2 az.59`,
+    mixed: `
+      WG3 = Wohn- und Geschäftszone WG3 (mit Flachdach 1 Geschoss mehr): f3 az.84
+      WG4 = Wohn- und Geschäftszone WG4 (mit Flachdach 1 Geschoss mehr): f4 az.97`,
+    work: `
+      G1 = Gewerbezone G1
+      G2 = Gewerbezone G2
+      G3a = Gewerbezone G3a
+      G3b = Gewerbezone G3b`,
+  }),
+  municipality(2825, "Füllinsdorf", "Zonenreglement Siedlung der Gemeinde Füllinsdorf, § 57", code(18554), "2023-06-20", {
+    residential: `
+      W1 = Wohnzone W1 (NZ 25 %): f1
+      W2 = Wohnzone W2 (NZ 50 %): f2
+      W3a = Wohnzone W3a (NZ 75 %): f3
+      W3b = Wohnzone W3b (NZ 75 %): f3`,
+    mixed: `
+      WG2 = Wohn- und Geschäftszone WG2 (NZ 50 %): f2
+      WG3 = Wohn- und Geschäftszone WG3 (NZ 75 %): f3`,
+    centre: "K2 = Kernzone K2 (NZ 65 %): f2",
+    work: `
+      G12 = Gewerbezone G12
+      G15 = Gewerbezone G15
+      G15a = Gewerbezone G15a
+      G15b = Gewerbezone G15b`,
+  }),
+  municipality(2775, "Therwil", "Zonenreglement Siedlung der Gemeinde Therwil, Ziff. 2", code(14766), "2020-04-28", {
+    residential: `
+      W1 = Wohnzone W1: uz.21
+      W2 = Wohnzone W2: uz.26
+      W2a = Wohnzone W2a: uz.21
+      W2b = Wohnzone W2b: uz.23
+      W3 = Wohnzone W3: uz.23`,
+    mixed: `
+      WG2 = Wohn- und Geschäftszone WG2: uz.26
+      WG3 = Wohn- und Geschäftszone WG3: uz.26`,
+    work: `
+      G1 = Gewerbezone G1
+      G2 = Gewerbezone G2`,
+  }),
+  municipality(2765, "Binningen", "Zonenreglement Siedlung der Gemeinde Binningen, Zonentabelle", code(18516), "2013-09-17", {
+    residential: `
+      W2a = Wohnzone W2a (GFZ 45 %): f2
+      W2b = Wohnzone W2b (GFZ 75 %): f2
+      W3 = Wohnzone W3 (GFZ 110 %): f3`,
+    mixed: `
+      WG3 = Wohn- und Geschäftszone WG3 (GFZ 110 %): f3
+      WG4 = Wohn- und Geschäftszone WG4 (GFZ 120 %): f4`,
+    centre: "Z = Zentrumszone",
+    work: "G = Gewerbezone",
+  }),
+  municipality(2861, "Sissach", "Zonenreglement Siedlung der Gemeinde Sissach, Ziff. 5", code(9221), "2003-12-13", {
+    residential: `
+      W1 = Wohnzone W1 (NZ 23 %): f1 uz.28
+      W1a = Wohnzone W1a (NZ 25 %): f1 uz.28
+      W2 = Wohnzone W2 (NZ 45 %): f2 uz.28
+      W2a = Wohnzone W2a (NZ 49 %): f2 uz.28`,
+    mixed: `
+      WG2 = Wohn- und Geschäftszone WG2 (NZ 45 %): f2 uz.28
+      WG3 = Wohn- und Geschäftszone WG3 (NZ 60 %): f3 uz.28`,
+    work: `
+      G1 = Gewerbezone G1
+      G2 = Gewerbezone G2`,
+  }),
+  municipality(2884, "Diegten", "Zonenreglement Siedlung der Gemeinde Diegten, Ziff. 5", code(14916), "2021-06-29", {
+    residential: `
+      W1a = Wohnzone W1a (NZ 23 %): f1 uz.26
+      W1b = Wohnzone W1b (NZ 25 %): f1 uz.3
+      W2 = Wohnzone W2 (NZ 44 %): f2 uz.26`,
+    mixed: "WG2 = Wohn- und Geschäftszone WG2 (NZ 47 %): f2 uz.26",
+    centre: "K = Kernzone",
+    work: "G1 = Gewerbezone G1",
+  }),
+  municipality(2792, "Wahlen", "Zonenreglement Siedlung der Gemeinde Wahlen, Art. 33", code(5587), "2013-03-12", {
+    residential: "W2 = Wohnzone W2: f2 uz.25",
+    mixed: "WG2 = Wohn- und Geschäftszone WG2: f2 uz.25",
+    centre: "K = Kernzone",
+  }),
 ]);
