@@ -251,4 +251,19 @@ export const rules = byNumber([
     restricted: "Weilerzone Staad",
     other: "Flughafenzone",
   }),
+  municipality(2575, "Fulenbach", "Zonenreglement der Gemeinde Fulenbach, §§ 5–13",
+    "https://www.fulenbach.ch/_docn/4112311/8_Zonenreglement_per_01.01.2023.pdf", "2016-09-20", {
+    residential: `
+      W2-U = Wohnzone Ufer W2-U (GFZo 0.45): f2
+      W2 = Wohnzone W2 (GFZo 0.70): f2`,
+    mixed: "GeW = Gewerbezone mit Wohnanteil (GFZo 0.55): f2",
+    centre: `
+      Ob = Ortsbildschutzzone
+      K = Kernzone (GFZo 0.70): f2
+      VE = Volumenerhaltungszone`,
+    work: `
+      Ge = Gewerbezone
+      In = Industriezone: h18`,
+    other: "SpG = Spezialzone Giessi",
+  }),
 ]);
