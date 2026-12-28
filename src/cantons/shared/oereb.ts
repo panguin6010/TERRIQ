@@ -100,8 +100,13 @@ export async function fetchRestrictions(service: string, egrid: string, language
   return readRestrictions(await response.json());
 }
 
-/** What a canton makes of one entry: the zone, or null when the entry is not a zone (an overlay, a hint, a line). */
-export type ReadZone = (restriction: Restriction) => Pick<ZoneRule, "code" | "name" | "use"> | null;
+/**
+ * What a canton makes of one entry: the zone, or null when the entry is not a zone (an overlay, a hint, a line).
+ * Figures are only needed here when they depend on the entry. Otherwise they belong in the canton's `rules`.
+ */
+export type ReadZone = (
+  restriction: Restriction,
+) => (Pick<ZoneRule, "code" | "name" | "use"> & Partial<ZoneRule> & { documentUrl?: string | null }) | null;
 
 const BUILDING = new Set<ZoneUse>(["residential", "mixed", "centre", "work"]);
 /** A building zone on less than this share of the plot is usually an inaccurate border. */
@@ -126,8 +131,9 @@ export function mainZone(restrictions: Restriction[], readZone: ReadZone): PlotZ
     }
     const provisions = restriction.documents.filter((document) => document.kind === "provision");
     zones.set(key, {
-      code: zone.code, name: zone.name, use: zone.use, floors: null, azMin: null, azMax: null, share: restriction.share,
+      floors: null, azMin: null, azMax: null, share: restriction.share,
       documentUrl: (provisions.findLast((document) => RULEBOOK.test(document.title)) ?? provisions[0])?.url ?? null,
+      ...zone,
     });
   }
   const rank = (zone: PlotZone) => (BUILDING.has(zone.use) && zone.share >= SLIVER ? 1 : 0);
