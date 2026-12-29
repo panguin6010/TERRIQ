@@ -200,6 +200,11 @@ const plans: Record<number, Plan> = {
     ],
     read: () => import("./4123-windisch-plan.json"), documents: { "": 6633, " Nachverdichtung": 6633 },
   },
+  // Approved on 2023-01-18.
+  4134: {
+    zones: [...codes[4134]!.zones, other("BZ", "Beschränkte Bauzone", "restricted")],
+    read: () => import("./4134-duerrenaesch-plan.json"), documents: { "": 9334 },
+  },
   // Approved on 2017-09-06, with the change of 2025-09-24 that turned three areas into public land. The former municipality of Burg is left out.
   4139: {
     zones: [...codes[4139]!.zones, other("N", "Naturschutzzone", "restricted")],
@@ -244,6 +249,11 @@ const plans: Record<number, Plan> = {
   4208: {
     zones: [...codes[4208]!.zones, other("SB", "Spezialzone Brestenberg", "restricted"), other("SM", "Spezialzone Musterplatz", "restricted")],
     read: () => import("./4208-seengen-plan.json"), documents: { "": 4753 },
+  },
+  // Approved on 2013-07-03. The Zelgli area changed on 2014-05-07 is left out; the overlay LenzoPark of 2024-07-03 on part of G is not shown.
+  4210: {
+    zones: codes[4210]!.zones,
+    read: () => import("./4210-staufen-plan.json"), documents: { "": 4757 },
   },
   // Approved on 2023-06-07. Benzenschwil is an inset of the same plan. The two plots zoned only under a condition (§ 12 of the code) are left out.
   4234: { zones: codes[4234]!.zones, read: () => import("./4234-merenschwand-plan.json"), documents: { "": 9929, " Benzenschwil": 9929 } },
