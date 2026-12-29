@@ -42,6 +42,9 @@ const plans: Record<number, Plan> = {
     zones: codes[4006]!.zones,
     read: () => import("./4006-graenichen-plan.json"), documents: { "": 8669, " Liebegg": 8670 },
   },
+  // Approved on 2017-04-26. The overlays W2+, WA2+ and D+, where three storeys are possible under conditions, count as W2, WA2 and D.
+  // WA2 and WA3 are W2 and W3 with hatching, and have to agree with the federal zone type.
+  4008: { zones: codes[4008]!.zones, read: () => import("./4008-kuettigen-plan.json"), documents: { "": 7277 } },
   // Approved on 2001-05-09. The areas of the changes "Oberfeld/Muhenstrasse" (2008) and "Bürstenfabrik Walther" (2010) are left out.
   4010: { zones: codes[4010]!.zones, read: () => import("./4010-oberentfelden-plan.json"), documents: { "": 2188 } },
   // Approved on 2008-09-24. Plots whose zone changed later (2017 to 2024) or was not approved are left out.
@@ -69,6 +72,13 @@ const plans: Record<number, Plan> = {
   4029: {
     zones: [...codes[4029]!.zones, other("Fg", "Familiengartenzone", "restricted")],
     read: () => import("./4029-gebenstorf-plan.json"), documents: { "": 8713 },
+  },
+  // Approved on 2018-03-14. The sawmill area of the change of 2020-01-22 is left out; the changes of 2023 only move narrow strips at the bypass and a lane.
+  4033: {
+    zones: [
+      ...codes[4033]!.zones, other("SPB", "Spezialzone Bestand", "restricted"), other("GB", "Zone für Gärtnerei- und Gartenbaubetriebe", "restricted"),
+    ],
+    read: () => import("./4033-mellingen-plan.json"), documents: { "": 861 },
   },
   // Approved on 2018-06-06. The change of 2018-10-17 only adds places for taller buildings.
   4034: {
@@ -131,6 +141,15 @@ const plans: Record<number, Plan> = {
     ],
     read: () => import("./4095-brugg-plan.json"), documents: { "": 8465 },
   },
+  // Approved on 2019-12-18. The plots that were sent back (1288, 2014, 2552) are left out. The areas "W2-N" are Wohnzone 2; there up
+  // to three storeys and a ratio of 0.6 can be allowed under conditions (§ 6 of the code).
+  4123: {
+    zones: [
+      ...codes[4123]!.zones, other("ZC", "Zone Campus", "mixed"), other("ZSp", "Zone alte Spinnerei", "mixed"), other("ZKu", "Zone Kunzareal", "mixed"),
+      other("ZR", "Zone Reisezentrum", "other"), other("ZK", "Zone Königsfelden", "restricted"), other("FZ", "Freihaltezone", "restricted"), other("FGZ", "Familiengartenzone", "restricted"),
+    ],
+    read: () => import("./4123-windisch-plan.json"), documents: { "": 6633, " Nachverdichtung": 6633 },
+  },
   // Approved on 2017-09-06, with the change of 2025-09-24 that turned three areas into public land. The former municipality of Burg is left out.
   4139: {
     zones: [...codes[4139]!.zones, other("N", "Naturschutzzone", "restricted")],
@@ -155,6 +174,12 @@ const plans: Record<number, Plan> = {
     ],
     read: () => import("./4236-muri-plan.json"), documents: { "": 6612 },
   },
+  // Approved on 2025-11-19. The strip between the railway and Landstrasse, which was not approved and keeps its zones of 2003, is left out.
+  // AR also holds the parts where the plan protects dwellings nearby and allows less noise.
+  4252: {
+    zones: [...codes[4252]!.zones, other("FN", "Zone für Freizeitnutzung", "restricted")],
+    read: () => import("./4252-kaiseraugst-plan.json"), documents: { "": 12948 },
+  },
   // Approved on 2011-02-23, with the changes "Leigrube" (W1), "Riburg" (W3) and "Zentrum" (Z). The Bata Park is left out, as are
   // the sports ground whose zone changed in 2015 and plots where the colours of the core zones could not be told apart.
   4254: {
@@ -172,6 +197,8 @@ const plans: Record<number, Plan> = {
     zones: [...codes[4271]!.zones, other("OE", "Zone für öffentliche Bauten und Anlagen", "public")],
     read: () => import("./4271-aarburg-plan.json"), documents: { "": 675, " 2016": 283 },
   },
+  // Approved on 2011-06-29, with the change of 2018-06-06 that gave the plots at Risigasse WA3.
+  4276: { zones: codes[4276]!.zones, read: () => import("./4276-koelliken-plan.json"), documents: { "": 3846, " 2018": 3851 } },
   // Approved on 2024-05-08. Plots touched by the changes "Deckel-Areal" (2024) and "erzo" (2026) are left out.
   4280: { zones: codes[4280]!.zones, read: () => import("./4280-oftringen-plan.json"), documents: { "": 10482 } },
   // Approved on 2024-05-01. The areas drawn on separate insets are left out.
