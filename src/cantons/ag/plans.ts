@@ -51,6 +51,15 @@ const plans: Record<number, Plan> = {
     ],
     read: () => import("./4021-baden-plan.json"), documents: { " Nord": 5053, " Süd": 5055, " Turgi": 9720 },
   },
+  // Approved on 2005-01-26, with the changes up to 2022 that gave the centre WG4, Kreuzäcker WGK and A1K, and the furniture store's
+  // sites A3 and A4. The plots of the change "Härdli" (2012) and those along the stream at Kreuzäcker are left out.
+  4040: {
+    zones: [
+      ...codes[4040]!.zones, other("WGK", "Wohn- und Gewerbezone Kreuzäcker", "mixed"), other("OE", "Zone für öffentliche Bauten und Anlagen", "public"),
+      other("WP", "Weinrebenparkzone", "restricted"), other("RH", "Reithofzone", "restricted"),
+    ],
+    read: () => import("./4040-spreitenbach-plan.json"), documents: { "": 258, " 2004": 262, " 2008": 264, " 2009": 265 },
+  },
   // Approved on 2026-10-28. The Klosterhalbinsel, the insets and plots on the border of two sub-areas are left out.
   4045: { zones: codes[4045]!.zones, read: () => import("./4045-wettingen-plan.json"), documents: { "": 13392 } },
   // Approved on 2014-03-26. The area of the change "Seewadel" (2026) is left out.
