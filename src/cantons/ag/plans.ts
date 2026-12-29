@@ -72,6 +72,12 @@ const plans: Record<number, Plan> = {
     zones: [...codes[4201]!.zones, { ...other("R4-", "Ringzone 4G-", "centre"), floors: 3 }],
     read: () => import("./4201-lenzburg-plan.json"), documents: { "": 13022 },
   },
+  // Three plans, approved on 2004-04-28. The area of the change "Habich-Dietschy-Strasse" (2009) is left out. The change of
+  // 2025-10-22 turned the Feldschlösschen site from A II into A IIa, with heights of 17 to 30 m.
+  4258: {
+    zones: [...codes[4258]!.zones, other("A IIa", "Arbeitszone IIa: Feldschlösschen", "work"), other("Stadtgraben", "Zone Stadtgraben", "restricted")],
+    read: () => import("./4258-rheinfelden-plan.json"), documents: { " West": 2980, " Mitte": 2976, " Ost": 2978 },
+  },
   // Approved on 2024-05-08. Plots touched by the changes "Deckel-Areal" (2024) and "erzo" (2026) are left out.
   4280: { zones: codes[4280]!.zones, read: () => import("./4280-oftringen-plan.json"), documents: { "": 10482 } },
   // Approved on 2024-05-01. The areas drawn on separate insets are left out.
