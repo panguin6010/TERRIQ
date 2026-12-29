@@ -46,6 +46,7 @@ export function LetterDialog({ plot, owner, letter, store, onClose }: Props) {
     setOwn(next);
     saveLetter(next);
   };
+  const missing = !sender.name.trim() || !(sender.contact.trim() || sender.address.trim());
   const place = sender.address.split("\n").map((line) => /^\d{4}\s+(.+)/.exec(line.trim())?.[1]).find(Boolean);
   const date = new Date().toLocaleDateString("de-CH", { day: "numeric", month: "long", year: "numeric" });
   const [subject, ...body] = text.split("\n");
@@ -71,7 +72,8 @@ export function LetterDialog({ plot, owner, letter, store, onClose }: Props) {
         <footer>
           <SaveNote state={letterState} />
           {own !== null && <button type="button" className="button" onClick={() => changeText(null)}>{t.resetLetter}</button>}
-          <button type="button" className="button primary" onClick={() => window.print()}>{t.print}</button>
+          {missing && <p className="secondary caption" role="status">{t.senderMissing}</p>}
+          <button type="button" className="button primary" disabled={missing} onClick={() => window.print()}>{t.print}</button>
         </footer>
       </dialog>
       <article className="print-letter" lang="de" aria-hidden>

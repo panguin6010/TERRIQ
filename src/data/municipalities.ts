@@ -1,6 +1,5 @@
-import { cantons, isCantonCode } from "@/cantons";
 import type { Database } from "@/db/client";
-import { importMunicipality } from "./import";
+import { dataVersion, importMunicipality } from "./import";
 
 export interface MunicipalityStatus {
   bfs: number;
@@ -30,15 +29,17 @@ export async function claimLoad(db: Database, bfs: number, name: string, canton:
 
 const MAX_AGE = 90 * 86_400_000;
 
-/** Old data, or data from before a release that may read this canton's zoning plan better. */
-export function isOutdated(row: { canton: string; loaded_at: string }, released = process.env.RELEASED_AT ?? "", now = Date.now()): boolean {
-  const loaded = Date.parse(row.loaded_at);
-  const readsPlan = isCantonCode(row.canton) && Boolean(cantons[row.canton].fetchExactZones);
-  return now - loaded > MAX_AGE || (readsPlan && loaded < Date.parse(released));
+/** Old data, or data read with an earlier version of the code. */
+export function isOutdated(row: { canton: string; loaded_at: string; data_version: string }, now = Date.now(), version = dataVersion(row.canton)): boolean {
+  return now - Date.parse(row.loaded_at) > MAX_AGE || row.data_version !== version;
 }
 
 /** Loads outdated municipalities again behind a search. Until that is done, the search keeps using what is there. */
 export async function refresh(db: Database, bfs: number[]): Promise<void> {
-  const rows = await db.call<{ bfs: number; name: string; canton: string; loaded_at: string }[]>("used", { bfs });
-  for (const row of rows.filter((candidate) => isOutdated(candidate)).slice(0, 3)) await (await claimLoad(db, row.bfs, row.name, row.canton))?.();
+  const rows = await db.call<{ bfs: number; name: string; canton: string; loaded_at: string; data_version: string }[]>("used", { bfs });
+  for (const row of rows.filter((candidate) => isOutdated(candidate)).slice(0, 3)) {
+    // Nobody waits for this, so it gives way to the loads that people wait for.
+    if ((await db.call<number>("loading")) > 0) return;
+    await (await claimLoad(db, row.bfs, row.name, row.canton))?.();
+  }
 }

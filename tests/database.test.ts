@@ -3,7 +3,7 @@ import type { MultiPolygon, Polygon } from "geojson";
 import pg from "pg";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import ag from "@/cantons/ag";
-import { storeMunicipality, type Extent, type MunicipalityData } from "@/data/import";
+import { dataVersion, storeMunicipality, type Extent, type MunicipalityData } from "@/data/import";
 import { lookUpZone } from "@/data/lookup";
 import { askOwner, ownerLookups, startOwner } from "@/data/owner";
 import { OwnerRefused } from "@/lib/owner";
@@ -53,7 +53,9 @@ beforeAll(async () => {
       { id: "1", geometry: box(0, 0, 400, 300), code: "11", name: "Wohnzonen", use: "residential" },
       { id: "2", geometry: box(5000, 5000, 10, 10), code: "11", name: "Wohnzonen", use: "residential" },
     ],
-    plots: [plot("1", box(0, 0, 50, 40)), plot("2", box(100, 0, 60, 40)), plot("3", box(0, 100, 400, 6)), plot("4", box(200, 0, 40, 40)), plot("5", box(600, 600, 60, 60))],
+    plots: [plot("1", box(0, 0, 50, 40)), plot("2", box(100, 0, 60, 40)), plot("3", box(0, 100, 400, 6)), plot("4", box(200, 0, 40, 40)), plot("6", box(0, 200, 100, 30)), plot("5", box(600, 600, 60, 60))],
+    // The street is 30 m wide, so only the survey tells that nobody builds there.
+    covers: [{ geometry: { type: "MultiPolygon", coordinates: [box(-10, 200, 500, 30).coordinates] } }],
     buildings: [
       { egid: "900", status: 1004, footprint: 120, floors: 2, year: 1960, e: E + 115, n: N + 15, address: "Weg 1, 4800 Zofingen" },
       { egid: "901", status: 1004, footprint: 400, floors: 4, year: 2010, e: E + 220, n: N + 20, address: "Weg 2, 4800 Zofingen" },
@@ -64,7 +66,7 @@ beforeAll(async () => {
   for (let round = 0; round < 2; round++) {
     const extent = await db.call<Extent>("import_start", { bfs: BFS, name: "Zofingen", canton: "AG", boundary });
     expect(extent).toMatchObject({ box: [E - 500, N - 500, E + 1000, N + 1000], hasExactZones: false });
-    expect(await storeMunicipality(db, BFS, "AG", data)).toEqual({ plots: 3, empty: 1 });
+    expect(await storeMunicipality(db, BFS, "AG", data)).toEqual({ plots: 4, empty: 2 });
   }
 });
 afterAll(async () => {
@@ -115,7 +117,7 @@ describe("search", () => {
   });
   it("looks only at the largest plots when there are too many", async () => {
     const answer = await db.call<{ capped: boolean; plots: { number: string }[]; zones: unknown[] }>("search", { bfs: [BFS], cantons: [], everywhere: false, minWidth: 0, limit: 1 });
-    expect(answer).toMatchObject({ capped: true, plots: [{ number: "2" }] });
+    expect(answer).toMatchObject({ capped: true, plots: [{ number: "6" }] });
     expect(answer.zones).toHaveLength(1);
   });
   it("covers a whole canton", async () => {
@@ -218,19 +220,20 @@ it("makes room by dropping what nobody searched, but never a municipality with w
   await load(11, 100);
   await load(12, 100);
   await db.call("used", { bfs: [11] });
-  await load(13, 9);
+  await load(13, 12);
   const left = await Promise.all([BFS, 11, 12, 13].map((bfs) => municipalityStatus(db, bfs)));
   expect(left.map(({ searchable }) => searchable)).toEqual([true, true, false, true]);
   await removeShortlistEntry(db, "AG-CH1");
 });
 
-it("loads again what is old, or older than a release for a canton with a plan", () => {
-  const row = (canton: string, loaded_at: string) => ({ canton, loaded_at });
+it("loads again what is old, or read by an earlier version of the code", () => {
   const now = Date.parse("2027-01-10");
-  expect(isOutdated(row("ZH", "2027-01-01"), "2027-01-02", now)).toBe(true);
-  expect(isOutdated(row("ZH", "2027-01-03"), "2027-01-02", now)).toBe(false);
-  expect(isOutdated(row("UR", "2027-01-01"), "2027-01-02", now)).toBe(false);
-  expect(isOutdated(row("UR", "2026-09-01"), "2027-01-02", now)).toBe(true);
+  const row = (loaded_at: string, data_version: string) => ({ canton: "ZH", loaded_at, data_version });
+  expect(isOutdated(row("2027-01-01", "2-a"), now, "2-b")).toBe(true);
+  expect(isOutdated(row("2027-01-01", "2-b"), now, "2-b")).toBe(false);
+  expect(isOutdated(row("2026-09-01", "2-b"), now, "2-b")).toBe(true);
+  expect(dataVersion("ZH", { ZH: "abc" })).toMatch(/-abc$/);
+  expect(dataVersion("UR", { UR: "abc" })).not.toContain("abc");
 });
 
 it("lets only one load of a municipality run at a time", async () => {

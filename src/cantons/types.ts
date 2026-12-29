@@ -53,6 +53,12 @@ export interface MunicipalityContext {
   bbox: [number, number, number, number];
 }
 
+/** Ground that nobody builds on: streets, railways, water and forest, as the cadastral survey draws them. */
+export interface GroundCover {
+  /** EPSG:2056 (LV95). */
+  geometry: MultiPolygon;
+}
+
 /** One plot of the cadastral survey. `id` starts with the canton's code. */
 export interface CadastralPlot {
   id: string;

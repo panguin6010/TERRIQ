@@ -59,7 +59,7 @@ export interface ZoneInfo {
   certainty: ZoneCertainty;
   options: ZoneOption[];
   nationalName: string | null;
-  /** Share of the plot in its main zone. */
+  /** Share of the plot in the zones that fit. */
   share: number;
   documentUrl: string | null;
 }
@@ -77,7 +77,10 @@ export interface PlotResult {
   egrid: string | null;
   address: string | null;
   area: number;
+  /** The part in zones that fit the request. */
   buildableArea: number;
+  /** Streets, railways, water and forest on the plot. */
+  coveredArea: number;
   usableWidth: number;
   center: [number, number];
   verdict: Verdict;

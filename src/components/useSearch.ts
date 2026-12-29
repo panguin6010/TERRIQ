@@ -2,11 +2,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { SearchResponse } from "@/app/api/search/route";
 import { filtersSchema, type Filters } from "@/search/types";
+import type { Namesake } from "@/search/resolve";
 import { api } from "./client";
 
 export interface PlaceLoad { bfs: number; name: string; progress: number; failed: boolean }
 
-const CANTON_PARALLEL = 2;
+/** One after the other, so that the database stays quick for the person who waits. */
+const CANTON_PARALLEL = 1;
 
 async function loadOne(bfs: number, signal: AbortSignal): Promise<void> {
   await api.load(bfs);
@@ -20,6 +22,7 @@ async function loadOne(bfs: number, signal: AbortSignal): Promise<void> {
 export function useSearch() {
   const [filters, setFilters] = useState<Filters | null>(null);
   const [notFound, setNotFound] = useState<string[]>([]);
+  const [namesakes, setNamesakes] = useState<Namesake[]>([]);
   const [answer, setAnswer] = useState<SearchResponse | null>(null);
   const [loads, setLoads] = useState<PlaceLoad[]>([]);
   const [cantonLoad, setCantonLoad] = useState<{ done: number; total: number } | null>(null);
@@ -33,6 +36,8 @@ export function useSearch() {
     const { signal } = (running.current = new AbortController());
     latest.current = next;
     setFilters(next);
+    // A town typed for another search is no longer in question.
+    setNamesakes((all) => all.filter(({ bfs }) => next.places.some((place) => place.kind === "municipality" && place.bfs === bfs)));
     setCantonLoad(null);
     setFailed(false);
     const url = new URL(window.location.href);
@@ -97,6 +102,7 @@ export function useSearch() {
     try {
       const parsed = await api.parse(text, signal);
       setNotFound(parsed.notFound);
+      setNamesakes(parsed.namesakes);
       await search(parsed.filters);
     } catch (error) {
       if (signal.aborted) return;
@@ -159,5 +165,5 @@ export function useSearch() {
     if (latest.current) void search(latest.current);
   }, [search]);
 
-  return { filters, notFound, answer, loads, busy, failed, ask, search, again, cantonLoad, loadCantons, stopLoading };
+  return { filters, notFound, namesakes, answer, loads, busy, failed, ask, search, again, cantonLoad, loadCantons, stopLoading };
 }

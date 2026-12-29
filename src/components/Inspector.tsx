@@ -73,6 +73,8 @@ function Body({ details, onDetails, onEntry, onZoneChange }: { details: PlotDeta
       <Section title={t.buildings}>
         <dl>
           <Row label={t.area}>{squareMetres(plot.area)}</Row>
+          {plot.buildableArea < plot.area * 0.97 && <Row label={t.fittingArea}>{squareMetres(plot.buildableArea)}</Row>}
+          {plot.coveredArea > plot.area * 0.05 && <Row label={t.coveredArea}>{squareMetres(plot.coveredArea)}</Row>}
           <Row label={t.buildings}>{plot.buildings || t.noBuildings}</Row>
           {plot.plannedBuildings > 0 && <Row label="">{t.planned(plot.plannedBuildings)}</Row>}
           {plot.development !== "empty" && <Row label={t.existingFloor}>{floorArea ?? t.unknownValue}</Row>}
@@ -125,6 +127,7 @@ function ZoneSection({ details, onDetails }: { details: PlotDetails; onDetails: 
       {state === "failed" && <p className="error" role="alert">{details.canLookUpZone ? t.lookupFailed : t.saveFailed}</p>}
       {details.zoneChoices.length > 0 && zone.certainty !== "confirmed" && <p className="secondary caption">{t.checkZoneHint}</p>}
       {details.restrictionsUrl && <a className="button wide" href={details.restrictionsUrl} target="_blank" rel="noreferrer">{t.openExtract} <Icon name="external" size={15} /></a>}
+      {details.restrictionsUrl && <p className="secondary caption">{t.extractHint}</p>}
       {details.zoneChoices.length > 0 && (zone.certainty === "confirmed"
         ? <button type="button" className="link" disabled={state === "busy"} onClick={() => void run(() => api.confirmZone(id, null))}>{t.undoZone}</button>
         : <label className="field"><span>{t.checkZone}</span>

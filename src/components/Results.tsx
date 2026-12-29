@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import type { SearchResponse } from "@/app/api/search/route";
 import { useLanguage } from "@/i18n/context";
+import type { Namesake } from "@/search/resolve";
 import type { Filters, PlotResult } from "@/search/types";
 import { Icon } from "./ui";
 import type { PlaceLoad } from "./useSearch";
@@ -13,6 +14,8 @@ interface Props {
   answer: SearchResponse | null;
   loads: PlaceLoad[];
   notFound: string[];
+  namesakes: Namesake[];
+  onFilters: (filters: Filters) => void;
   busy: boolean;
   failed: boolean;
   selected: string | null;
@@ -26,7 +29,7 @@ interface Props {
   onStopLoading: () => void;
 }
 
-export function Results({ filters, answer, loads, notFound, busy, failed, selected, hovered, saved, onSelect, onHover, onAgain, cantonLoad, onLoadCantons, onStopLoading }: Props) {
+export function Results({ filters, answer, loads, notFound, namesakes, onFilters, busy, failed, selected, hovered, saved, onSelect, onHover, onAgain, cantonLoad, onLoadCantons, onStopLoading }: Props) {
   const { t } = useLanguage();
   const nationalOnly = answer?.covered.filter((row) => !row.exact && !row.lookup).map((row) => row.name) ?? [];
   const areas = [...new Set(answer?.covered.filter((row) => row.areas).map((row) => row.canton))];
@@ -34,6 +37,13 @@ export function Results({ filters, answer, loads, notFound, busy, failed, select
   return (
     <div className="results" aria-busy={busy}>
       {notFound.map((name) => <p key={name} className="note warning">{t.notFound(name)}</p>)}
+      {namesakes.map(({ bfs, others }) => (
+        <p key={bfs} className="note">{t.namesake}{" "}
+          {others.map((other) => (
+            <button key={other.bfs} type="button" className="link" onClick={() => onFilters({ ...filters, places: filters.places.map((place) => (place.kind === "municipality" && place.bfs === bfs ? { kind: "municipality", ...other } : place)) })}>{other.name}{other.name.includes("(") ? "" : ` (${other.canton})`}</button>
+          )).flatMap((link, i) => (i ? [", ", link] : [link]))}
+        </p>
+      ))}
       {filters.places.length === 0 && <p className="note">{t.noPlace}</p>}
       {failed && <p className="note warning" role="alert">{t.offline} <button type="button" className="link" onClick={onAgain}>{t.retry}</button></p>}
       {loads.map((load) => load.failed ? (
