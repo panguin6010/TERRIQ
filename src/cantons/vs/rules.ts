@@ -367,4 +367,18 @@ export const rules = byNumber([
       public: "öB+A = Zone für öffentliche Bauten und Anlagen",
       other: "tour. B+A = Zone für touristische Bauten und Anlagen: f3",
     }),
+  municipality(6246, "Saint-Léonard", "Règlement communal des constructions et des zones, art. 120-128",
+    "https://stleonard.dunamibu.myhostpoint.ch/wp-content/uploads/2026/07/20180213_constructions_reglement.pdf", "1999-02-25", {
+      residential: `
+        R4 = Zone résidentielle R4: f4 az.6 h15
+        R3 = Zone résidentielle R3: f3 az.5 h12.5
+        R2 = Zone résidentielle R2: f2 az.45 h9.5
+        Ri2 = Zone d'habitations individuelles Ri2: f2 az.3 h9`,
+      mixed: "MI = Zone mixte MI: f2 az.5 h10",
+      centre: "V = Zone village V",
+      work: `
+        AR = Zone artisanale AR
+        IN = Zone industrielle IN`,
+      public: "EP = Zone d'équipements publics",
+    }),
 ]);
