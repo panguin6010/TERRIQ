@@ -136,6 +136,15 @@ const plans: Record<number, Plan> = {
     zones: [...codes[4047]!.zones, other("BM", "Betriebszone Mühle", "mixed")],
     read: () => import("./4047-wuerenlingen-plan.json"), documents: { "": 23 },
   },
+  // Approved on 2002-03-05. The areas the canton did not approve and those changed later are left out.
+  4048: {
+    zones: [
+      ...codes[4048]!.zones,
+      other("GUZ", "Gewässer- und Uferzone", "restricted"),
+      other("SPGG", "Spezialzone Gärtnerei", "restricted"),
+    ],
+    read: () => import("./4048-wuerenlos-plan.json"), documents: { "": 4192 },
+  },
   // Approved on 2015-11-04.
   4062: { zones: codes[4062]!.zones, read: () => import("./4062-berikon-plan.json"), documents: { "": 2633 } },
   // Approved on 2025-12-17, one plan each for Bremgarten and Hermetschwil-Staffeln.
@@ -201,6 +210,11 @@ const plans: Record<number, Plan> = {
   4144: { zones: codes[4144]!.zones, read: () => import("./4144-schoeftland-plan.json"), documents: { "": 7178 } },
   // Approved on 2020-03-04.
   4146: { zones: codes[4146]!.zones, read: () => import("./4146-unterkulm-plan.json"), documents: { "": 7186 } },
+  // Approved on 2011-03-09. The areas changed on 2025-12-10 are left out. Aa (vertical hatching) counts as A.
+  4163: {
+    zones: [...codes[4163]!.zones, other("GZ", "Grünzone", "restricted")],
+    read: () => import("./4163-frick-plan.json"), documents: { "": 1278 },
+  },
   // Approved on 2026-09-16. The Mülimärt area, where the plan leaves the old zone in force, is left out.
   4201: {
     zones: [...codes[4201]!.zones, { ...other("R4-", "Ringzone 4G-", "centre"), floors: 3 }],
@@ -215,6 +229,11 @@ const plans: Record<number, Plan> = {
       ...codes[4206]!.zones, other("I", "Industriezone", "work"), other("SK", "Spezialzone Kies- und Betonaufbereitung", "other"), other("FH", "Freihaltezone", "restricted"),
     ],
     read: () => import("./4206-rupperswil-plan.json"), documents: { "": 8437 },
+  },
+  // Approved on 2013-05-15.
+  4208: {
+    zones: [...codes[4208]!.zones, other("SB", "Spezialzone Brestenberg", "restricted"), other("SM", "Spezialzone Musterplatz", "restricted")],
+    read: () => import("./4208-seengen-plan.json"), documents: { "": 4753 },
   },
   // Approved on 2023-06-07. Benzenschwil is an inset of the same plan. The two plots zoned only under a condition (§ 12 of the code) are left out.
   4234: { zones: codes[4234]!.zones, read: () => import("./4234-merenschwand-plan.json"), documents: { "": 9929, " Benzenschwil": 9929 } },
