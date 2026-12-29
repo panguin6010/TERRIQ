@@ -1,6 +1,7 @@
 import type { Database } from "@/db/client";
 import { cantons, isCantonCode, municipalRules } from "@/cantons";
 import type { PlotZone, ZoneRule, ZoneUse } from "@/cantons/types";
+import { isCutoverBlocked } from "./municipality-cutover";
 import { isArea } from "@/data/unbuilt";
 import { judgeDevelopment, judgeParts, looksLikeStreet, MAX_COVERED, MIN_USABLE_WIDTH, type ZonePart } from "./match";
 import { NO_CRITERIA, type Filters, type PlotResult, type ZoneInfo, type ZoneOption } from "./types";
@@ -134,10 +135,10 @@ export async function searchPlots(db: Database, filters: Filters): Promise<Searc
     bfs: bfsWanted, cantons: cantonsWanted, everywhere: filters.places.length === 0,
     areaMin: filters.areaMin, areaMax: filters.areaMax, minWidth: MIN_USABLE_WIDTH,
   });
-  const covered = found.covered.map((row) => ({ ...row, lookup: isCantonCode(row.canton) && Boolean(cantons[row.canton].lookupZone), areas: found.plots.some((plot) => plot.bfs === row.bfs && isArea(plot.id)) }));
+  const covered = found.covered.filter((row) => !isCutoverBlocked(row.bfs)).map((row) => ({ ...row, lookup: isCantonCode(row.canton) && Boolean(cantons[row.canton].lookupZone), areas: found.plots.some((plot) => plot.bfs === row.bfs && isArea(plot.id)) }));
   const zones = byId(found.zones);
   const fitting = found.plots
-    .filter((row) => !looksLikeStreet(row.usable_width, row.buildable_area) && row.covered_area <= row.area * MAX_COVERED)
+    .filter((row) => !isCutoverBlocked(row.bfs) && !looksLikeStreet(row.usable_width, row.buildable_area) && row.covered_area <= row.area * MAX_COVERED)
     .flatMap((row) => toResult(row, zones, filters) ?? []);
   const wanted = (plot: PlotResult) =>
     filters.development === "all" ? plot.development === "empty" || plot.development === "underused" : plot.development === filters.development;
