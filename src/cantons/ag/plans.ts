@@ -64,6 +64,11 @@ const plans: Record<number, Plan> = {
     ],
     read: () => import("./4021-baden-plan.json"), documents: { " Nord": 5053, " Süd": 5055, " Turgi": 9720 },
   },
+  // Approved on 2018-02-28. Overlays inside W2, W2S and W3 that allow more storeys under conditions are not shown.
+  4026: {
+    zones: [...codes[4026]!.zones, other("PZ", "Parkzone", "restricted"), other("FH", "Freihaltezone", "restricted")],
+    read: () => import("./4026-ennetbaden-plan.json"), documents: { "": 870 },
+  },
   // Approved on 2016-08-17. WG2 and WG3 are W2 and W3 with hatching; every one agrees with the federal zone type. The small Spezialzone "Schönbühl" is left out.
   4027: {
     zones: [
@@ -168,6 +173,9 @@ const plans: Record<number, Plan> = {
     zones: [...codes[4141]!.zones, other("OE", "Zone für öffentliche Bauten und Anlagen", "public"), other("Bürgerheim", "Spezialzone Bürgerheim", "other")],
     read: () => import("./4141-reinach-plan.json"), documents: { "": 945 },
   },
+  // Approved on 2019-05-22. Left out: the area of the separate change "WSP" next to the station with the Zentrumserweiterungszone, and a
+  // few plots by the Suhre where the protection of the ensemble covers the colour. The change "Hegmatte" of 2025 only concerns farmland.
+  4144: { zones: codes[4144]!.zones, read: () => import("./4144-schoeftland-plan.json"), documents: { "": 7178 } },
   // Approved on 2020-03-04.
   4146: { zones: codes[4146]!.zones, read: () => import("./4146-unterkulm-plan.json"), documents: { "": 7186 } },
   // Approved on 2026-09-16. The Mülimärt area, where the plan leaves the old zone in force, is left out.
@@ -223,9 +231,21 @@ const plans: Record<number, Plan> = {
   4280: { zones: codes[4280]!.zones, read: () => import("./4280-oftringen-plan.json"), documents: { "": 10482 } },
   // Approved on 2024-05-01. The areas drawn on separate insets are left out.
   4282: { zones: codes[4282]!.zones, read: () => import("./4282-rothrist-plan.json"), documents: { "": 10486 } },
+  // Approved on 2013-12-11. WA3 is W3 with hatching. The Spezialzone Rütiweg is left out, its colour is close to that of A1.
+  4285: { zones: codes[4285]!.zones, read: () => import("./4285-strengelbach-plan.json"), documents: { "": 3425 } },
   // Approved on 2013-04-03. The change of 2021-04-07 turned an AR west of the station into WA4.
   // Here the federal zone type had to agree as well, because the plan is older than it.
   4289: { zones: zofingen.zones, read: () => import("./4289-zofingen-plan.json"), documents: { "": 4760, " 2021": 8261 } },
+  // Approved on 2012-09-05. Plots 1155 and 1156, whose zone a court removed in 2013, and the Spezialzone Höngerrai are left out.
+  // The plan has one colour for the three Arbeitszonen; they are told apart by their labels.
+  // The special rules of the dotted area in E2 (§ 12 of the code) are not shown.
+  4309: {
+    zones: [
+      ...codes[4309]!.zones, other("ZKS", "Zone Kloster Sion", "mixed"), other("LZ", "Lagerzone Chrüzacher", "other"), other("SC", "Spezialzone Chrüzacher", "other"),
+      other("FS", "Zone für Freizeit und Sport", "restricted"),
+    ],
+    read: () => import("./4309-klingnau-plan.json"), documents: { "": 3506 },
+  },
 };
 
 export async function readPlan(bfs: number): Promise<ExactZone[]> {
