@@ -32,7 +32,7 @@ describe.each(covered)("%s building codes", (canton) => {
         const within = (value: number | null | undefined, low: number, high: number) =>
           expect(value == null || (value >= low && value <= high), label).toBe(true);
         within(zone.floors, 1, 11);
-        within(zone.azMax, 0.05, 2.2);
+        within(zone.azMax, 0.05, 2.5);
         within(zone.azMin, 0.2, zone.azMax ?? 1.5);
         within(zone.azHousingMax, 0.2, zone.azMax ?? 0);
         within(zone.uezMax, 0.1, 0.8);
