@@ -53,6 +53,18 @@ const plans: Record<number, Plan> = {
     ],
     read: () => import("./4021-baden-plan.json"), documents: { " Nord": 5053, " Süd": 5055, " Turgi": 9720 },
   },
+  // Approved on 2018-06-06. The change of 2018-10-17 only adds places for taller buildings.
+  4034: {
+    zones: [...codes[4034]!.zones, other("Spezialzone Überdeckung A1", "Spezialzone Überdeckung A1", "other")],
+    read: () => import("./4034-neuenhof-plan.json"), documents: { "": 848 },
+  },
+  // Approved on 2014-03-19. The dwelling zone with limited height near the eastern forest edge is left out, and so is the change of 2019-12-11 at Hombergsteig 10.
+  4038: {
+    zones: [
+      ...codes[4038]!.zones, other("SF", "Zone für Sport und Freizeit", "public"), other("Gärtnerei", "Spezialzone Gärtnerei", "restricted"),
+    ],
+    read: () => import("./4038-obersiggenthal-plan.json"), documents: { "": 8612 },
+  },
   // Approved on 2005-01-26, with the changes up to 2022 that gave the centre WG4, Kreuzäcker WGK and A1K, and the furniture store's
   // sites A3 and A4. The plots of the change "Härdli" (2012) and those along the stream at Kreuzäcker are left out.
   4040: {
@@ -88,6 +100,13 @@ const plans: Record<number, Plan> = {
     zones: [...codes[4201]!.zones, { ...other("R4-", "Ringzone 4G-", "centre"), floors: 3 }],
     read: () => import("./4201-lenzburg-plan.json"), documents: { "": 13022 },
   },
+  // Approved on 2019-02-27. The Brühl area (KB), parts of which the assembly sent back, is left out.
+  4236: {
+    zones: [
+      ...codes[4236]!.zones, other("OE", "Zone für öffentliche Bauten und Anlagen", "public"), other("Spezialzone Im Roos", "Spezialzone Im Roos", "other"),
+    ],
+    read: () => import("./4236-muri-plan.json"), documents: { "": 6612 },
+  },
   // Approved on 2011-02-23, with the changes "Leigrube" (W1), "Riburg" (W3) and "Zentrum" (Z). The Bata Park is left out, as are
   // the sports ground whose zone changed in 2015 and plots where the colours of the core zones could not be told apart.
   4254: {
@@ -99,6 +118,11 @@ const plans: Record<number, Plan> = {
   4258: {
     zones: [...codes[4258]!.zones, other("A IIa", "Arbeitszone IIa: Feldschlösschen", "work"), other("Stadtgraben", "Zone Stadtgraben", "restricted")],
     read: () => import("./4258-rheinfelden-plan.json"), documents: { " West": 2980, " Mitte": 2976, " Ost": 2978 },
+  },
+  // Approved on 2015-06-24. The change of 2016-03-23 (Aarburg Nord) is read from its own plan, except the few plots at the northern end. Dwelling land under the special overlays Spiegelberg and Steinbille is left out.
+  4271: {
+    zones: [...codes[4271]!.zones, other("OE", "Zone für öffentliche Bauten und Anlagen", "public")],
+    read: () => import("./4271-aarburg-plan.json"), documents: { "": 675, " 2016": 283 },
   },
   // Approved on 2024-05-08. Plots touched by the changes "Deckel-Areal" (2024) and "erzo" (2026) are left out.
   4280: { zones: codes[4280]!.zones, read: () => import("./4280-oftringen-plan.json"), documents: { "": 10482 } },
