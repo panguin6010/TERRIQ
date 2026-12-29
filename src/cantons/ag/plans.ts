@@ -58,6 +58,15 @@ const plans: Record<number, Plan> = {
     zones: [...codes[4082]!.zones, other("Spezialzone Bahnhof Süd", "Spezialzone Bahnhof Süd", "mixed")],
     read: () => import("./4082-wohlen-plan.json"), documents: { "": 8081 },
   },
+  // Approved on 2021-03-24. The areas that were sent back or under appeal, which got their zones later or keep the old ones,
+  // are left out. Where "W2-N" is drawn, the town may allow three storeys and an AZ of 0.6 on conditions (§ 6).
+  4095: {
+    zones: [
+      ...codes[4095]!.zones, { ...other("W2-N", "Wohnzone 2 mit Nachverdichtung", "residential"), floors: 2, azMax: 0.5 },
+      other("ZC", "Zone Campus", "mixed"), other("WP", "Zone Waffenplatz", "public"),
+    ],
+    read: () => import("./4095-brugg-plan.json"), documents: { "": 8465 },
+  },
   // Approved on 2026-09-16. The Mülimärt area, where the plan leaves the old zone in force, is left out.
   4201: {
     zones: [...codes[4201]!.zones, { ...other("R4-", "Ringzone 4G-", "centre"), floors: 3 }],
