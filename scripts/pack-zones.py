@@ -39,7 +39,9 @@ def geom(b):
     return rd(o)[0]
 c=sqlite3.connect(sys.argv[1]); out=collections.defaultdict(list); v0=v1=0
 names={}
-for g,i,code,name,kt in c.execute('select geom,id,CH_CODE_HN,CH_BEZ_D,KT_KZ from "%s"' % sys.argv[3]):
+MOVED={700:'JU'}  # Moutier belongs to Jura since 2026, the files of 2022 still have it under Bern
+for g,i,code,name,kt,bfs in c.execute('select geom,id,CH_CODE_HN,CH_BEZ_D,KT_KZ,BFS_NO from "%s"' % sys.argv[3]):
+    kt=MOVED.get(bfs,kt)
     if g is None or (len(sys.argv)>4 and kt not in sys.argv[4].split(',')): continue
     names[code]=name
     for poly in geom(g):

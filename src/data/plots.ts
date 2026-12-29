@@ -15,14 +15,18 @@ const GROUND = "de/Bo_BoFlaeche_A";
 const STREET = /Strasse_Weg|Trottoir|Verkehrsinsel/;
 const FIXED = /Bahn|Flugplatz|^Gewaesser|geschlossener_Wald/;
 /** These cantons do not take part in the open data yet (list checked on 2026-12-28). Unbuilt areas stand in for their plots. */
-export const WITHOUT_PLOTS: ReadonlySet<string> = new Set<CantonCode>(["JU", "LU", "NE", "NW", "OW", "VD"]);
+const WITHOUT_PLOTS: ReadonlySet<string> = new Set<CantonCode>(["JU", "LU", "NE", "NW", "OW", "VD"]);
+
+/** Moutier belongs to Jura since 2026. The survey still files it under Bern, with its old number. */
+const FILED_ELSEWHERE: Record<number, string> = { 6831: "BE/700" };
+export const hasSurvey = (canton: string, bfs: number) => !WITHOUT_PLOTS.has(canton) || bfs in FILED_ELSEWHERE;
 
 export type Plot = CadastralPlot;
 
 export interface Survey { plots: Plot[]; covers: GroundCover[] }
 
 export async function fetchPlots(canton: string, bfs: number): Promise<Survey> {
-  const url = `${ARCHIVES}/${canton}/${bfs}.zip`;
+  const url = `${ARCHIVES}/${FILED_ELSEWHERE[bfs] ?? `${canton}/${bfs}`}.zip`;
   // One after the other, and only the shapes that count, so that the city of Zürich (280 MB) fits a server's memory.
   // Most ground is gardens, fields and buildings.
   const covers = await readLayer(url, GROUND, ["ART_TXT"], (row) => isCover(row.ART_TXT), toCovers);

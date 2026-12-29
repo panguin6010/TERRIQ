@@ -9,7 +9,7 @@ import { fetchFootprints, type Footprint } from "./footprints";
 import { fetchBoundary } from "./geoadmin";
 import { mapLimit } from "./http";
 import { readNationalZones, type NationalZone } from "./national-zones";
-import { fetchPlots, WITHOUT_PLOTS, type Plot } from "./plots";
+import { fetchPlots, hasSurvey, type Plot } from "./plots";
 import { readUnbuilt } from "./unbuilt";
 
 /** Plots below this size are left out. No request will ever ask for them. */
@@ -67,7 +67,7 @@ export async function importMunicipality(db: Database, bfs: number, report: Repo
 async function readMunicipality(bfs: number, name: string, canton: string, { box, wgs, hasExactZones }: Extent): Promise<MunicipalityData> {
   const adapter = isCantonCode(canton) ? cantons[canton] : undefined;
   // The survey needs the most memory by far, so nothing else is read beside it.
-  const survey = WITHOUT_PLOTS.has(canton) || adapter?.fetchPlots
+  const survey = !hasSurvey(canton, bfs) || adapter?.fetchPlots
     ? { plots: await (adapter?.fetchPlots?.({ bfs, name, bbox: box }) ?? readUnbuilt(canton, box)), covers: [] }
     : await fetchPlots(canton, bfs);
   const [nationalZones, exactZones, footprints, buildings] = await Promise.all([
