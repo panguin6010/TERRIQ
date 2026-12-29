@@ -20,6 +20,9 @@ const REGISTER_EXISTING = [1004, 1005];
 const REGISTER_PLANNED = [1001, 1002, 1003];
 /** One call to the database carries at most this much, so that it stays well within its time limit. */
 const CHUNK_ROWS = 500;
+const SMALLEST_CHUNK = 20;
+/** What Postgres calls a statement that ran out of time. */
+const STATEMENT_TIMEOUT = "57014";
 const CHUNK_BYTES = 1_500_000;
 const PARALLEL = 3;
 /** About 350 MB, so that a free database of 500 MB never fills up. */
@@ -117,7 +120,18 @@ export async function storeMunicipality(
   // Plots too narrow to build on stay behind, so they are not compared with anything.
   const wide = stored.flat().map(({ id, buildable }) => ({ id, width: usableWidth(buildable) })).filter(({ width }) => width >= MIN_USABLE_WIDTH);
   await db.call("import_analyze");
-  await mapLimit(chunks(wide), 2, (rows) => db.call("import_join", { bfs, existing: REGISTER_EXISTING, planned: REGISTER_PLANNED, rows }));
+  const join = async (rows: typeof wide): Promise<void> => {
+    try {
+      await db.call("import_join", { bfs, existing: REGISTER_EXISTING, planned: REGISTER_PLANNED, rows });
+    } catch (error) {
+      // Forests and river banks can make a few plots very slow to compare. Smaller steps stay within the time limit.
+      if (rows.length <= SMALLEST_CHUNK || !String(error).includes(STATEMENT_TIMEOUT)) throw error;
+      const half = Math.ceil(rows.length / 2);
+      await join(rows.slice(0, half));
+      await join(rows.slice(half));
+    }
+  };
+  await mapLimit(chunks(wide), 2, join);
   await report(0.95);
   return db.call<ImportSummary>("import_finish", { bfs, minWidth: MIN_USABLE_WIDTH, maxPlots: MAX_PLOTS, version: dataVersion(canton) });
 }

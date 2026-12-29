@@ -34,8 +34,9 @@ export async function preload(db: Database, now: () => number = Date.now): Promi
   const versions = Object.fromEntries(CANTON_CODES.map((canton) => [canton, dataVersion(canton)]));
   const loaded: number[] = [];
   const end = now() + WORK_MS;
-  while (now() < end) {
-    const bfs = await db.call<number | null>("next_load", { towns: PRELOADED, versions, maxPlots: ROOM });
+  // In turns, so that a release that makes many towns outdated does not hold up the missing ones.
+  for (let missingFirst = false; now() < end; missingFirst = !missingFirst) {
+    const bfs = await db.call<number | null>("next_load", { towns: PRELOADED, versions, maxPlots: ROOM, missingFirst });
     const place = MUNICIPALITIES.find((candidate) => candidate.bfs === bfs);
     if (!place) break;
     const load = await claimLoad(db, place.bfs, place.name, place.canton);
