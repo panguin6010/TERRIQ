@@ -244,12 +244,14 @@ it("loads again what is old, or read by an earlier version of the code", () => {
 });
 
 it("chooses what to load without being asked: outdated first, then missing, and nothing beside another load", async () => {
-  const next = (towns: number[], versions = {}, maxPlots = 1000) => db.call<number | null>("next_load", { towns, versions, maxPlots });
+  const next = (towns: number[], versions = {}, maxPlots = 1000, missingFirst = false) => db.call<number | null>("next_load", { towns, versions, maxPlots, missingFirst });
   await sql.query("delete from terriq.municipalities");
   expect(await next([21, 22])).toBe(21);
   await sql.query("insert into terriq.municipalities (bfs, name, canton, status, loaded_at, data_version, started_at) values (21, 'A', 'AG', 'ready', now(), '1', now())");
   expect(await next([21, 22], { AG: "1" })).toBe(22);
   expect(await next([21, 22], { AG: "2" })).toBe(21);
+  expect(await next([21, 22], { AG: "2" }, 1000, true)).toBe(22);
+  expect(await next([21], { AG: "2" }, 1000, true)).toBe(21);
   expect(await next([22], { AG: "1" }, 0)).toBeNull();
   await sql.query("insert into terriq.municipalities (bfs, name, canton, status, started_at) values (22, 'B', 'AG', 'error', now())");
   expect(await next([21, 22], { AG: "1" })).toBeNull();
