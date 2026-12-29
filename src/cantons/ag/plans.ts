@@ -37,6 +37,15 @@ const plans: Record<number, Plan> = {
   4001: { zones: codes[4001]!.zones, read: () => import("./4001-aarau-plan.json"), documents: { " Nord": 7121, " Ost": 9267, " Süd": 7125 } },
   // Approved on 2024-05-01. The plots that the plan leaves to a later change (Steinachermatt/Lostorf) are left out.
   4003: { zones: codes[4003]!.zones, read: () => import("./4003-buchs-plan.json"), documents: { "": 10492 } },
+  // Two plans, approved on 2016-03-30, and one for the former municipality of Turgi, approved on 2023-03-01.
+  // Here every zone had to agree with the federal zone type.
+  4021: {
+    zones: [
+      ...codes[4021]!.zones, other("SZ (Turgi)", "Spezialzone Spinnerei (Turgi)", "mixed"), other("OE", "Zone für öffentliche Bauten und Anlagen", "public"),
+      other("PA", "Parkzone", "restricted"), other("PZ", "Parkzone", "restricted"), other("FR", "Freihaltezone", "restricted"), other("FH", "Freihaltezone", "restricted"),
+    ],
+    read: () => import("./4021-baden-plan.json"), documents: { " Nord": 5053, " Süd": 5055, " Turgi": 9720 },
+  },
   // Approved on 2026-10-28. The Klosterhalbinsel, the insets and plots on the border of two sub-areas are left out.
   4045: { zones: codes[4045]!.zones, read: () => import("./4045-wettingen-plan.json"), documents: { "": 13392 } },
   // Approved on 2014-03-26. The area of the change "Seewadel" (2026) is left out.
