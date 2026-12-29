@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { cantons } from "@/cantons";
 import { ownerPage } from "@/cantons/bs/owner";
-import { luzernPhone, owner as luzern, readAnswer, registerOf } from "@/cantons/lu/owner";
+import { inApp as luzern, luzernPhone, owner as luzernOwner, readAnswer, registerOf } from "@/cantons/lu/owner";
 import { CANTON_CODES } from "@/cantons/types";
 
 const plot = { egrid: "CH743550890896", number: "3769", bfs: 1061, e: 2666200.4, n: 1211600.2 };
@@ -41,9 +41,9 @@ it("asks Luzern once, for the land register district of the plot", async () => {
   const fetcher = vi.fn(async (url: string | URL, _options?: RequestInit) =>
     Response.json(String(url).includes("geo.admin.ch") ? { results: [{ properties: { number: "3769", egris_egrid: plot.egrid, identnd: "LU04GBPER112" } }] } : answer));
   vi.stubGlobal("fetch", fetcher);
-  expect(await luzern.findUrl!(plot)).toBe("https://gravis.lu.ch/Eigentuemerabfrage/query;grundbuch=112;grundstueckNummer=3769");
+  expect(await luzernOwner.findUrl!(plot)).toBe("https://gravis.lu.ch/Eigentuemerabfrage/query;grundbuch=112;grundstueckNummer=3769");
   fetcher.mockClear();
-  expect((await luzern.inApp!.ask(plot, "079 123 45 67", "12345678")).left).toBe(9);
+  expect((await luzern.ask(plot, "079 123 45 67", "12345678")).left).toBe(9);
   const asked = fetcher.mock.calls.filter(([url]) => String(url).includes("gravis"));
   expect(asked).toHaveLength(1);
   expect(JSON.parse(String(asked[0]![1]!.body))).toMatchObject({ grundbuch: "112", grundstueckNummer: "3769", mobileNummer: "+41791234567", pin: "12345678" });

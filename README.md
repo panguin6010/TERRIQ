@@ -51,6 +51,6 @@ All storage is in `supabase/migrations`. Supabase applies new files there when t
 - **Fits**: the exact zone is known and meets the request. **Check zone**: the exact zone or one of its figures is not known, and the app says which zones are possible.
 - **Empty**: no building in the register, and less than 25 m² of outlines on the map. This can be shared land of the houses next to it.
 - **Underused**: less than half of the allowed floor area exists, or of the ground that may be covered where the zone limits coverage instead. Floor area is the footprint times the storeys in the building register, or an estimate from the building's height.
-- Owners are not in the data. Cantons publish them for one plot at a time and limit the number of lookups. A person clicks "Find owner", which counts against the canton's daily limit in `terriq.owner_lookups`. In Luzern the lookup runs inside the app with the person's own SMS code. Elsewhere the canton's page opens beside the app, and the person copies the result over.
+- Owners are not in the data. Cantons publish them for one plot at a time and limit the number of lookups. A person clicks "Find owner", which counts against the canton's daily limit in `terriq.owner_lookups`. The canton's page opens beside the app, and the person copies the result over. A lookup from inside the app is built for Luzern and stays off until the canton agrees.
 
 Plot sizes, zones and figures come from official sources without guarantee. Only the canton's extract (ÖREB) and the municipality's building code are binding.
