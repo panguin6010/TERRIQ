@@ -155,6 +155,11 @@ const plans: Record<number, Plan> = {
     ],
     read: () => import("./4063-bremgarten-plan.json"), documents: { "": 12968, " Hermetschwil": 12969 },
   },
+  // Approved on 2026-10-21. The zones Areal Bahnhof and Zentrum Mutschellen (hatching only) are left out; the Erhaltungs- und Erneuerungszone over M3 and M5 counts as M3 and M5.
+  4075: {
+    zones: [...codes[4075]!.zones, other("SE", "Spezialzone Erlenmatt", "restricted"), other("SB", "Spezialzone Burkertsmatt", "restricted")],
+    read: () => import("./4075-rudolfstetten-plan.json"), documents: { "": 13361 },
+  },
   // Approved on 2022-09-28 in two plans; the change of 2026-05-13 settles the three plots that the assembly had sent back.
   // Work zone and public land under dense hatching is left out.
   4080: {
@@ -215,6 +220,11 @@ const plans: Record<number, Plan> = {
     zones: [...codes[4163]!.zones, other("GZ", "Grünzone", "restricted")],
     read: () => import("./4163-frick-plan.json"), documents: { "": 1278 },
   },
+  // Approved on 2011-04-06. Plot 630, changed on 2014-09-03, is left out.
+  4200: {
+    zones: codes[4200]!.zones,
+    read: () => import("./4200-hunzenschwil-plan.json"), documents: { "": 2270 },
+  },
   // Approved on 2026-09-16. The Mülimärt area, where the plan leaves the old zone in force, is left out.
   4201: {
     zones: [...codes[4201]!.zones, { ...other("R4-", "Ringzone 4G-", "centre"), floors: 3 }],
@@ -250,6 +260,11 @@ const plans: Record<number, Plan> = {
     zones: [...codes[4252]!.zones, other("FN", "Zone für Freizeitnutzung", "restricted")],
     read: () => import("./4252-kaiseraugst-plan.json"), documents: { "": 12948 },
   },
+  // Approved on 2017-06-14. The areas sent back for revision are left out.
+  4253: {
+    zones: [...codes[4253]!.zones, other("SPZ", "Spezialzone Im Stigler", "restricted")],
+    read: () => import("./4253-magden-plan.json"), documents: { "": 883 },
+  },
   // Approved on 2011-02-23, with the changes "Leigrube" (W1), "Riburg" (W3) and "Zentrum" (Z). The Bata Park is left out, as are
   // the sports ground whose zone changed in 2015 and plots where the colours of the core zones could not be told apart.
   4254: {
@@ -278,6 +293,11 @@ const plans: Record<number, Plan> = {
   // Approved on 2013-04-03. The change of 2021-04-07 turned an AR west of the station into WA4.
   // Here the federal zone type had to agree as well, because the plan is older than it.
   4289: { zones: zofingen.zones, read: () => import("./4289-zofingen-plan.json"), documents: { "": 4760, " 2021": 8261 } },
+  // Approved on 2013-01-10. The Gewerbestrasse area changed on 2024-10-16 and the zones GJ and GW3 are left out.
+  4304: {
+    zones: codes[4304]!.zones,
+    read: () => import("./4304-doettingen-plan.json"), documents: { "": 2176 },
+  },
   // Approved on 2012-09-05. Plots 1155 and 1156, whose zone a court removed in 2013, and the Spezialzone Höngerrai are left out.
   // The plan has one colour for the three Arbeitszonen; they are told apart by their labels.
   // The special rules of the dotted area in E2 (§ 12 of the code) are not shown.
