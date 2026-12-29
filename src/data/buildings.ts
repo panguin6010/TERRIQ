@@ -32,7 +32,8 @@ export function toBuildings(buildings: string, entrances: string): Building[] {
     const entrance = Number(row.EDID);
     const known = addresses.get(row.EGID!);
     if (!row.STRNAME || (known && known.entrance <= entrance)) continue;
-    const street = [row.STRNAME, row.DEINR].filter(Boolean).join(" ");
+    // Sheds and annexes are numbered like "17a.1", which is not an address a letter reaches.
+    const street = [row.STRNAME, row.DEINR?.split(".")[0]].filter(Boolean).join(" ");
     addresses.set(row.EGID!, { entrance, address: [street, [row.DPLZ4, row.DPLZNAME].filter(Boolean).join(" ")].filter(Boolean).join(", ") });
   }
   return [...readTable(buildings)].flatMap((row) =>

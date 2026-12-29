@@ -6,13 +6,24 @@ import { lookUpZone, namePlot } from "@/data/lookup";
 import { ownerLookups } from "@/data/owner";
 import { handler, NotFound } from "@/lib/api";
 import { getOutlines, getPlot, NATIONAL_CREDITS } from "@/search/search";
+import { filtersSchema, type Filters } from "@/search/types";
 
 export const maxDuration = 60;
 type Context = { params: Promise<{ id: string }> };
 
-async function details(id: string) {
+/** The search that the plot was opened from. */
+function filtersOf(request: Request): Filters | undefined {
+  const text = new URL(request.url).searchParams.get("f");
+  try {
+    return text ? filtersSchema.parse(JSON.parse(text)) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+async function details(id: string, filters?: Filters) {
   const db = await getDb();
-  const [found, outline, entry, lookups] = await Promise.all([getPlot(db, id), getOutlines(db, [id]), getShortlistEntry(db, id), ownerLookups(db, id)]);
+  const [found, outline, entry, lookups] = await Promise.all([getPlot(db, id, filters), getOutlines(db, [id]), getShortlistEntry(db, id), ownerLookups(db, id)]);
   if (!found) throw new NotFound();
   const { point } = found;
   const plot = found.plot.number ? found.plot : { ...found.plot, ...(await namePlot(db, id, point)) };
@@ -38,13 +49,13 @@ async function details(id: string) {
 }
 export type PlotDetails = Awaited<ReturnType<typeof details>>;
 
-export const GET = handler<Context>(async (_request, { params }) => details((await params).id));
+export const GET = handler<Context>(async (request, { params }) => details((await params).id, filtersOf(request)));
 
 /** Asks the canton for the exact zone of this plot. */
-export const POST = handler<Context>(async (_request, { params }) => {
+export const POST = handler<Context>(async (request, { params }) => {
   const { id } = await params;
   if (!(await lookUpZone(await getDb(), id))) throw new NotFound();
-  return details(id);
+  return details(id, filtersOf(request));
 });
 
 /** Records the zone a person read in the official extract, or takes it back with null. */
@@ -59,5 +70,5 @@ export const PATCH = handler<Context>(async (request, { params }) => {
     z.enum(known as [string, ...string[]]).parse(confirmedZone);
   }
   await db.call("confirm_zone", { id, code: confirmedZone });
-  return details(id);
+  return details(id, filtersOf(request));
 });

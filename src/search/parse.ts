@@ -51,7 +51,7 @@ function readPlaces(text: string): string[] {
   );
   for (const match of text.matchAll(pattern)) {
     const canton = /kanton|kt\.|canton/i.test(match[0]);
-    for (const part of match[1]!.split(/\s*(?:,|\/|&|\s(?:und|oder|and|or)\s)\s*/i)) {
+    for (const part of match[1]!.split(/\s*(?:,|\/|&|\s(?:und|oder|and|or|(?:im|in|in the)(?=\s+(?:kanton|canton)))\s)\s*/i)) {
       const name = part.replace(/^(?:in|im)\s+/i, "").replace(/\s+/g, " ").trim();
       if (name.length < 2 || /^(?:zone|wohnzone|der|die|das|einer?|the|schweiz|switzerland|an?)\b/i.test(name)) continue;
       names.push(canton && !/^(?:kanton|canton|kt)/i.test(name) ? `Kanton ${name}` : name);
@@ -63,7 +63,10 @@ function readPlaces(text: string): string[] {
 /** Understands the usual ways to ask for land in German and English, without any outside service. */
 export function parseRequest(input: string): ParsedRequest {
   const criteria: Criteria = { ...NO_CRITERIA };
-  let text = ` ${input.normalize("NFC")} `;
+  let text = ` ${input.normalize("NFC")} `
+    // The dot in "St. Gallen" does not end a sentence, and "à bâtir" is not a place.
+    .replace(/(?<!\p{L})(ste?)\.\s*(?=\p{L})/giu, "$1 ")
+    .replace(/(?<!\p{L})(?:à (?:bâtir|batir|construire|vendre)|a (?:costruire)|constructibles?)(?!\p{L})/giu, " ");
   const take = (pattern: string, read: (match: RegExpExecArray) => void) => {
     const match = new RegExp(pattern, "iu").exec(text);
     if (!match) return false;

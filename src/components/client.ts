@@ -3,6 +3,7 @@ import type { PlotDetails } from "@/app/api/plots/[id]/route";
 import type { OwnerFound, OwnerStart } from "@/data/owner";
 import type { MunicipalityStatus } from "@/data/municipalities";
 import type { Sender, ShortlistEntry, ShortlistPatch } from "@/lib/shortlist";
+import type { Namesake } from "@/search/resolve";
 import type { Filters, Place } from "@/search/types";
 
 /** An answer other than success. `reason` and `detail` are what the server said, see src/lib/api.ts. */
@@ -27,17 +28,22 @@ async function call<T>(url: string, method = "GET", body?: unknown, signal?: Abo
 }
 
 const plotUrl = (id: string) => `/api/plots/${encodeURIComponent(id)}`;
+/** With the search on screen, so that the plot is judged like in the list. */
+const judgedUrl = (id: string) => {
+  const filters = new URL(window.location.href).searchParams.get("f");
+  return filters ? `${plotUrl(id)}?f=${encodeURIComponent(filters)}` : plotUrl(id);
+};
 const entryUrl = (id: string) => `/api/shortlist/${encodeURIComponent(id)}`;
 
 export const api = {
-  parse: (text: string, signal: AbortSignal) => call<{ filters: Filters; notFound: string[] }>("/api/parse", "POST", { text }, signal),
+  parse: (text: string, signal: AbortSignal) => call<{ filters: Filters; notFound: string[]; namesakes: Namesake[] }>("/api/parse", "POST", { text }, signal),
   search: (filters: Filters, signal: AbortSignal) => call<SearchResponse>("/api/search", "POST", filters, signal),
   places: (text: string, signal: AbortSignal) => call<{ places: { bfs: number; name: string; canton: string }[] }>(`/api/places?q=${encodeURIComponent(text)}`, "GET", undefined, signal),
   load: (bfs: number) => call<MunicipalityStatus>(`/api/municipalities/${bfs}`, "POST"),
   status: (bfs: number, signal: AbortSignal) => call<MunicipalityStatus>(`/api/municipalities/${bfs}`, "GET", undefined, signal),
-  plot: (id: string, signal: AbortSignal) => call<PlotDetails>(plotUrl(id), "GET", undefined, signal),
-  confirmZone: (id: string, confirmedZone: string | null) => call<PlotDetails>(plotUrl(id), "PATCH", { confirmedZone }),
-  lookUpZone: (id: string) => call<PlotDetails>(plotUrl(id), "POST"),
+  plot: (id: string, signal: AbortSignal) => call<PlotDetails>(judgedUrl(id), "GET", undefined, signal),
+  confirmZone: (id: string, confirmedZone: string | null) => call<PlotDetails>(judgedUrl(id), "PATCH", { confirmedZone }),
+  lookUpZone: (id: string) => call<PlotDetails>(judgedUrl(id), "POST"),
   startOwner: (id: string) => call<OwnerStart>(`${plotUrl(id)}/owner`, "POST", { step: "open" }),
   sendOwnerCode: (id: string, phone: string) => call<unknown>(`${plotUrl(id)}/owner`, "POST", { step: "code", phone }),
   askOwner: (id: string, phone: string, code: string) => call<OwnerFound>(`${plotUrl(id)}/owner`, "POST", { step: "ask", phone, code }),

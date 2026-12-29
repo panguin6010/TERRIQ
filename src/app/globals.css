@@ -70,7 +70,8 @@ a { color: var(--accent); }
 .map-root .maplibregl-ctrl-attrib { font: 11px var(--font); background: rgb(255 255 255 / 65%); border-radius: 12px; }
 
 /* Start screen */
-.hero { position: absolute; left: 50%; top: 24vh; translate: -50% 0; width: min(760px, calc(100vw - 32px)); display: grid; gap: 22px; }
+.hero > * { min-width: 0; }
+.hero { grid-template-columns: minmax(0, 1fr); position: absolute; left: 50%; top: 24vh; translate: -50% 0; width: min(760px, calc(100vw - 32px)); display: grid; gap: 22px; }
 .hero::before { content: ""; position: absolute; inset: -140px -200px; z-index: -1; background: radial-gradient(closest-side, rgb(243 247 251 / 96%), rgb(243 247 251 / 78%) 45%, rgb(243 247 251 / 0%)); pointer-events: none; }
 .hero h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; font-weight: 700; letter-spacing: -.024em; text-align: center; text-wrap: balance; }
 .search-form { display: flex; align-items: center; gap: 10px; border-radius: 999px; }

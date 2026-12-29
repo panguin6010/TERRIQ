@@ -1,26 +1,37 @@
-import { isCantonCode } from "@/cantons";
-import { searchMunicipalities } from "@/data/geoadmin";
 import { cantonFromName } from "./parse";
+import { findMunicipalities, spotMunicipalities, type Municipality } from "./places";
 import type { Place } from "./types";
 
-const plain = (value: string) => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+/** Several municipalities share the name that was typed. `bfs` was taken, `others` is what it could mean as well. */
+export interface Namesake { bfs: number; others: Municipality[] }
 
-/** Turns typed names into official municipalities and cantons. */
-export async function resolvePlaces(names: string[]): Promise<{ places: Place[]; notFound: string[] }> {
-  const places: Place[] = [];
+/** Turns typed names into official municipalities and cantons. `text` is the whole request, for names that were not seen as such. */
+export function resolvePlaces(names: string[], text = ""): { places: Place[]; notFound: string[]; namesakes: Namesake[] } {
+  const cantons = new Set(names.flatMap((name) => cantonFromName(name) ?? []));
+  const towns: Municipality[][] = [];
   const notFound: string[] = [];
+  const read = (name: string): boolean => {
+    const hits = findMunicipalities(name);
+    if (hits.length) towns.push(hits);
+    return hits.length > 0;
+  };
   for (const name of names) {
-    const canton = cantonFromName(name);
-    if (canton) {
-      places.push({ kind: "canton", canton });
-      continue;
-    }
-    const hits = await searchMunicipalities(name);
-    // The service also returns near misses, so only a name that starts with what was typed counts.
-    const wanted = plain(name);
-    const hit = hits.find((h) => plain(h.name) === wanted) ?? hits.find((h) => plain(h.name).startsWith(wanted));
-    if (hit && isCantonCode(hit.canton)) places.push({ kind: "municipality", bfs: hit.bfs, name: hit.name, canton: hit.canton });
-    else notFound.push(name);
+    // "à bâtir à Lausanne" still holds the town.
+    if (cantonFromName(name) || read(name) || spotMunicipalities(name).filter(read).length) continue;
+    notFound.push(name);
   }
-  return { places, notFound };
+  if (towns.length === 0 && cantons.size === 0 && spotMunicipalities(text).filter(read).length) notFound.length = 0;
+
+  const places = new Map<string, Place>();
+  const namesakes: Namesake[] = [];
+  for (const hits of towns) {
+    // "Wil im Kanton St. Gallen" is one town, not a town and a canton.
+    const inCanton = hits.find(({ canton }) => cantons.has(canton));
+    const town = inCanton ?? hits[0]!;
+    if (inCanton) cantons.delete(inCanton.canton);
+    else if (hits.length > 1) namesakes.push({ bfs: town.bfs, others: hits.slice(1) });
+    places.set(String(town.bfs), { kind: "municipality", ...town });
+  }
+  for (const canton of cantons) places.set(canton, { kind: "canton", canton });
+  return { places: [...places.values()].slice(0, 10), notFound, namesakes };
 }

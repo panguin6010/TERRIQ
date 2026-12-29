@@ -1,5 +1,5 @@
 import type { MultiPolygon } from "geojson";
-import type { CadastralPlot, CantonCode } from "@/cantons/types";
+import type { CadastralPlot, CantonCode, GroundCover } from "@/cantons/types";
 import { UpstreamError } from "./http";
 import { readDbf, readPolygons, type Attributes } from "./shapefile";
 import { readRemoteZip } from "./zip";
@@ -10,17 +10,26 @@ import { readRemoteZip } from "./zip";
  */
 const ARCHIVES = "https://api3.geo.admin.ch/featureattachments/ch.swisstopo-vd.amtliche-vermessung/DM01AVCH24D/SHP";
 const LAYER = "de/Li_Liegenschaft_A";
+const GROUND = "de/Bo_BoFlaeche_A";
+/** Survey classes on which nobody builds. The names are the same in every canton. */
+const COVER = /Strasse_Weg|Trottoir|Verkehrsinsel|Bahn|Flugplatz|^Gewaesser|geschlossener_Wald/;
 /** These cantons do not take part in the open data yet (list checked on 2026-12-28). Unbuilt areas stand in for their plots. */
 export const WITHOUT_PLOTS: ReadonlySet<string> = new Set<CantonCode>(["JU", "LU", "NE", "NW", "OW", "VD"]);
 
 export type Plot = CadastralPlot;
 
-export async function fetchPlots(canton: string, bfs: number): Promise<Plot[]> {
+export interface Survey { plots: Plot[]; covers: GroundCover[] }
+
+export async function fetchPlots(canton: string, bfs: number): Promise<Survey> {
   const url = `${ARCHIVES}/${canton}/${bfs}.zip`;
-  const files = await readRemoteZip(url, [`${LAYER}.dbf`, `${LAYER}.shp`]);
+  const files = await readRemoteZip(url, [`${LAYER}.dbf`, `${LAYER}.shp`, `${GROUND}.dbf`, `${GROUND}.shp`]);
   const plots = toPlots(canton, readDbf(files.get(`${LAYER}.dbf`)!), readPolygons(files.get(`${LAYER}.shp`)!));
   if (plots.length === 0) throw new UpstreamError(new URL(url).host, null, `no plots in ${url}`);
-  return plots;
+  return { plots, covers: toCovers(readDbf(files.get(`${GROUND}.dbf`)!), readPolygons(files.get(`${GROUND}.shp`)!)) };
+}
+
+export function toCovers(rows: Attributes[], shapes: (MultiPolygon | null)[]): GroundCover[] {
+  return rows.flatMap((row, index) => (shapes[index] && COVER.test(row.ART_TXT ?? "") ? [{ geometry: shapes[index] }] : []));
 }
 
 /** A plot cut in two by a road has one row per part. */

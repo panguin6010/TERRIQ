@@ -10,6 +10,6 @@ export const maxDuration = 30;
 export const POST = handler(async (request) => {
   const { text } = z.object({ text: z.string().trim().min(1).max(1000) }).parse(await request.json());
   const { placeNames, criteria } = (await parseWithClaude(text)) ?? parseRequest(text);
-  const { places, notFound } = await resolvePlaces(placeNames);
-  return { filters: { ...criteria, places } satisfies Filters, notFound };
+  const { places, notFound, namesakes } = resolvePlaces(placeNames, text);
+  return { filters: { ...criteria, places } satisfies Filters, notFound, namesakes };
 });

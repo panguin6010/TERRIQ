@@ -2,7 +2,7 @@ import type { Geometry, MultiPolygon, Position } from "geojson";
 import polylabel from "polylabel";
 import type { Database } from "@/db/client";
 import { cantons, isCantonCode } from "@/cantons";
-import type { ExactZone } from "@/cantons/types";
+import type { ExactZone, GroundCover } from "@/cantons/types";
 import { MIN_USABLE_WIDTH } from "@/search/match";
 import { fetchBuildings, type Building } from "./buildings";
 import { fetchFootprints, type Footprint } from "./footprints";
@@ -32,11 +32,19 @@ export interface MunicipalityData {
   exactZones: ExactZone[] | null;
   nationalZones: NationalZone[];
   plots: Plot[];
+  covers: GroundCover[];
   buildings: Building[];
   footprints: Footprint[];
 }
 
 type Report = (progress: number) => Promise<void> | void;
+/** Raise this when loading itself changes, so that every municipality is loaded again on its next search. */
+const LOADER = "2";
+/** Changes with the loader, and with the canton's code where that reads the zoning plan while loading. */
+export function dataVersion(canton: string, versions = JSON.parse(process.env.CANTON_VERSIONS ?? "{}") as Record<string, string>): string {
+  const readsPlan = isCantonCode(canton) && Boolean(cantons[canton].fetchExactZones);
+  return readsPlan ? `${LOADER}-${versions[canton] ?? ""}` : LOADER;
+}
 export interface ImportSummary { plots: number; empty: number }
 
 /** Reads one municipality from the official downloads and stores it. Safe to run again. */
@@ -55,14 +63,14 @@ export async function importMunicipality(db: Database, bfs: number, report: Repo
 
 async function readMunicipality(bfs: number, name: string, canton: string, { box, wgs, hasExactZones }: Extent): Promise<MunicipalityData> {
   const adapter = isCantonCode(canton) ? cantons[canton] : undefined;
-  const [nationalZones, exactZones, footprints, plots, buildings] = await Promise.all([
+  const [nationalZones, exactZones, footprints, survey, buildings] = await Promise.all([
     readNationalZones(canton, box),
     adapter?.fetchExactZones ? exactZonesOrNone(bfs, hasExactZones, () => adapter.fetchExactZones!({ bfs, name, bbox: box })) : null,
     fetchFootprints(wgs),
-    adapter?.fetchPlots ? adapter.fetchPlots({ bfs, name, bbox: box }) : WITHOUT_PLOTS.has(canton) ? readUnbuilt(canton, box) : fetchPlots(canton, bfs),
+    WITHOUT_PLOTS.has(canton) || adapter?.fetchPlots ? { plots: await (adapter?.fetchPlots?.({ bfs, name, bbox: box }) ?? readUnbuilt(canton, box)), covers: [] } : fetchPlots(canton, bfs),
     fetchBuildings(bfs),
   ]);
-  return { nationalZones, exactZones, footprints, plots, buildings };
+  return { nationalZones, exactZones, footprints, ...survey, buildings };
 }
 
 /** A canton's outage only costs the exact zones, unless that would replace good data with worse. */
@@ -96,24 +104,25 @@ export async function storeMunicipality(
   await Promise.all([
     send("import_buildings", data.buildings),
     send("import_footprints", data.footprints),
+    send("import_covers", data.covers.filter(({ geometry }) => overlapsAny(boundsOf(geometry), zones))),
   ]);
   await report(0.65);
   const stored = await send<{ id: string; buildable: Geometry }[]>(
     "import_plots",
-    data.plots.filter((plot) => {
-      const box = boundsOf(plot.geometry);
-      return zones.some((zone) => zone[0] <= box[2] && zone[2] >= box[0] && zone[1] <= box[3] && zone[3] >= box[1]);
-    }),
+    data.plots.filter((plot) => overlapsAny(boundsOf(plot.geometry), zones)),
     { canton, minArea: MIN_AREA, minShare: MIN_SHARE },
   );
-  await report(0.85);
+  await report(0.8);
   // Measured here, because the PostGIS equivalent can run for minutes on long, thin roads.
-  await send("import_widths", stored.flat().map(({ id, buildable }) => ({ id, width: usableWidth(buildable) })));
+  // Plots too narrow to build on stay behind, so they are not compared with anything.
+  const wide = stored.flat().map(({ id, buildable }) => ({ id, width: usableWidth(buildable) })).filter(({ width }) => width >= MIN_USABLE_WIDTH);
   await db.call("import_analyze");
-  await db.call("import_join", { bfs, existing: REGISTER_EXISTING, planned: REGISTER_PLANNED });
+  await mapLimit(chunks(wide), 2, (rows) => db.call("import_join", { bfs, existing: REGISTER_EXISTING, planned: REGISTER_PLANNED, rows }));
   await report(0.95);
-  return db.call<ImportSummary>("import_finish", { bfs, minWidth: MIN_USABLE_WIDTH, maxPlots: MAX_PLOTS });
+  return db.call<ImportSummary>("import_finish", { bfs, minWidth: MIN_USABLE_WIDTH, maxPlots: MAX_PLOTS, version: dataVersion(canton) });
 }
+
+const overlapsAny = (box: Box, others: Box[]) => others.some((other) => other[0] <= box[2] && other[2] >= box[0] && other[1] <= box[3] && other[3] >= box[1]);
 
 export function chunks<T extends object>(rows: T[], maxRows = CHUNK_ROWS, maxBytes = CHUNK_BYTES): T[][] {
   const result: T[][] = [];
