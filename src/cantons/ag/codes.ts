@@ -264,7 +264,7 @@ export const codes = byNumber([
   code(4200, "Hunzenschwil", "§ 4", 2272, "2014-09-03",
     "E1 1 .3, E1W:r=Einfamilienhauszone 1 Wannenrain 1 .3, E2 2 .45, W3 3 .7, K 3 .7, ZZ:c=Zentrumszone - h17, WG 3 .7, D 3 .7, G - h14, I -"),
   code(4201, "Lenzburg", "§ 14", 10927, "2025-01-22",
-    "A:c=Altstadtzone -, R:c=Ringzone 4, SpBM:c=Spezialzone Bahnhofstrasse-Malaga 4, B:c=Bahnhofszone 4, SpGN:c=Spezialzone Gleis Nord -, SpAN:c=Spezialzone Aabach Nord - h20, WA3 3 .8-.9 h15.5, WA2 2 .6-.7 h12.5, W4 4 .7-.8 h16, W3 3 .6-.7 h14.5, W2a 2 .55 h11.5, W2b 2 .35 h11.5, AR1 - h15, AR2 - h20"),
+    "A:c=Altstadtzone -, R4:c=Ringzone 4G 4, R3:c=Ringzone 3G 3, WS:c=Weitere Schutzzonen B–L -, WG 14.5:m=Wohn- und Gewerbezone WG 14.5 -, SpBM:c=Spezialzone Bahnhofstrasse-Malaga 4, B:c=Bahnhofszone 4, SpGN:c=Spezialzone Gleis Nord -, SpAN:c=Spezialzone Aabach Nord - h20, WA3 3 .8-.9 h15.5, WA2 2 .6-.7 h12.5, W4 4 .7-.8 h16, W3 3 .6-.7 h14.5, W2a 2 .55 h11.5, W2b 2 .35 h11.5, AR1 - h15, AR2 - h20"),
   code(4202, "Meisterschwanden", "§ 9", 8727, "2022-05-04",
     "K - .7/.9 h15, D - .6/.7 h12, W1 1 .4 h9.5, W2 2 .5 h10.5, W3 3 .6 h13, WG3 3 .7 h13, G -"),
   code(4203, "Möriken-Wildegg", "§ 14", 13265, "2026-06-10",
