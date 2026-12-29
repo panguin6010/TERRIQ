@@ -387,4 +387,44 @@ export const rules = byNumber([
         AA = Zone d'activités A: h12
         AAa = Zone d'activités A, secteur AAa (selon plan spécial)`,
     }),
+  municipality(6743, "Les Breuleux", "Règlement communal sur les constructions des Breuleux, adopté le 14 décembre 2004",
+    "https://www.breuleux.ch/files/47/Reglements/Reglement%20constructions.pdf", "2004-12-14", {
+      residential: `
+        HA = Zone d'habitation A: min.2 az.3 h10.5
+        HAa = Zone d'habitation A, secteur HAa (selon plan spécial)
+        HAb = Zone d'habitation A, secteur HAb (selon plan spécial)
+        HAc = Zone d'habitation A, secteur HAc (selon plan spécial)
+        HAd = Zone d'habitation A, secteur HAd (selon plan spécial)
+        HAe = Zone d'habitation A, secteur HAe (selon plan spécial)
+        HB = Zone d'habitation B: min.4 az.6 h13.5`,
+      mixed: `
+        MA = Zone mixte A: min.25 az.6 h13.5
+        MAa = Zone mixte A, secteur MAa (selon plan spécial)
+        MAb = Zone mixte A, secteur MAb (selon plan spécial)
+        MAc = Zone mixte A, secteur MAc (selon plan spécial)
+        MAd = Zone mixte A, secteur MAd: min.25 az.6 h7`,
+      centre: `
+        CA = Zone centre A
+        CB = Zone centre B`,
+      work: `
+        AA = Zone d'activités A: h15.5
+        AAa = Zone d'activités A, secteur AAa (selon plan spécial)`,
+    }),
+  municipality(6778, "Bure", "Règlement communal sur les constructions de Bure",
+    "https://www.bure.ch/Htdocs/Files/v/f8624256f987097ac17f345583e3fa41b9c9014d03481f4a3e22e1fab0133a20.pdf/R18-Reglement-communal-sur-les-constructions-des-le-30.08.2024.pdf", "2024-08-30", {
+      residential: `
+        HA = Zone d'habitation A (IBUS min. 0.33): h10.5
+        HAb = Zone d'habitation A, secteur HAb (IBUS min. 0.33): h10.5
+        HAa = Zone d'habitation A, secteur HAa (IBUS min. 0.33, selon plan spécial)
+        HAc = Zone d'habitation A, secteur HAc (IBUS min. 0.47): h13.5`,
+      mixed: "MA = Zone mixte A (IBUS min. 0.53): h10.5",
+      centre: `
+        CA = Zone centre A (IBUS min. 0.53)
+        CAa = Zone centre A, secteur CAa (IBUS min. 0.53)
+        CAb = Zone centre A, secteur CAb (IBUS min. 0.53)
+        CB = Zone centre B (IBUS min. 0.67)
+        CBa = Zone centre B, secteur CBa (IBUS min. 0.67)
+        CBb = Zone centre B, secteur CBb (IBUS min. 0.67)`,
+      work: "AA = Zone d'activités A (IBUS min. 0.53): h13.5",
+    }),
 ]);

@@ -3,7 +3,7 @@ import { byNumber } from "../shared/rules";
 
 /**
  * The French-speaking codes call the AZ "indice u". Where a code allows more with a special plan, the figure without it is given.
- * Limits on ridges (Monthey) and façades (Sion, Evolène) are not total heights, so those are left out.
+ * Limits on ridges (Monthey, Steg-Hohtenn, Saas-Grund) and façades (Sion, Evolène) are not total heights, so those are left out.
  * Saas-Fee's Bauvolumenziffer is only given in the zone's name. Storeys do not count the attic in Troistorrents.
  */
 export const rules = byNumber([
@@ -303,5 +303,68 @@ export const rules = byNumber([
       public: `
         OEBA = Zone für öffentliche Bauten und Anlagen
         OETBA = Zone für öffentliche und touristische Bauten und Anlagen`,
+    }),
+  municipality(6154, "Port-Valais", "Règlement communal des constructions et des zones de Port-Valais, art. 70-85",
+    "https://www.port-valais.ch/data/documents/Constructions/Reglements/RCCZhomologule16.06.2021.pdf", "2021-06-16", {
+      residential: `
+        Zone 2 = Zone habitation forte densité: min.5 az.6 h17
+        Zone 3A = Zone habitation moyenne densité A: min.4 az.5 h12
+        Zone 3B = Zone habitation moyenne densité B: min.3 az.4 h12
+        Zone 4 = Zone habitation faible densité: az.3 h9`,
+      mixed: `
+        Zone 5 = Zone mixte L résidentielle et touristique (selon plan de quartier)
+        Zone 6 = Zone mixte A résidentielle et touristique: az.5 h12
+        Zone 9 = Zone mixte T3 intérêt public et logement: h12`,
+      centre: "Zone 1 = Zone village (sans indice)",
+      work: `
+        Zone 8 = Zone mixte T2 commerces et bureaux (hôtel jusqu'à 17 m): f3 h12
+        Zone 10 = Zone artisanale A: h10
+        Zone 11 = Zone artisanale B La Bretagne: h10
+        Zone 12 = Zone industrielle: h15`,
+      public: "Zone 14 = Zone de constructions et d'installations d'intérêt public",
+      other: `
+        Zone 7 = Zone mixte T1 équipements touristiques: h12
+        Zone 13 = Zone de camping résidentiel`,
+    }),
+  municipality(6204, "Steg-Hohtenn", "Bau- und Zonenreglemente von Steg, Art. 69-77, und Hohtenn, Art. 75-81 (steg-hohtenn.ch/_doc/4290602)",
+    "https://www.steg-hohtenn.ch/_doc/4290599", "2010-06-09", {
+      residential: `
+        W2 (Steg) = Steg, Wohnzone 2: f2 az.6
+        W3 (Steg) = Steg, Wohnzone 3: f3 az.8
+        W4 (Steg) = Steg, Wohnzone 4: f4 az1
+        W5 (Steg) = Steg, Wohnzone 5: f5 az1.2
+        W5-A (Steg) = Steg, Wohnzone 5-A (nur mit Quartierplan): f5 az1.3
+        W1 (Hohtenn) = Hohtenn, Wohnzone 1: f1 az.3
+        W2 (Hohtenn) = Hohtenn, Wohnzone 2: f2 az.6
+        W3 (Hohtenn) = Hohtenn, Wohnzone 3: f3 az.8`,
+      mixed: `
+        WG3 (Steg) = Steg, Wohn- und Gewerbezone 3: f3 az.8
+        WG4 (Steg) = Steg, Wohn- und Gewerbezone 4: f4 az1
+        WG5 (Steg) = Steg, Wohn- und Gewerbezone 5: f5 az1.2`,
+      centre: `
+        D (Steg) = Steg, Dorfzone: f3
+        K (Steg) = Steg, Kernzone: f5 az1.5
+        D (Hohtenn) = Hohtenn, Dorfzone: f2`,
+      work: `
+        G (Steg) = Steg, Gewerbezone
+        I (Steg) = Steg, Industriezone
+        G (Hohtenn) = Hohtenn, Gewerbezone
+        I (Hohtenn) = Hohtenn, Industriezone`,
+      public: `
+        ö B+A (Steg) = Steg, Zone für öffentliche Bauten und Anlagen
+        ö B+A (Hohtenn) = Hohtenn, Zone für öffentliche Bauten und Anlagen`,
+    }),
+  municipality(6291, "Saas-Grund", "Bau- und Zonenreglement der Gemeinde Saas-Grund, Art. 69-76",
+    "https://www.3910.ch/bauamt.html?file=files%2FDateien%2FOnline_Schalter%2FReglemente%2FBaureglement.pdf&cid=4987", "2011-03-30", {
+      residential: `
+        W1 = Wohnzone 1: f2 az.4
+        W2 = Wohnzone 2 (auch W2-A, W2-ZSN, W2-ZSN-QP): f2 az.6
+        W3 = Wohnzone 3 (auch W3-A, W3-ZSN, W3-ZSN-QP): f3 az.9
+        W4 = Wohnzone 4 (auch W4-ZSN-QP): f4 az1`,
+      centre: `
+        D = Dorfzone (auch D-ZSN): f3
+        D-A = Dorfzone Voralpen: f3`,
+      public: "öB+A = Zone für öffentliche Bauten und Anlagen",
+      other: "tour. B+A = Zone für touristische Bauten und Anlagen: f3",
     }),
 ]);
