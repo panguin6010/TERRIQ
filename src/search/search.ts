@@ -15,7 +15,7 @@ interface PlotRow {
   national_zones: { zoneId: number; share: number }[]; exact_zones: { zoneId: number; share: number }[];
   buildings: number; planned_buildings: number; footprint: number; floor_area: number | null;
   floor_area_source: "register" | "estimate" | null; confirmed_code: string | null; looked_up: PlotZone | null;
-  covered_area: number; enclosed_footprint: number; enclosed_floor_area: number;
+  covered_area: number; fixed_area: number; enclosed_footprint: number; enclosed_floor_area: number;
 }
 
 const fromRule = (rule: ZoneRule): ZoneOption => ({
@@ -88,7 +88,7 @@ export function describeZone(plot: PlotRow, zones: Map<number, ZoneRow>): ZoneIn
 function toResult(row: PlotRow, zones: Map<number, ZoneRow>, filters: Filters): PlotResult | null {
   const zone = describeZone(row, zones);
   if (!zone) return null;
-  const judged = judgeParts(zoneParts(row, zones, zone), row.area - row.covered_area, filters);
+  const judged = judgeParts(zoneParts(row, zones, zone), row.area - row.fixed_area, filters);
   if (!judged) return null;
   const plot = {
     buildings: row.buildings, footprint: row.footprint, floorArea: row.floor_area,

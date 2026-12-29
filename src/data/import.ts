@@ -39,7 +39,7 @@ export interface MunicipalityData {
 
 type Report = (progress: number) => Promise<void> | void;
 /** Raise this when loading itself changes, so that every municipality is loaded again on its next search. */
-const LOADER = "2";
+const LOADER = "3";
 /** Changes with the loader, and with the canton's code where that reads the zoning plan while loading. */
 export function dataVersion(canton: string, versions = JSON.parse(process.env.CANTON_VERSIONS ?? "{}") as Record<string, string>): string {
   const readsPlan = isCantonCode(canton) && Boolean(cantons[canton].fetchExactZones);

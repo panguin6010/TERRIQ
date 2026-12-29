@@ -51,6 +51,7 @@ export const en: Texts = {
   fittingArea: "Of that in a fitting zone", coveredArea: "Of that street, railway, water or forest",
   extractHint: "The extract also shows what is missing here, such as hazard zones, a duty to make a design plan, and building lines.",
   senderMissing: "To print, add your name and your address or phone number.",
+  zoneRead: "Read by us from the municipality’s zoning plan. Please check it in the official extract.",
   sharedLand: "May be shared land of the buildings next to it, such as a courtyard or parking.",
   rules: "Building code", rulesDate: (date) => `in force since ${date}`, document: "Legal document",
   save: "Save", saved: "Saved", remove: "Remove from shortlist",

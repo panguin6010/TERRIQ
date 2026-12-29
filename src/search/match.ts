@@ -70,7 +70,7 @@ const SMALLEST_FIT = 200;
 
 /**
  * A plot can lie in several zones. Only the ones that meet the request count for its size and floor area.
- * `usable`: the plot without streets, water and forest, which the wished size must leave.
+ * `usable`: the plot without railways, water and forest, which the wished size must leave.
  */
 export function judgeParts(parts: ZonePart[], usable: number, criteria: Criteria): { verdict: Verdict; unverified: Unverified[]; fitting: ZonePart[]; area: number } | null {
   const need = criteria.areaMin ?? SMALLEST_FIT;

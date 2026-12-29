@@ -108,7 +108,7 @@ function ZoneSection({ details, onDetails }: { details: PlotDetails; onDetails: 
     }
   };
   const single = zone.options.length === 1 ? zone.options[0]! : null;
-  const certainty = { exact: t.zoneExact, confirmed: t.zoneConfirmed, candidates: `${t.zoneNational}: ${zone.nationalName}`, national: t.zoneNational }[zone.certainty];
+  const certainty = { exact: details.zonesRead ? t.zoneRead : t.zoneExact, confirmed: t.zoneConfirmed, candidates: `${t.zoneNational}: ${zone.nationalName}`, national: t.zoneNational }[zone.certainty];
   return (
     <Section title={t.zone}>
       {single ? <ZoneFigures option={single} certain={zone.certainty !== "national"} /> : (

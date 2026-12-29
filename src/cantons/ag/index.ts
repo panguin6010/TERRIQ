@@ -8,6 +8,7 @@ const canton: CantonAdapter = {
   // The canton's zoning data and its plot extracts (ag.ch, api.geo.ag.ch) refuse requests from cloud servers.
   // The zones of some towns were read from their published plans (plans.ts). Elsewhere, plots carry the national zone type plus municipal rules.
   fetchExactZones: ({ bfs }) => readPlan(bfs),
+  zonesReadFromPlans: true,
   rules: { ...codes, [zofingen.bfs]: zofingen },
   restrictionsUrl: "https://api.geo.ag.ch/v2/oereb/extract/pdf/",
   owner: {
