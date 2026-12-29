@@ -1,12 +1,13 @@
 import type { CantonAdapter } from "../types";
 import { codes } from "./codes";
-import { zofingen, zofingenPlan } from "./4289-zofingen";
+import { readPlan } from "./plans";
+import { zofingen } from "./4289-zofingen";
 
 const canton: CantonAdapter = {
   code: "AG",
   // The canton's zoning data and its plot extracts (ag.ch, api.geo.ag.ch) refuse requests from cloud servers.
-  // Zofingen's zones were read from its published plan. Elsewhere, plots carry the national zone type plus municipal rules.
-  fetchExactZones: async ({ bfs }) => (bfs === zofingen.bfs ? zofingenPlan() : []),
+  // The zones of some towns were read from their published plans (plans.ts). Elsewhere, plots carry the national zone type plus municipal rules.
+  fetchExactZones: ({ bfs }) => readPlan(bfs),
   rules: { ...codes, [zofingen.bfs]: zofingen },
   restrictionsUrl: "https://api.geo.ag.ch/v2/oereb/extract/pdf/",
   owner: {
