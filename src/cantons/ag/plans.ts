@@ -64,6 +64,11 @@ const plans: Record<number, Plan> = {
     ],
     read: () => import("./4021-baden-plan.json"), documents: { " Nord": 5053, " Süd": 5055, " Turgi": 9720 },
   },
+  // Approved on 2022-04-06. The W3 along the main road with a special rule (§ 7 of the code) counts as W3.
+  4024: {
+    zones: [...codes[4024]!.zones, other("FG", "Familiengartenzone", "restricted")],
+    read: () => import("./4024-birmenstorf-plan.json"), documents: { "": 8709 },
+  },
   // Approved on 2018-02-28. Overlays inside W2, W2S and W3 that allow more storeys under conditions are not shown.
   4026: {
     zones: [...codes[4026]!.zones, other("PZ", "Parkzone", "restricted"), other("FH", "Freihaltezone", "restricted")],
@@ -149,11 +154,15 @@ const plans: Record<number, Plan> = {
     ],
     read: () => import("./4080-villmergen-plan.json"), documents: { "": 9122, " Ballygebiet": 9121, " 2026": 13133 },
   },
+  // Approved on 2014-02-26. Parts of D, W1 and G with a special rule in the code count as D, W1 and G.
+  4081: { zones: codes[4081]!.zones, read: () => import("./4081-widen-plan.json"), documents: { "": 4229 } },
   // Approved on 2014-03-26. The area of the change "Seewadel" (2026) is left out.
   4082: {
     zones: [...codes[4082]!.zones, other("Spezialzone Bahnhof Süd", "Spezialzone Bahnhof Süd", "mixed")],
     read: () => import("./4082-wohlen-plan.json"), documents: { "": 8081 },
   },
+  // Approved on 2014-02-26.
+  4083: { zones: codes[4083]!.zones, read: () => import("./4083-zufikon-plan.json"), documents: { "": 5500 } },
   // Approved on 2025-01-22. The hatched parts of A I and A II have special rules, which are not shown.
   4092: {
     zones: [...codes[4092]!.zones, other("SpP", "Spezialzone Pestalozzipark", "restricted"), other("SpN", "Spezialzone Neuhof", "other")],
