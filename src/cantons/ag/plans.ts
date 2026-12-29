@@ -11,6 +11,7 @@ const notForBuilding = [
   other("GG", "Grabengartenzone", "restricted"),
   other("PG", "Pflanzgartenzone", "restricted"),
   other("US", "Uferschutzzone", "restricted"),
+  other("BE", "Bestandeszone Hueb, Empert, Berg", "restricted"),
 ];
 
 interface Plan {
@@ -28,6 +29,13 @@ interface Plan {
  * purpose: the app then says that the zone has to be checked. When a plan changes, its polygons have to be read again.
  */
 const plans: Record<number, Plan> = {
+  // Approved on 2026-10-28. The Klosterhalbinsel, the insets and plots on the border of two sub-areas are left out.
+  4045: { zones: codes[4045]!.zones, read: () => import("./4045-wettingen-plan.json"), documents: { "": 13392 } },
+  // Approved on 2014-03-26. The area of the change "Seewadel" (2026) is left out.
+  4082: {
+    zones: [...codes[4082]!.zones, other("Spezialzone Bahnhof Süd", "Spezialzone Bahnhof Süd", "mixed")],
+    read: () => import("./4082-wohlen-plan.json"), documents: { "": 8081 },
+  },
   // Approved on 2024-05-08. Plots touched by the changes "Deckel-Areal" (2024) and "erzo" (2026) are left out.
   4280: { zones: codes[4280]!.zones, read: () => import("./4280-oftringen-plan.json"), documents: { "": 10482 } },
   // Approved on 2024-05-01. The areas drawn on separate insets are left out.
@@ -41,7 +49,9 @@ export async function readPlan(bfs: number): Promise<ExactZone[]> {
   const plan = plans[bfs];
   if (!plan) return [];
   const polygons = (await plan.read()).default as Record<string, number[][][][]>;
-  return [...plan.zones, ...notForBuilding].flatMap((zone) =>
+  // A town's own zones come first: G is a green zone in Rothrist, but commercial in Wohlen.
+  const zones = [...plan.zones, ...notForBuilding.filter(({ code }) => !plan.zones.some((own) => own.code === code))];
+  return zones.flatMap((zone) =>
     Object.entries(plan.documents).flatMap(([suffix, attachment]) =>
       (polygons[zone.code + suffix] ?? []).map((coordinates, i) => ({
         ...zone, sourceId: `${bfs} ${zone.code}${suffix} ${i}`, geometry: { type: "Polygon" as const, coordinates },
