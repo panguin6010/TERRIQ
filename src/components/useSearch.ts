@@ -9,6 +9,8 @@ export interface PlaceLoad { bfs: number; name: string; progress: number; failed
 
 /** One after the other, so that the database stays quick for the person who waits. */
 const CANTON_PARALLEL = 1;
+/** A long list of towns can require several large survey downloads. */
+const MUNICIPALITY_BATCH = 3;
 
 async function loadOne(bfs: number, signal: AbortSignal): Promise<void> {
   await api.load(bfs);
@@ -60,9 +62,10 @@ export function useSearch() {
         setLoads(found.missing.map(({ bfs, name, progress }) => ({ bfs, name, progress, failed: gaveUp.has(bfs) })));
         // Places that failed are not tried again until the person asks for it.
         const waiting = found.missing.filter(({ bfs }) => !gaveUp.has(bfs));
-        const loaded = await Promise.all(waiting.map((place) => follow(place, signal)));
-        waiting.forEach(({ bfs }, i) => { if (!loaded[i]) gaveUp.add(bfs); });
-        more = loaded.includes(true) && !signal.aborted;
+        const batch = waiting.slice(0, MUNICIPALITY_BATCH);
+        const loaded = await Promise.all(batch.map((place) => follow(place, signal)));
+        batch.forEach(({ bfs }, i) => { if (!loaded[i]) gaveUp.add(bfs); });
+        more = !signal.aborted && (waiting.length > batch.length || loaded.includes(true));
       }
     } catch (error) {
       if (signal.aborted) return;

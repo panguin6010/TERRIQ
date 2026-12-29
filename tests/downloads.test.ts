@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { toBuildings } from "@/data/buildings";
+import { searchMunicipalities } from "@/data/geoadmin";
 import { chunks } from "@/data/import";
 import { unpackZones } from "@/data/national-zones";
 import { hasSurvey, toPlots } from "@/data/plots";
@@ -83,6 +84,18 @@ it("splits rows by number and by size", () => {
 });
 
 afterEach(() => vi.unstubAllGlobals());
+
+it("keeps the canton in the selected municipality's official name", async () => {
+  vi.stubGlobal("fetch", async () => Response.json({ results: [
+    { attrs: { featureId: "4003", label: "<b>Buchs (AG)</b>" } },
+    { attrs: { featureId: "3271", label: "<b>Buchs (SG)</b>" } },
+  ] }));
+  expect(await searchMunicipalities("Buchs")).toEqual([
+    { bfs: 4003, name: "Buchs (AG)", canton: "AG" },
+    { bfs: 3271, name: "Buchs (SG)", canton: "SG" },
+  ]);
+});
+
 it("calls Supabase with the key in the header, and reports a failure without the request", async () => {
   const fetch = vi.fn(async () => new Response('{"a":1}'));
   vi.stubGlobal("fetch", fetch);

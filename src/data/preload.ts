@@ -5,23 +5,24 @@ import { dataVersion } from "./import";
 import { claimLoad } from "./municipalities";
 
 /**
- * Towns that are ready before anybody asks: the region of Zofingen, one or more in every canton, then the larger towns,
- * and the Aargau towns whose exact zones we read from their plans.
+ * Load the Zofingen region and priority towns first, before the plot budget can fill up.
+ * Then cover every canton, larger towns and the Aargau towns with zoning plans.
  * Every other municipality loads on its first search.
  */
 const TOWNS = `
 Zofingen, Oftringen, Rothrist, Aarburg, Strengelbach, Brittnau, Safenwil, Kölliken, Murgenthal, Vordemwald, Reiden, Olten,
-Aarau, Bern, Luzern, Altdorf (UR), Schwyz, Sarnen, Stans, Glarus, Zug, Fribourg, Solothurn, Basel, Liestal, Schaffhausen, Herisau, Appenzell,
-St. Gallen, Chur, Frauenfeld, Bellinzona, Lausanne, Sion, Neuchâtel, Genève, Delémont, Winterthur, Uster, Zürich,
-Lenzburg, Wohlen (AG), Baden, Wettingen, Suhr, Buchs (AG), Brugg, Rheinfelden, Spreitenbach, Möhlin, Oberentfelden, Reinach (AG),
-Langenthal, Sursee, Emmen, Kriens, Horw, Ebikon, Grenchen, Wangen bei Olten, Trimbach, Dübendorf, Dietikon, Wädenswil, Horgen, Wetzikon (ZH),
-Kloten, Bülach, Opfikon, Regensdorf, Volketswil, Illnau-Effretikon, Schlieren, Adliswil, Thalwil, Hinwil, Rüti (ZH), Pfäffikon, Affoltern am Albis,
+Luzern, Baden, Winterthur, Dübendorf, Schlieren, Spreitenbach, Rupperswil, Buchs (AG), Aarau, Dietikon, Emmen, Wollerau, Oberkirch, Zug, Baar, Freienbach, Meggen,
+Bern, Altdorf (UR), Schwyz, Sarnen, Stans, Glarus, Fribourg, Solothurn, Basel, Liestal, Schaffhausen, Herisau, Appenzell,
+St. Gallen, Chur, Frauenfeld, Bellinzona, Lausanne, Sion, Neuchâtel, Genève, Delémont, Uster, Zürich,
+Lenzburg, Wohlen (AG), Wettingen, Suhr, Brugg, Rheinfelden, Möhlin, Oberentfelden, Reinach (AG),
+Langenthal, Sursee, Kriens, Horw, Ebikon, Grenchen, Wangen bei Olten, Trimbach, Wädenswil, Horgen, Wetzikon (ZH),
+Kloten, Bülach, Opfikon, Regensdorf, Volketswil, Illnau-Effretikon, Adliswil, Thalwil, Hinwil, Rüti (ZH), Pfäffikon, Affoltern am Albis,
 Thun, Köniz, Biel/Bienne, Burgdorf, Steffisburg, Ostermundigen, Lyss, Münsingen, Spiez, Allschwil, Reinach (BL), Muttenz, Pratteln, Binningen, Münchenstein, Riehen,
-Baar, Cham, Risch, Freienbach, Einsiedeln, Küssnacht (SZ), Arth, Lachen, Rapperswil-Jona, Wil (SG), Gossau (SG), Uzwil, Buchs (SG), Altstätten, Flawil,
+Cham, Risch, Einsiedeln, Küssnacht (SZ), Arth, Lachen, Rapperswil-Jona, Wil (SG), Gossau (SG), Uzwil, Buchs (SG), Altstätten, Flawil,
 Kreuzlingen, Arbon, Amriswil, Weinfelden, Romanshorn, Neuhausen am Rheinfall, Davos, Landquart, Domat/Ems, Glarus Nord,
 Lugano, Locarno, Mendrisio, Chiasso, Bulle, Villars-sur-Glâne, Düdingen, Murten, Yverdon-les-Bains, Montreux, Renens (VD), Nyon, Vevey, Pully, Morges, Gland, Ecublens (VD), Prilly,
 Vernier, Lancy, Meyrin, Carouge (GE), Onex, Thônex, Versoix, Martigny, Monthey, Sierre, Brig-Glis, Visp, Naters, La Chaux-de-Fonds, Le Locle, Val-de-Travers, Porrentruy,
-Neuenhof, Obersiggenthal, Muri (AG), Untersiggenthal, Bremgarten (AG), Gränichen, Villmergen, Gebenstorf, Unterkulm, Fislisbach, Menziken, Windisch, Küttigen, Mellingen, Kaiseraugst, Rupperswil, Würenlingen, Merenschwand,
+Neuenhof, Obersiggenthal, Muri (AG), Untersiggenthal, Bremgarten (AG), Gränichen, Villmergen, Gebenstorf, Unterkulm, Fislisbach, Menziken, Windisch, Küttigen, Mellingen, Kaiseraugst, Würenlingen, Merenschwand,
 Unterentfelden, Möriken-Wildegg, Schöftland, Klingnau, Ennetbaden, Berikon, Oberrohrdorf, Niederrohrdorf, Birr, Zufikon, Widen, Birmenstorf (AG), Seengen, Frick, Würenlos, Rudolfstetten-Friedlisberg, Hunzenschwil,
 Döttingen, Magden, Staufen, Dürrenäsch, Seon`
   .split(",").map((name) => name.trim());

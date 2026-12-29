@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
+import { municipalityList } from "./places";
 import { criteriaSchema, DEVELOPMENT, LAND_USES, type ParsedRequest } from "./types";
 
 const answerSchema = z.object({
@@ -26,7 +27,7 @@ Use null for anything the request does not state. Do not add assumptions.`;
 
 /** Returns null whenever Claude gives no usable answer. The caller then uses the built-in reader. */
 export async function parseWithClaude(text: string): Promise<ParsedRequest | null> {
-  if (!process.env.ANTHROPIC_API_KEY) return null;
+  if (!process.env.ANTHROPIC_API_KEY || municipalityList(text)) return null;
   try {
     const response = await new Anthropic({ timeout: 12_000, maxRetries: 0 }).messages.parse({
       model: "claude-opus-5-6",
@@ -38,7 +39,8 @@ export async function parseWithClaude(text: string): Promise<ParsedRequest | nul
     if (response.stop_reason !== "end_turn" || !response.parsed_output) return null;
     const { placeNames, ...rest } = response.parsed_output;
     const criteria = criteriaSchema.safeParse(rest);
-    return criteria.success ? { placeNames: placeNames.slice(0, 10), criteria: criteria.data } : null;
+    // resolvePlaces applies the limit after resolving names and removing duplicates.
+    return criteria.success ? { placeNames, criteria: criteria.data } : null;
   } catch (error) {
     console.error("Reading the request with Claude failed:", error instanceof Error ? error.message : error);
     return null;

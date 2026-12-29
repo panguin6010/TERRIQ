@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useId, useState } from "react";
 import { useLanguage } from "@/i18n/context";
-import type { Filters, Place } from "@/search/types";
+import { MAX_PLACES, type Filters, type Place } from "@/search/types";
 import { api, placeKey } from "./client";
 import { Icon, NumberField, Segmented } from "./ui";
 
@@ -21,9 +21,9 @@ export function FilterPanel({ filters, cantonName, onChange }: { filters: Filter
             </span>
           );
         })}
-        <PlacePicker onPick={(place) => {
-          if (!filters.places.some((other) => placeKey(other) === placeKey(place))) set({ places: [...filters.places, place].slice(0, 10) });
-        }} />
+        {filters.places.length < MAX_PLACES && <PlacePicker onPick={(place) => {
+          if (!filters.places.some((other) => placeKey(other) === placeKey(place))) set({ places: [...filters.places, place] });
+        }} />}
       </div>
       <div className="filter-grid">
         <NumberField label={t.areaMin} unit="m²" value={filters.areaMin} onChange={(areaMin) => set({ areaMin })} />
@@ -84,7 +84,7 @@ function PlacePicker({ onPick }: { onPick: (place: Place) => void }) {
       {hits.length > 0 && (
         <ul id={listId} role="listbox" className="menu">
           {hits.map((hit) => (
-            <li key={hit.bfs} role="option" aria-selected={false}><button type="button" onClick={() => pick(hit)}>{hit.name}<span className="secondary">{hit.canton}</span></button></li>
+            <li key={hit.bfs} role="option" aria-selected={false}><button type="button" onClick={() => pick(hit)}>{hit.name.replace(/ \([A-Z]{2}\)$/, "")}<span className="secondary">{hit.canton}</span></button></li>
           ))}
         </ul>
       )}

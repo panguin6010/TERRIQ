@@ -1,6 +1,6 @@
 import { cantonFromName } from "./parse";
 import { findMunicipalities, spotMunicipalities, type Municipality } from "./places";
-import type { Place } from "./types";
+import { MAX_PLACES, type Place } from "./types";
 
 /** Several municipalities share the name that was typed. `bfs` was taken, `others` is what it could mean as well. */
 export interface Namesake { bfs: number; others: Municipality[] }
@@ -33,5 +33,5 @@ export function resolvePlaces(names: string[], text = ""): { places: Place[]; no
     places.set(String(town.bfs), { kind: "municipality", ...town });
   }
   for (const canton of cantons) places.set(canton, { kind: "canton", canton });
-  return { places: [...places.values()].slice(0, 10), notFound, namesakes };
+  return { places: [...places.values()].slice(0, MAX_PLACES), notFound, namesakes };
 }

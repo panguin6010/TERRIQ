@@ -1,4 +1,5 @@
 import type { MultiPolygon, Polygon } from "geojson";
+import { MUNICIPALITIES } from "@/search/places";
 import { fetchJson, UpstreamError } from "./http";
 
 /**
@@ -19,9 +20,13 @@ export async function searchMunicipalities(text: string): Promise<MunicipalityHi
   const url = new URL(`${API}/api/SearchServer`);
   url.search = new URLSearchParams({ searchText: text, type: "locations", origins: "gg25", limit: "8" }).toString();
   const { results } = await fetchJson<{ results: { attrs: { featureId: string; label: string } }[] }>(url, 8_000);
-  return results.flatMap(({ attrs }) => {
+  return results.flatMap<MunicipalityHit>(({ attrs }) => {
+    // The picker and text search should use the same official name, including the canton in "Buchs (AG)".
+    const bfs = Number(attrs.featureId);
+    const known = MUNICIPALITIES.find((place) => place.bfs === bfs);
+    if (known) return [known];
     const match = /^(.*) \(([A-Z]{2})\)$/.exec(stripTags(attrs.label));
-    return match ? [{ bfs: Number(attrs.featureId), name: match[1]!, canton: match[2]! }] : [];
+    return match ? [{ bfs, name: match[1]!, canton: match[2]! }] : [];
   });
 }
 

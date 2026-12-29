@@ -22,7 +22,8 @@ export const criteriaSchema = z.object({
 });
 export type Criteria = z.infer<typeof criteriaSchema>;
 
-export const filtersSchema = criteriaSchema.extend({ places: z.array(placeSchema).max(10) });
+export const MAX_PLACES = 20;
+export const filtersSchema = criteriaSchema.extend({ places: z.array(placeSchema).max(MAX_PLACES) });
 export type Filters = z.infer<typeof filtersSchema>;
 
 export const NO_CRITERIA: Criteria = {

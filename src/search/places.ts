@@ -44,6 +44,12 @@ for (const [alias, name] of Object.entries(ALIASES)) for (const place of byKey.g
 
 const LONGEST_NAME = 6;
 
+/** A pasted list of municipality names, optionally numbered. Leave sentences to the request parser. */
+export function municipalityList(text: string): string[] | null {
+  const names = text.split(/[,;\n]/).map((part) => part.trim().replace(/^\d+[.)]\s+/, "")).filter(Boolean);
+  return names.length > 1 && names.every((name) => byKey.has(key(name)) || byKey.has(loose(name))) ? names : null;
+}
+
 /** All municipalities that a typed name can mean, the likeliest first. */
 export function findMunicipalities(name: string): Municipality[] {
   const exact = byKey.get(key(name)) ?? byKey.get(loose(name));
