@@ -1,6 +1,7 @@
 import type { Database } from "@/db/client";
 import { CANTON_CODES } from "@/cantons/types";
-import { findMunicipalities, MUNICIPALITIES } from "@/search/places";
+import { findMunicipalities, municipalitiesAt } from "@/search/places";
+import { isCutoverBlocked } from "@/search/municipality-cutover";
 import { dataVersion } from "./import";
 import { claimLoad } from "./municipalities";
 
@@ -40,8 +41,8 @@ export async function preload(db: Database, now: () => number = Date.now): Promi
   const end = now() + WORK_MS;
   // In turns, so that a release that makes many towns outdated does not hold up the missing ones.
   for (let missingFirst = false; now() < end; missingFirst = !missingFirst) {
-    const bfs = await db.call<number | null>("next_load", { towns: PRELOADED, versions, maxPlots: ROOM, missingFirst });
-    const place = MUNICIPALITIES.find((candidate) => candidate.bfs === bfs);
+    const bfs = await db.call<number | null>("next_load", { towns: PRELOADED.filter((id) => !isCutoverBlocked(id, now())), versions, maxPlots: ROOM, missingFirst });
+    const place = municipalitiesAt(now()).find((candidate) => candidate.bfs === bfs);
     if (!place) break;
     const load = await claimLoad(db, place.bfs, place.name, place.canton);
     if (!load) break;
