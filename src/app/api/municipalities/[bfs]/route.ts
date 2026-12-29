@@ -5,7 +5,8 @@ import { fetchBoundary } from "@/data/geoadmin";
 import { getDb } from "@/db/client";
 import { handler } from "@/lib/api";
 
-export const maxDuration = 300;
+/** The most that Vercel allows. Zürich takes four minutes or more to load. */
+export const maxDuration = 800;
 type Context = { params: Promise<{ bfs: string }> };
 const readBfs = async ({ params }: Context) => z.coerce.number().int().positive().max(9999).parse((await params).bfs);
 

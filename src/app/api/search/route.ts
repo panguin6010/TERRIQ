@@ -6,7 +6,8 @@ import { handler } from "@/lib/api";
 import { getOutlines, searchPlots } from "@/search/search";
 import { filtersSchema } from "@/search/types";
 
-export const maxDuration = 300;
+/** The most that Vercel allows. Zürich takes four minutes or more to load. */
+export const maxDuration = 800;
 export type SearchResponse = Awaited<ReturnType<typeof search>>;
 
 async function search(request: Request) {

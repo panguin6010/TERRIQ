@@ -131,8 +131,12 @@ export async function storeMunicipality(
       await join(rows.slice(half));
     }
   };
-  await mapLimit(chunks(wide), 2, join);
-  await report(0.95);
+  const steps = chunks(wide);
+  let done = 0;
+  await mapLimit(steps, 2, async (rows) => {
+    await join(rows);
+    await report(0.8 + (0.15 * ++done) / steps.length);
+  });
   return db.call<ImportSummary>("import_finish", { bfs, minWidth: MIN_USABLE_WIDTH, maxPlots: MAX_PLOTS, version: dataVersion(canton) });
 }
 
