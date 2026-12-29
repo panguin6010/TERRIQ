@@ -11,4 +11,4 @@ export async function proxy(request: NextRequest) {
   return NextResponse.redirect(new URL("/login", request.url));
 }
 
-export const config = { matcher: ["/((?!login|api/login|_next/|draco/|maplibre/|icon|robots.txt).*)"] };
+export const config = { matcher: ["/((?!login|api/login|api/preload$|_next/|draco/|maplibre/|icon|robots.txt).*)"] };

@@ -11,7 +11,7 @@ cp .env.example .env.local   # then put the printed DATABASE_URL in it
 npm run dev
 ```
 
-The first search in a municipality loads it from the official services, which takes up to a minute. `npm run import -- Zofingen Uster` does that ahead of time.
+The first search in a municipality loads it from the official services, which takes up to a minute. `npm run import -- Zofingen Uster` does that ahead of time. On Vercel, `/api/preload` runs every four minutes. It loads the towns listed in `src/data/preload.ts`, and reloads what is outdated.
 
 `npm test`, `npm run typecheck` and `npm run lint` check the code. The tests use the database `terriq_test` and empty it each time.
 
@@ -22,6 +22,7 @@ The first search in a municipality loads it from the official services, which ta
 | `SUPABASE_URL`, `SUPABASE_SECRET_KEY` | in production | The Supabase project and its secret key (`sb_secret_...`). Server only. |
 | `DATABASE_URL` | for development | A local Postgres with PostGIS, used when the Supabase settings are empty. |
 | `APP_PASSWORD`, `SESSION_SECRET` | in production | The shared password, and a long random text that signs the login cookie. |
+| `CRON_SECRET` | no | A long random text. With it, only Vercel's schedule can start `/api/preload`. |
 | `ANTHROPIC_API_KEY` | no | Lets Claude read unusual requests. Without it, a built-in reader handles German and English. |
 
 ## How it works

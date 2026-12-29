@@ -47,7 +47,9 @@ const LONGEST_NAME = 6;
 /** All municipalities that a typed name can mean, the likeliest first. */
 export function findMunicipalities(name: string): Municipality[] {
   const exact = byKey.get(key(name)) ?? byKey.get(loose(name));
-  if (exact) return [...exact].sort((a, b) => Number(LARGEST.has(b.bfs)) - Number(LARGEST.has(a.bfs)));
+  // "Uzwil" is spelled like Uzwil (SG), and only sounds like Uezwil (AG).
+  const spelled = (place: Municipality) => Number(key(place.name).startsWith(key(name)));
+  if (exact) return [...exact].sort((a, b) => spelled(b) - spelled(a) || Number(LARGEST.has(b.bfs)) - Number(LARGEST.has(a.bfs)));
   // "Brig" for Brig-Glis, "Effretikon" for Illnau-Effretikon.
   const typed = key(name);
   return typed.length < 4 ? [] : MUNICIPALITIES.filter((place) => place.name.split(/[-\s/]/).some((_, i, words) => key(words.slice(i).join(" ")).startsWith(typed) && (i === 0 || key(words[i]!) === typed)))

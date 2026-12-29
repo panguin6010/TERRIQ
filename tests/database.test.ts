@@ -7,6 +7,8 @@ import { dataVersion, storeMunicipality, type Extent, type MunicipalityData } fr
 import { lookUpZone } from "@/data/lookup";
 import { askOwner, ownerLookups, startOwner } from "@/data/owner";
 import { OwnerRefused } from "@/lib/owner";
+import { PRELOADED } from "@/data/preload";
+import { MUNICIPALITIES } from "@/search/places";
 import { claimLoad, isOutdated, municipalityStatus } from "@/data/municipalities";
 import { connectLocal, type Database } from "@/db/client";
 import { getSender, listShortlist, removeShortlistEntry, saveSender, saveShortlistEntry } from "@/db/shortlist";
@@ -239,6 +241,28 @@ it("loads again what is old, or read by an earlier version of the code", () => {
   expect(isOutdated(row("2026-09-01", "2-b"), now, "2-b")).toBe(true);
   expect(dataVersion("ZH", { ZH: "abc" })).toMatch(/-abc$/);
   expect(dataVersion("UR", { UR: "abc" })).not.toContain("abc");
+});
+
+it("chooses what to load without being asked: outdated first, then missing, and nothing beside another load", async () => {
+  const next = (towns: number[], versions = {}, maxPlots = 1000) => db.call<number | null>("next_load", { towns, versions, maxPlots });
+  await sql.query("delete from terriq.municipalities");
+  expect(await next([21, 22])).toBe(21);
+  await sql.query("insert into terriq.municipalities (bfs, name, canton, status, loaded_at, data_version, started_at) values (21, 'A', 'AG', 'ready', now(), '1', now())");
+  expect(await next([21, 22], { AG: "1" })).toBe(22);
+  expect(await next([21, 22], { AG: "2" })).toBe(21);
+  expect(await next([22], { AG: "1" }, 0)).toBeNull();
+  await sql.query("insert into terriq.municipalities (bfs, name, canton, status, started_at) values (22, 'B', 'AG', 'error', now())");
+  expect(await next([21, 22], { AG: "1" })).toBeNull();
+  await sql.query("update terriq.municipalities set status = 'loading' where bfs = 22");
+  expect(await next([21, 23], { AG: "2" })).toBeNull();
+  await sql.query("delete from terriq.municipalities");
+});
+
+it("knows every town that is loaded ahead", () => {
+  expect(PRELOADED.filter((bfs) => !bfs)).toEqual([]);
+  expect(new Set(PRELOADED).size).toBe(PRELOADED.length);
+  const cantons = new Set(MUNICIPALITIES.filter(({ bfs }) => PRELOADED.includes(bfs)).map(({ canton }) => canton));
+  expect(cantons.size).toBe(26);
 });
 
 it("lets only one load of a municipality run at a time", async () => {
