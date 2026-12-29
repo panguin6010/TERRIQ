@@ -5,7 +5,8 @@ import { dataVersion } from "./import";
 import { claimLoad } from "./municipalities";
 
 /**
- * Towns that are ready before anybody asks: the region of Zofingen, one or more in every canton, then the larger towns.
+ * Towns that are ready before anybody asks: the region of Zofingen, one or more in every canton, then the larger towns,
+ * and the Aargau towns whose exact zones we read from their plans.
  * Every other municipality loads on its first search.
  */
 const TOWNS = `
@@ -19,7 +20,10 @@ Thun, Köniz, Biel/Bienne, Burgdorf, Steffisburg, Ostermundigen, Lyss, Münsinge
 Baar, Cham, Risch, Freienbach, Einsiedeln, Küssnacht (SZ), Arth, Lachen, Rapperswil-Jona, Wil (SG), Gossau (SG), Uzwil, Buchs (SG), Altstätten, Flawil,
 Kreuzlingen, Arbon, Amriswil, Weinfelden, Romanshorn, Neuhausen am Rheinfall, Davos, Landquart, Domat/Ems, Glarus Nord,
 Lugano, Locarno, Mendrisio, Chiasso, Bulle, Villars-sur-Glâne, Düdingen, Murten, Yverdon-les-Bains, Montreux, Renens (VD), Nyon, Vevey, Pully, Morges, Gland, Ecublens (VD), Prilly,
-Vernier, Lancy, Meyrin, Carouge (GE), Onex, Thônex, Versoix, Martigny, Monthey, Sierre, Brig-Glis, Visp, Naters, La Chaux-de-Fonds, Le Locle, Val-de-Travers, Porrentruy, Zürich`
+Vernier, Lancy, Meyrin, Carouge (GE), Onex, Thônex, Versoix, Martigny, Monthey, Sierre, Brig-Glis, Visp, Naters, La Chaux-de-Fonds, Le Locle, Val-de-Travers, Porrentruy, Zürich,
+Neuenhof, Obersiggenthal, Muri (AG), Untersiggenthal, Bremgarten (AG), Gränichen, Villmergen, Gebenstorf, Unterkulm, Fislisbach, Menziken, Windisch, Küttigen, Mellingen, Kaiseraugst, Rupperswil, Würenlingen, Merenschwand,
+Unterentfelden, Möriken-Wildegg, Schöftland, Klingnau, Ennetbaden, Berikon, Oberrohrdorf, Niederrohrdorf, Birr, Zufikon, Widen, Birmenstorf (AG), Seengen, Frick, Würenlos, Rudolfstetten-Friedlisberg, Hunzenschwil,
+Döttingen, Magden, Staufen, Dürrenäsch, Seon`
   .split(",").map((name) => name.trim());
 
 export const PRELOADED = TOWNS.map((name) => findMunicipalities(name)[0]?.bfs ?? 0);
