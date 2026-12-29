@@ -97,6 +97,14 @@ const plans: Record<number, Plan> = {
     ],
     read: () => import("./4063-bremgarten-plan.json"), documents: { "": 12968, " Hermetschwil": 12969 },
   },
+  // Approved on 2022-09-28 in two plans; the change of 2026-05-13 settles the three plots that the assembly had sent back.
+  // Work zone and public land under dense hatching is left out.
+  4080: {
+    zones: [
+      ...codes[4080]!.zones, other("S", "Schlosszone", "restricted"), other("U", "Uferschutzzone", "restricted"),
+    ],
+    read: () => import("./4080-villmergen-plan.json"), documents: { "": 9122, " Ballygebiet": 9121, " 2026": 13133 },
+  },
   // Approved on 2014-03-26. The area of the change "Seewadel" (2026) is left out.
   4082: {
     zones: [...codes[4082]!.zones, other("Spezialzone Bahnhof Süd", "Spezialzone Bahnhof Süd", "mixed")],
