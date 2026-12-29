@@ -45,18 +45,29 @@ it("AG finds known plots of Zofingen in their zone, once", async () => {
 });
 
 it.each<[town: string, bfs: number, codes: string, known: [plot: string, point: Position, code: string][]]>([
-  ["Oftringen", 4280, "K W2 W3 W4 WG3 WG4 SPA A1 A2 ÖBA PG US", [
+  ["Wettingen", 4045, "ZL|ZL B|ZL C|ZL D|ZB|ZBN A|ZBN B|ZBN C|D|BE|W2H|W2S|W2|W3A|W3|WA2|WA3|WA4|WA5|A1|A2|ÖBA|G", [
+    ["1898", [2667551, 1258030], "W2H"], ["4560", [2666861, 1256974], "W2S"], ["4973", [2666645, 1257952], "W2"], ["3865", [2666480, 1257675], "W3A"],
+    ["4457", [2666828, 1257248], "W3"], ["5313", [2667453, 1257465], "WA3"], ["5034", [2667241, 1257139], "WA4"], ["5249", [2666637, 1257457], "WA5"],
+    ["5058", [2666847, 1257613], "ZL"], ["5288", [2666864, 1257806], "ZL B"], ["917", [2667957, 1257083], "ZL C"], ["4448", [2666282, 1257065], "ZBN A"],
+    ["4198", [2665870, 1257059], "A1"], ["3413", [2668144, 1258011], "BE"],
+  ]],
+  ["Wohlen", 4082, "W1|W2|W3|WG2|WG3|WG4|K|Zone Steingasse|Spezialzone Bahnhof Süd|G|I|ÖBA|GR", [
+    ["2377", [2663694, 1245265], "W1"], ["551", [2663689, 1245131], "W2"], ["426", [2662399, 1244689], "W3"], ["5940", [2662489, 1246183], "WG2"],
+    ["5720", [2662331, 1246341], "WG3"], ["3350", [2663373, 1244461], "WG4"], ["2837", [2663455, 1244665], "K"], ["2408", [2663550, 1244882], "Zone Steingasse"],
+    ["2778", [2663431, 1243689], "G"], ["3838", [2662290, 1244929], "I"], ["1720", [2663368, 1245044], "ÖBA"],
+  ]],
+  ["Oftringen", 4280, "K|W2|W3|W4|WG3|WG4|SPA|A1|A2|ÖBA|PG|US", [
     ["1560", [2636546, 1240258], "K"], ["3465", [2636929, 1240043], "W2"], ["487", [2637864, 1239047], "W3"], ["404", [2637284, 1239104], "W4"],
     ["3517", [2637332, 1240360], "WG3"], ["3730", [2638160, 1239602], "WG3"], ["2929", [2637409, 1238844], "WG4"], ["2416", [2637379, 1239041], "WG4"],
   ]],
-  ["Rothrist", 4282, "Za Zb Zc W2 W3 WA3 WA4 SpG A1 A2 ÖBA G", [
+  ["Rothrist", 4282, "Za|Zb|Zc|W2|W3|WA3|WA4|SpG|A1|A2|ÖBA|G", [
     ["1250", [2633368, 1239547], "Za"], ["237", [2633871, 1239534], "Zb"], ["931", [2634945, 1239464], "Zc"], ["2052", [2634746, 1239828], "W2"],
     ["1667", [2635277, 1239539], "W3"], ["1744", [2633369, 1239372], "WA3"], ["1720", [2633515, 1239588], "WA4"], ["172", [2632688, 1238974], "A1"],
     ["3159", [2633299, 1239874], "A2"], ["3480", [2632957, 1239055], "ÖBA"],
   ]],
 ])("AG draws every zone of %s's plan and finds known plots in theirs", async (_, bfs, codes, known) => {
   const zones = await plan(bfs);
-  expect(new Set(zones.map(({ code }) => code))).toEqual(new Set(codes.split(" ")));
+  expect(new Set(zones.map(({ code }) => code))).toEqual(new Set(codes.split("|")));
   expect(new Set(zones.map(({ sourceId }) => sourceId)).size).toBe(zones.length);
   for (const [plot, point, code] of known) expect(zonesAt(zones, point).map((zone) => zone.code), plot).toEqual([code]);
 });
