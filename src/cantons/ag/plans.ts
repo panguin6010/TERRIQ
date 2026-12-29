@@ -6,7 +6,9 @@ const other = (code: string, name: string, use: ZoneRule["use"]): ZoneRule => ({
 /** Zones of the plans on which nothing can be built privately. */
 const notForBuilding = [
   other("ÖBA", "Zone für öffentliche Bauten und Anlagen", "public"),
+  other("ÖB", "Zone für öffentliche Bauten und Anlagen", "public"),
   other("G", "Grünzone", "restricted"),
+  other("Gr", "Grünzone", "restricted"),
   other("GR", "Grünzone", "restricted"),
   other("GG", "Grabengartenzone", "restricted"),
   other("PG", "Pflanzgartenzone", "restricted"),
@@ -29,12 +31,19 @@ interface Plan {
  * purpose: the app then says that the zone has to be checked. When a plan changes, its polygons have to be read again.
  */
 const plans: Record<number, Plan> = {
+  // Approved on 2024-05-01. The plots that the plan leaves to a later change (Steinachermatt/Lostorf) are left out.
+  4003: { zones: codes[4003]!.zones, read: () => import("./4003-buchs-plan.json"), documents: { "": 10492 } },
   // Approved on 2026-10-28. The Klosterhalbinsel, the insets and plots on the border of two sub-areas are left out.
   4045: { zones: codes[4045]!.zones, read: () => import("./4045-wettingen-plan.json"), documents: { "": 13392 } },
   // Approved on 2014-03-26. The area of the change "Seewadel" (2026) is left out.
   4082: {
     zones: [...codes[4082]!.zones, other("Spezialzone Bahnhof Süd", "Spezialzone Bahnhof Süd", "mixed")],
     read: () => import("./4082-wohlen-plan.json"), documents: { "": 8081 },
+  },
+  // Approved on 2026-09-16. The Mülimärt area, where the plan leaves the old zone in force, is left out.
+  4201: {
+    zones: [...codes[4201]!.zones, { ...other("R4-", "Ringzone 4G-", "centre"), floors: 3 }],
+    read: () => import("./4201-lenzburg-plan.json"), documents: { "": 13022 },
   },
   // Approved on 2024-05-08. Plots touched by the changes "Deckel-Areal" (2024) and "erzo" (2026) are left out.
   4280: { zones: codes[4280]!.zones, read: () => import("./4280-oftringen-plan.json"), documents: { "": 10482 } },
