@@ -155,10 +155,11 @@ export async function searchPlots(db: Database, filters: Filters): Promise<Searc
   };
 }
 
-/** Confirmed matches first, then empty plots, then the largest. */
+/** Confirmed matches first, then plots without a registered building project, then empty ones, then the largest. */
 function byPromise(a: PlotResult, b: PlotResult): number {
   return (
     Number(b.verdict === "match") - Number(a.verdict === "match") ||
+    Number(a.plannedBuildings > 0) - Number(b.plannedBuildings > 0) ||
     Number(b.development === "empty") - Number(a.development === "empty") ||
     b.buildableArea - a.buildableArea
   );
