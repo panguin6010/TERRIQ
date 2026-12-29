@@ -31,7 +31,7 @@ export function OwnerStep({ details, store, onDetails, onEntry }: Props) {
     setOwner(next);
     save(next);
   };
-  const count = (used: number, started: boolean) => onDetails({ ...details, owner: { ...lookup, used, started } });
+  const count = (used: number | null, started: boolean) => onDetails({ ...details, owner: { ...lookup, used, started } });
   const finish = () => {
     setFilled(true);
     setFinding(false);
@@ -66,16 +66,18 @@ export function OwnerStep({ details, store, onDetails, onEntry }: Props) {
 
 interface SearchProps<T> {
   details: PlotDetails;
-  count: (used: number, started: boolean) => void;
+  count: (used: number | null, started: boolean) => void;
   onManual: () => void;
   onFound: (owner: T) => void;
 }
 
-const usedUp = ({ owner }: PlotDetails) => owner.limit !== null && owner.used >= owner.limit && !owner.started;
+const usedUp = ({ owner }: PlotDetails) => owner.limit !== null && owner.used !== null && owner.used >= owner.limit && !owner.started;
 
 function Allowance({ details }: { details: PlotDetails }) {
   const { t } = useLanguage();
   const { limit, used } = details.owner;
+  if (used === null)
+    return <div className="allowance"><p className="allowance-text" role="status">{t.ownerCountUnknown(limit)}</p><p className="secondary caption">{t.ownerWhyLimit}</p></div>;
   const left = limit === null ? 0 : Math.max(0, limit - used);
   return (
     <div className="allowance">
@@ -89,10 +91,10 @@ function Allowance({ details }: { details: PlotDetails }) {
 function useErrorText() {
   const { t } = useLanguage();
   return (error: unknown): string => {
-    if (!(error instanceof ApiError)) return t.ownerOutage;
+    if (!(error instanceof ApiError)) return t.ownerFailed;
     if (error.reason === "canton" && error.detail) return error.detail;
     if (error.reason === "phone" || error.reason === "input") return t.ownerErrors.phone;
-    return error.reason === "plot" ? t.ownerErrors.plot : t.ownerOutage;
+    return error.reason === "plot" ? t.ownerErrors.plot : error.reason === "upstream" ? t.ownerOutage : t.ownerFailed;
   };
 }
 

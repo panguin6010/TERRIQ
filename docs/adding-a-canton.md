@@ -48,7 +48,7 @@ For `lookupZone`, missing figures are filled from `rules` when the code or the n
 
 `owner` in the canton's `index.ts` describes how a person finds the owner of one plot. `dailyLimit` and `check` need an official source in a comment. Without one, use `null` and `"unknown"`. Open the page as close to the plot as its address allows.
 
-Add `inApp` only if the canton's form has no captcha and its terms and robots.txt do not rule out such requests. Example: `src/cantons/lu/owner.ts`. The app then passes on the person's own number and code, one request per click. Never store them, never answer a captcha, never look up a list.
+Add `inApp` only if the canton's form has no captcha and the canton allows such requests, in its terms or in an answer to us. Silence is not enough. No canton does so far; `src/cantons/lu/owner.ts` holds one that is ready but off. The app then passes on the person's own number and code, one request per click. Never store them, never answer a captcha, never look up a list.
 
 ## Check it
 

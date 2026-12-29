@@ -6,8 +6,9 @@ import type { OwnerAnswer, OwnerLookup, PlotRef } from "../types";
 /**
  * The canton's public owner form. A person signs up with their own Swiss mobile number, gets a code by SMS that is valid
  * for seven days, and may look up ten plots a day. The form has no captcha, and its terms (on the page, read on 2026-12-29)
- * do not mention scripts. They forbid serial lookups, passing owners on, and more than one number per person. So the app
- * sends one request per click, with that person's number and code, and keeps neither of them on the server.
+ * do not mention scripts. They forbid serial lookups, passing owners on, and more than one number per person. There
+ * is no robots.txt either. Silence is not permission, and svc.geo.lu.ch, another server of the canton, excludes automated
+ * requests. So the person uses the form itself, already filled in with the plot, and `inApp` below stays off.
  */
 const FORM = "https://gravis.lu.ch/Eigentuemerabfrage";
 
@@ -71,17 +72,22 @@ export const owner: OwnerLookup = {
   },
   dailyLimit: 10,
   check: "sms",
-  inApp: {
-    termsUrl: FORM,
-    async sendCode(phone) {
-      const answer = await post("requestPIN", { mobileNummer: luzernPhone(phone), testsystem: { isTestsystem: false, testsystemMobileNumber: "" } });
-      if (answer.errorDto) throw new OwnerRefused("canton", answer.errorDto.errorMessage);
-    },
-    async ask(plot, phone, code) {
-      const mobileNummer = luzernPhone(phone);
-      const found = await register(plot);
-      if (!found) throw new OwnerRefused("plot");
-      return readAnswer(await post("query", { grundbuch: found.grundbuch, grundstueckNummer: found.number, mobileNummer, pin: code, abfragegrund: "" }));
-    },
+};
+
+/**
+ * The same lookup from inside the app: one request per click, with the person's own number and code, neither of them kept on
+ * the server. Add it to `owner` as `inApp` once the canton has agreed.
+ */
+export const inApp: NonNullable<OwnerLookup["inApp"]> = {
+  termsUrl: FORM,
+  async sendCode(phone) {
+    const answer = await post("requestPIN", { mobileNummer: luzernPhone(phone), testsystem: { isTestsystem: false, testsystemMobileNumber: "" } });
+    if (answer.errorDto) throw new OwnerRefused("canton", answer.errorDto.errorMessage);
+  },
+  async ask(plot, phone, code) {
+    const mobileNummer = luzernPhone(phone);
+    const found = await register(plot);
+    if (!found) throw new OwnerRefused("plot");
+    return readAnswer(await post("query", { grundbuch: found.grundbuch, grundstueckNummer: found.number, mobileNummer, pin: code, abfragegrund: "" }));
   },
 };
