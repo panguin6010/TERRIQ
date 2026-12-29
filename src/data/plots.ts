@@ -23,17 +23,26 @@ export interface Survey { plots: Plot[]; covers: GroundCover[] }
 
 export async function fetchPlots(canton: string, bfs: number): Promise<Survey> {
   const url = `${ARCHIVES}/${canton}/${bfs}.zip`;
-  const files = await readRemoteZip(url, [`${LAYER}.dbf`, `${LAYER}.shp`, `${GROUND}.dbf`, `${GROUND}.shp`]);
-  const plots = toPlots(canton, readDbf(files.get(`${LAYER}.dbf`)!), readPolygons(files.get(`${LAYER}.shp`)!));
+  // One after the other, and only the shapes that count, so that the city of Zürich (280 MB) fits a server's memory.
+  // Most ground is gardens, fields and buildings.
+  const covers = await readLayer(url, GROUND, ["ART_TXT"], (row) => isCover(row.ART_TXT), toCovers);
+  const plots = await readLayer(url, LAYER, ["R1_NUMMER", "R1_EGRIS_E", "R1_NBIDENT"], () => true, (rows, shapes) => toPlots(canton, rows, shapes));
   if (plots.length === 0) throw new UpstreamError(new URL(url).host, null, `no plots in ${url}`);
-  return { plots, covers: toCovers(readDbf(files.get(`${GROUND}.dbf`)!), readPolygons(files.get(`${GROUND}.shp`)!)) };
+  return { plots, covers };
 }
+
+async function readLayer<T>(url: string, layer: string, fields: string[], wanted: (row: Attributes) => boolean, read: (rows: Attributes[], shapes: (MultiPolygon | null)[]) => T): Promise<T> {
+  const files = await readRemoteZip(url, [`${layer}.dbf`, `${layer}.shp`]);
+  const rows = readDbf(files.get(`${layer}.dbf`)!, fields);
+  return read(rows, readPolygons(files.get(`${layer}.shp`)!, (row) => rows[row] !== undefined && wanted(rows[row])));
+}
+
+const isCover = (kind = "") => FIXED.test(kind) || STREET.test(kind);
 
 export function toCovers(rows: Attributes[], shapes: (MultiPolygon | null)[]): GroundCover[] {
   return rows.flatMap(({ ART_TXT: kind = "" }, index) => {
     const geometry = shapes[index];
-    const fixed = FIXED.test(kind);
-    return geometry && (fixed || STREET.test(kind)) ? [{ geometry, fixed }] : [];
+    return geometry && isCover(kind) ? [{ geometry, fixed: FIXED.test(kind) }] : [];
   });
 }
 

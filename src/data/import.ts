@@ -66,11 +66,14 @@ export async function importMunicipality(db: Database, bfs: number, report: Repo
 
 async function readMunicipality(bfs: number, name: string, canton: string, { box, wgs, hasExactZones }: Extent): Promise<MunicipalityData> {
   const adapter = isCantonCode(canton) ? cantons[canton] : undefined;
-  const [nationalZones, exactZones, footprints, survey, buildings] = await Promise.all([
+  // The survey needs the most memory by far, so nothing else is read beside it.
+  const survey = WITHOUT_PLOTS.has(canton) || adapter?.fetchPlots
+    ? { plots: await (adapter?.fetchPlots?.({ bfs, name, bbox: box }) ?? readUnbuilt(canton, box)), covers: [] }
+    : await fetchPlots(canton, bfs);
+  const [nationalZones, exactZones, footprints, buildings] = await Promise.all([
     readNationalZones(canton, box),
     adapter?.fetchExactZones ? exactZonesOrNone(bfs, hasExactZones, () => adapter.fetchExactZones!({ bfs, name, bbox: box })) : null,
     fetchFootprints(wgs),
-    WITHOUT_PLOTS.has(canton) || adapter?.fetchPlots ? { plots: await (adapter?.fetchPlots?.({ bfs, name, bbox: box }) ?? readUnbuilt(canton, box)), covers: [] } : fetchPlots(canton, bfs),
     fetchBuildings(bfs),
   ]);
   return { nationalZones, exactZones, footprints, ...survey, buildings };
