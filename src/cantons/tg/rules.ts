@@ -405,4 +405,177 @@ export const rules = byNumber([
       Kh = Zone für kulturhistorische Bauten und Anlagen
       Ps = Zone für Pferdesport`,
   }),
+  municipality(4864, "Steckborn", "Baureglement der Stadt Steckborn, Ziff. 2.2 (Masstabelle)", "https://www.steckborn.ch/_docn/4196308/Baureglement_01.01.2023.pdf", "2023-01-01", {
+    residential: `
+      W1 = Wohnzone W1 (GFZ 0.55, Gesamthöhe für Schrägdach): h9.5
+      W2 = Wohnzone W2 (GFZ 0.75, Gesamthöhe für Schrägdach): h12.5
+      W3 = Wohnzone W3 (GFZ 1.00, Gesamthöhe für Schrägdach): h15.5`,
+    mixed: `
+      WA1 = Wohn- und Arbeitszone WA1 (GFZ 0.55, Gesamthöhe für Schrägdach): h9.5
+      WA2 = Wohn- und Arbeitszone WA2 (GFZ 0.75, Gesamthöhe für Schrägdach): h12.5
+      WA3 = Wohn- und Arbeitszone WA3 (GFZ 1.00, Gesamthöhe für Schrägdach): h15.5
+      MF = Mischzone Feldbach: h13.5`,
+    centre: `
+      D1 = Dorfzone D1: h9.5
+      D2 = Dorfzone D2: h12.5
+      KA = Kernzone Altstadt`,
+    work: "A = Arbeitszone: h13.5",
+  }),
+  municipality(4471, "Bischofszell", "Baureglement der Stadt Bischofszell, Anhang 1 (Masstabelle)", "https://bischofszell.tlex.ch/app/de/texts_of_law/7.1-1", "2023-02-10", {
+    residential: `
+      W2 = Wohnzone W2 (Gesamthöhe für Schrägdach): uz.24 h11.5
+      W3 = Wohnzone W3 (Gesamthöhe für Schrägdach): uz.25 h14.5
+      W4 = Wohnzone W4 (Gesamthöhe für Schrägdach): uz.24 h17.5`,
+    mixed: `
+      WA2 = Wohn- und Arbeitszone WA2 (Gesamthöhe für Schrägdach): uz.24 h12
+      WA3 = Wohn- und Arbeitszone WA3 (Gesamthöhe für Schrägdach): uz.25 h15.5
+      WA4 = Wohn- und Arbeitszone WA4 (Gesamthöhe für Schrägdach): uz.24 h18.5`,
+    centre: `
+      Z3 = Zentrumszone Z3 (Gesamthöhe für Schrägdach): uz.32 h15.5
+      Z4 = Zentrumszone Z4 (Gesamthöhe für Schrägdach): uz.32 h19
+      KA = Kernzone Altstadt
+      D = Dorfzone (ÜZ nur für Neubauten): uz.26 h13`,
+    work: `
+      AG = Arbeitszone Gewerbe: h13.5
+      AIA = Arbeitszone Industrie A: h13.5
+      AIB = Arbeitszone Industrie B: h25
+      AGb = Arbeitszone Gartenbau (Gesamthöhe für Schrägdach): h9`,
+    restricted: "Wz = Weilerzone (ÜZ nur für Neubauten): uz.26 h13",
+  }),
+  municipality(4643, "Bottighofen", "Baureglement der Gemeinde Bottighofen, Art. 4 (Masstabelle)", "https://www.bottighofen.ch/_doc/6441665", "2025-12-01", {
+    residential: `
+      WS = Wohnzone am See: bmz.5 h7
+      W 1.0 = Wohnzone W 1.0: bmz1 h8
+      W 1.6 = Wohnzone W 1.6: bmz1.6 h11
+      W 2.2 = Wohnzone W 2.2: bmz2.2 h14`,
+    mixed: `
+      WA 1.8 = Wohn- und Arbeitszone WA 1.8 (BMZ ohne Gewerbe wie W 1.6): bmz1.8 h11
+      WA 2.4 = Wohn- und Arbeitszone WA 2.4 (BMZ ohne Gewerbe wie W 2.2): bmz2.4 h14`,
+    centre: `
+      D 1.8 = Dorfzone D 1.8: bmz1.8 h13
+      D 2.6 = Dorfzone D 2.6: bmz2.6 h16`,
+    work: "AG = Arbeitszone Gewerbe: h15",
+    other: `
+      S-S = Spezialbauzone Schlössli: bmz2.4 h16
+      S-H = Spezialbauzone Hafen: h10
+      Gb = Gartenbauzone: bmz.8 h11`,
+  }),
+  municipality(4421, "Horn", "Baureglement der Gemeinde Horn, Masstabelle", "https://www.horn.ch/_docn/3387466/Baureglement_ab_01.01.2022.pdf", "2022-01-01", {
+    residential: `
+      W2 = Wohnzone W2: bmz1.8
+      W3 = Wohnzone W3: bmz2.4
+      W4 = Wohnzone W4: bmz3`,
+    mixed: `
+      WA2 = Wohn- und Arbeitszone WA2: bmz1.8
+      WA3 = Wohn- und Arbeitszone WA3: bmz2.4
+      WA4 = Wohn- und Arbeitszone WA4: bmz3`,
+    centre: `
+      D2 = Dorfzone D2
+      Z3 = Zentrumszone Z3
+      Z4 = Zentrumszone Z4`,
+    work: `
+      AG = Arbeitszone Gewerbe
+      AI = Arbeitszone Industrie`,
+    other: `
+      DF BH = Dienstleistungs- und Fremdenverkehrszone Bad Horn
+      Sch = Spezialzone Schloss
+      SP = Spezialzone für Pferdesport`,
+  }),
+  municipality(4476, "Erlen", "Baureglement der Gemeinde Erlen, Masstabelle", "https://www.erlen.ch/_docn/3522785/230_03_RG_Baureglement.pdf", "2021-02-01", {
+    residential: `
+      W 2a = Wohnzone W 2a (GFZ 0.65): h11
+      W 2b = Wohnzone W 2b (GFZ 0.85): h11.5
+      W 3 = Wohnzone W 3 (GFZ 1.00): h14.5`,
+    mixed: `
+      WA 2 = Wohn- und Arbeitszone WA 2 (GFZ 0.95): h12.5
+      WA 3 = Wohn- und Arbeitszone WA 3 (GFZ 1.05): h15.5`,
+    centre: "D 2 = Dorfzone D 2: h13",
+    work: `
+      AG = Arbeitszone Gewerbe: h16
+      AI = Arbeitszone Industrie: h20
+      AGb = Arbeitszone Gartenbau: h14`,
+    other: "G II = Golfplatzzone II (GFZ 0.90): h12.5",
+  }),
+  municipality(4951, "Wigoltingen", "Baureglement der Gemeinde Wigoltingen, Art. 5 (Masstabelle)", "https://www.wigoltingen.ch/_doc/5189806", "2024-07-01", {
+    residential: `
+      W2 = Wohnzone W2 (GFZ 0.65): f2
+      W3 = Wohnzone W3 (GFZ 0.90): f3`,
+    mixed: `
+      WA2 = Wohn- und Arbeitszone WA2 (GFZ 0.95): f2
+      WA3 = Wohn- und Arbeitszone WA3 (GFZ 1.10): f3`,
+    centre: "D2 = Dorfzone D2: f2",
+    work: `
+      Aa = Arbeitszone a: h18.5
+      Ab = Arbeitszone b: h26.5
+      SAMö = Spezielle Arbeitszone Mösli: h16`,
+    other: "SPA = Spezialbauzone Schloss Altenklingen",
+  }),
+  municipality(4756, "Schönholzerswilen", "Baureglement der Gemeinde Schönholzerswilen, Art. 5 (Masstabelle)", "https://www.schoenholzerswilen.ch/_doc/6555920", "2026-01-01", {
+    residential: "W2 = Wohnzone W2 (GFZ 0.8): h11",
+    centre: "D2 = Dorfzone D2: h13",
+    other: "SE = Spezialzone Energiegewinnung: h15",
+  }),
+  municipality(4611, "Thundorf", "Baureglement der Gemeinde Thundorf, Art. 5 (Masstabelle)", "https://www.thundorf.ch/_docn/2296964/BauR_Thundorf-3.2-2017.06.06_171127.pdf", "2026-09-15", {
+    residential: `
+      W2a = Wohnzone W2a (GFZ 0.6)
+      W2b = Wohnzone W2b (GFZ 0.7)`,
+    mixed: "WA2 = Wohn- und Arbeitszone WA2 (GFZ 0.75)",
+    centre: "D2 = Dorfzone D2 (GFZ 0.8)",
+    work: `
+      Aa = Arbeitszone a (Kleingewerbe und Dienstleistung)
+      Ab = Arbeitszone b (Gartenbau)`,
+    restricted: "Eh = Erhaltungszone",
+    other: "Ps = Zone für Pferdesport",
+  }),
+  municipality(4511, "Zihlschlacht-Sitterdorf", "Baureglement der Gemeinde Zihlschlacht-Sitterdorf, Art. 5 (Masstabelle)", "https://www.zihlschlacht-sitterdorf.ch/public/upload/assets/588/Baureglement_2020.pdf?fp=1602593074361", "2020-10-01", {
+    residential: `
+      W2 = Wohnzone W2 (GFZ 0.70): h11
+      W3 = Wohnzone W3 (GFZ 1.05): h14.5`,
+    mixed: `
+      WA 2 = Wohn- und Arbeitszone WA 2 (GFZ 0.90): h12.5
+      WA 3 = Wohn- und Arbeitszone WA 3 (GFZ 1.05): h15.5`,
+    centre: `
+      D2 = Dorfzone D2: h13
+      D3 = Dorfzone D3: h16`,
+    work: `
+      AG = Arbeitszone Gewerbe: h14
+      AI = Arbeitszone Industrie: h16
+      AGb = Arbeitszone Gartenbau: h8`,
+    restricted: "Wz = Weilerzone: h13",
+    other: "K = Klinikzone (GFZ 0.95): h13",
+  }),
+  municipality(4691, "Münsterlingen", "Baureglement der Gemeinde Münsterlingen, Art. 5 (Masstabelle)", "https://www.muensterlingen.ch/_docn/1802063/Baureglement.pdf", "2018-08-01", {
+    residential: `
+      W 0.8 = Wohnzone 0.8: bmz.8 h8.5
+      W 1.2 = Wohnzone 1.2: bmz1.2 h11
+      W 1.4 = Wohnzone 1.4: bmz1.4 h11
+      W 1.6 = Wohnzone 1.6: bmz1.6 h11.5
+      W 2.0 = Wohnzone 2.0: bmz2 h14.5`,
+    mixed: `
+      WA 1.6 = Wohn- und Arbeitszone 1.6: bmz1.6 h12
+      WA 2.2 = Wohn- und Arbeitszone 2.2: bmz2.2 h15`,
+    centre: "D = Dorfzone: bmz1.8 h13",
+    work: "AG = Arbeitszone Gewerbe: bmz4.5 h14",
+    other: `
+      K1 = Klinikzone 1: bmz3 h14
+      K2 = Klinikzone 2: bmz3 h14
+      K3 = Klinikzone 3: bmz4.5 h17
+      Ku = Kurzone: bmz2 h14`,
+  }),
+  municipality(4776, "Tobel-Tägerschen", "Baureglement der Gemeinde Tobel-Tägerschen, Art. 5 (Masstabelle)", "https://www.tobel-taegerschen.ch/userdata/assets/uploads/101-baureglement-mit-genehmigungsvermerk.pdf", "2023-01-01", {
+    residential: `
+      W2 = Wohnzone W2 (GFZ 0.80): h11.5
+      W3 = Wohnzone W3 (GFZ 0.95): h14.5`,
+    mixed: `
+      WA2 = Wohn- und Arbeitszone WA2 (GFZ 0.80): h12.5
+      WA3 = Wohn- und Arbeitszone WA3 (GFZ 0.95): h15.5`,
+    centre: "D = Dorfzone (GFZ 0.95): h13",
+    work: `
+      AG = Arbeitszone Gewerbe: h16
+      AI = Arbeitszone Industrie: h16
+      AT = Arbeitszone Tanklager
+      SH = Spezialzone Holzverarbeitung: h16`,
+    restricted: "Wz = Weilerzone: h13",
+    other: "SK = Spezialzone Komturei: h12.5",
+  }),
 ]);
