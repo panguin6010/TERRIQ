@@ -7,6 +7,8 @@ const other = (code: string, name: string, use: ZoneRule["use"]): ZoneRule => ({
 const notForBuilding = [
   other("ÖBA", "Zone für öffentliche Bauten und Anlagen", "public"),
   other("ÖB", "Zone für öffentliche Bauten und Anlagen", "public"),
+  other("ÖN", "Zone Öffentliche Nutzung", "public"),
+  other("FR", "Zone Freiraum", "restricted"),
   other("G", "Grünzone", "restricted"),
   other("Gr", "Grünzone", "restricted"),
   other("GR", "Grünzone", "restricted"),
@@ -18,9 +20,9 @@ const notForBuilding = [
 
 interface Plan {
   zones: ZoneRule[];
-  /** Polygons (LV95) by zone. A key such as "WA4 2021" holds the part of WA4 that came with a later change. */
+  /** Polygons (LV95) by zone. A key such as "WA4 2021" holds the part of WA4 that came with a later change or from another sheet. */
   read: () => Promise<{ default: unknown }>;
-  /** The approved plan, and later changes by the suffix of their key, in the canton's public register (oereblex.ag.ch). */
+  /** The approved plan, and further sheets or later changes by the suffix of their key, in the canton's public register (oereblex.ag.ch). */
   documents: Record<string, number>;
 }
 
@@ -31,6 +33,8 @@ interface Plan {
  * purpose: the app then says that the zone has to be checked. When a plan changes, its polygons have to be read again.
  */
 const plans: Record<number, Plan> = {
+  // Three plans, approved on 2019-12-18. The stretch by the Suhre in Rohr that was sent back for rework is left out.
+  4001: { zones: codes[4001]!.zones, read: () => import("./4001-aarau-plan.json"), documents: { " Nord": 7121, " Ost": 9267, " Süd": 7125 } },
   // Approved on 2024-05-01. The plots that the plan leaves to a later change (Steinachermatt/Lostorf) are left out.
   4003: { zones: codes[4003]!.zones, read: () => import("./4003-buchs-plan.json"), documents: { "": 10492 } },
   // Approved on 2026-10-28. The Klosterhalbinsel, the insets and plots on the border of two sub-areas are left out.
