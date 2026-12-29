@@ -58,6 +58,18 @@ const plans: Record<number, Plan> = {
     ],
     read: () => import("./4021-baden-plan.json"), documents: { " Nord": 5053, " Süd": 5055, " Turgi": 9720 },
   },
+  // Approved on 2016-08-17. WG2 and WG3 are W2 and W3 with hatching; every one agrees with the federal zone type. The small Spezialzone "Schönbühl" is left out.
+  4027: {
+    zones: [
+      ...codes[4027]!.zones, other("GeS", "Gewerbezone Spezial II", "work"), other("GB", "Gartenbauzone", "restricted"),
+    ],
+    read: () => import("./4027-fislisbach-plan.json"), documents: { "": 876 },
+  },
+  // Approved on 2022-04-06. W3 and WG3 are two shades of red, told apart by their mean colour; every one agrees with the federal zone type.
+  4029: {
+    zones: [...codes[4029]!.zones, other("Fg", "Familiengartenzone", "restricted")],
+    read: () => import("./4029-gebenstorf-plan.json"), documents: { "": 8713 },
+  },
   // Approved on 2018-06-06. The change of 2018-10-17 only adds places for taller buildings.
   4034: {
     zones: [...codes[4034]!.zones, other("Spezialzone Überdeckung A1", "Spezialzone Überdeckung A1", "other")],
@@ -119,11 +131,18 @@ const plans: Record<number, Plan> = {
     ],
     read: () => import("./4095-brugg-plan.json"), documents: { "": 8465 },
   },
+  // Approved on 2017-09-06, with the change of 2025-09-24 that turned three areas into public land. The former municipality of Burg is left out.
+  4139: {
+    zones: [...codes[4139]!.zones, other("N", "Naturschutzzone", "restricted")],
+    read: () => import("./4139-menziken-plan.json"), documents: { "": 31, " 2025": 12885 },
+  },
   // Approved on 2016-10-26. The changes of 2019 took land out of the building zone, or add it on conditions: that land is left out.
   4141: {
     zones: [...codes[4141]!.zones, other("OE", "Zone für öffentliche Bauten und Anlagen", "public"), other("Bürgerheim", "Spezialzone Bürgerheim", "other")],
     read: () => import("./4141-reinach-plan.json"), documents: { "": 945 },
   },
+  // Approved on 2020-03-04.
+  4146: { zones: codes[4146]!.zones, read: () => import("./4146-unterkulm-plan.json"), documents: { "": 7186 } },
   // Approved on 2026-09-16. The Mülimärt area, where the plan leaves the old zone in force, is left out.
   4201: {
     zones: [...codes[4201]!.zones, { ...other("R4-", "Ringzone 4G-", "centre"), floors: 3 }],
