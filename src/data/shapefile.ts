@@ -2,12 +2,17 @@ import type { MultiPolygon, Position } from "geojson";
 
 export type Attributes = Record<string, string>;
 
-/** Rows of a dBASE table, in the order of the shapes. */
-export function readDbf(bytes: Buffer): Attributes[] {
+/** Rows of a dBASE table, in the order of the shapes. Large cities have hundreds of thousands, so only the named fields are kept. */
+export function readDbf(bytes: Buffer, names?: string[]): Attributes[] {
   const count = bytes.readUInt32LE(4);
   const headerLength = bytes.readUInt16LE(8);
   const rowLength = bytes.readUInt16LE(10);
-  const text = new TextDecoder("windows-1252");
+  const decoder = new TextDecoder("windows-1252");
+  // The two encodings differ in a few signs only. The plain one needs no copy of every cell.
+  const text = (from: number, to: number) => {
+    const plain = bytes.toString("latin1", from, to);
+    return /[\x80-\x9f]/.test(plain) ? decoder.decode(bytes.subarray(from, to)) : plain;
+  };
   const fields: { name: string; start: number; length: number }[] = [];
   let start = 1;
   for (let at = 32; bytes[at] !== 0x0d; at += 32) {
@@ -15,20 +20,21 @@ export function readDbf(bytes: Buffer): Attributes[] {
     fields.push({ name: bytes.toString("latin1", at, at + 11).split("\0")[0]!, start, length });
     start += length;
   }
+  const kept = names ? fields.filter((field) => names.includes(field.name)) : fields;
   return Array.from({ length: count }, (_, row) => {
     const at = headerLength + row * rowLength;
-    return Object.fromEntries(fields.map((field) => [field.name, text.decode(bytes.subarray(at + field.start, at + field.start + field.length)).trim()]));
+    return Object.fromEntries(kept.map((field) => [field.name, text(at + field.start, at + field.start + field.length).trim()]));
   });
 }
 
 const POLYGONS = [5, 15, 25];
 
-/** Polygons of a shapefile, null where a row has no shape. Coordinates are rounded to a centimetre. */
-export function readPolygons(bytes: Buffer): (MultiPolygon | null)[] {
+/** Polygons of a shapefile, null where a row has no shape or is not wanted. Coordinates are rounded to a centimetre. */
+export function readPolygons(bytes: Buffer, wanted: (row: number) => boolean = () => true): (MultiPolygon | null)[] {
   const shapes: (MultiPolygon | null)[] = [];
   for (let at = 100; at + 8 <= bytes.length; ) {
     const length = bytes.readInt32BE(at + 4) * 2;
-    shapes.push(POLYGONS.includes(bytes.readInt32LE(at + 8)) ? polygon(bytes, at + 8) : null);
+    shapes.push(wanted(shapes.length) && POLYGONS.includes(bytes.readInt32LE(at + 8)) ? polygon(bytes, at + 8) : null);
     at += 8 + length;
   }
   return shapes;
