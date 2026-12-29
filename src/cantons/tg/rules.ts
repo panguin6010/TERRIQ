@@ -106,4 +106,303 @@ export const rules = byNumber([
       ST1 = Spezialbauzone Tänikon 1: h15
       ST2 = Spezialbauzone Tänikon 2: h15`,
   }),
+  municipality(4946, "Weinfelden", "Baureglement der Politischen Gemeinde Weinfelden, Masstabelle", code(13274), "2019-09-01", {
+    residential: `
+      W2a = Wohnzone W2a (GFZ 0.60)
+      W2b = Wohnzone W2b (GFZ 0.70)
+      W3 = Wohnzone W3 (GFZ 0.95)
+      W4 = Wohnzone W4 (GFZ 1.20)
+      W5 = Wohnzone W5 (GFZ 1.50)`,
+    mixed: `
+      WA3 = Wohn- und Arbeitszone WA3 (GFZ 1.05)
+      WA4 = Wohn- und Arbeitszone WA4 (GFZ 1.30)
+      WA5 = Wohn- und Arbeitszone WA5 (GFZ 1.60)`,
+    centre: `
+      D2 = Dorfzone D2 (GFZ 0.95)
+      D3 = Dorfzone D3
+      WAZ4 = Wohn- und Arbeitszone Zentrum WAZ4
+      WAZ5 = Wohn- und Arbeitszone Zentrum WAZ5`,
+    work: `
+      AG = Arbeitszone Gewerbe
+      AGD = Arbeitszone Gewerbe und Dienstleistung
+      AI = Arbeitszone Industrie`,
+  }),
+  municipality(4761, "Sirnach", "Baureglement der Gemeinde Sirnach, Masstabelle und Art. 7", code(13229), "2019-11-01", {
+    residential: `
+      W2 = Wohnzone W2: bmz1.4
+      W3 = Wohnzone W3: bmz2.4
+      W4 = Wohnzone W4: bmz3`,
+    mixed: `
+      WA2 = Wohn- und Arbeitszone WA2 (mit über 30 % Gewerbe BMZ 1.6): bmz1.3
+      WA3 = Wohn- und Arbeitszone WA3 (mit über 30 % Gewerbe BMZ 2.6): bmz2.2
+      WA4 = Wohn- und Arbeitszone WA4 (mit über 30 % Gewerbe BMZ 3.2): bmz2.7`,
+    centre: `
+      D2 = Dorfzone D2: bmz1.8
+      D3 = Dorfzone D3: bmz2.6
+      D4 = Dorfzone D4: bmz3.4`,
+    work: `
+      AG = Arbeitszone Gewerbe
+      AI = Arbeitszone Industrie`,
+    other: `
+      Pb = Pflanzenbauzone
+      SL = Spitalzone Littenheid`,
+  }),
+  municipality(4696, "Tägerwilen", "Baureglement der Gemeinde Tägerwilen, Masstabelle", code(15524), "2017-05-09", {
+    residential: `
+      W1.4 = Wohnzone W1.4 (Gesamthöhe für Schrägdach): bmz1.4 h11
+      W1.6 = Wohnzone W1.6 (Gesamthöhe für Schrägdach): bmz1.6 h11.5
+      W2.3 = Wohnzone W2.3 (Gesamthöhe für Schrägdach): bmz2.3 h15`,
+    mixed: `
+      WA1.8 = Wohn- und Arbeitszone WA1.8 (Gesamthöhe für Schrägdach): bmz1.8 h12.5
+      WA2.5 = Wohn- und Arbeitszone WA2.5 (Gesamthöhe für Schrägdach): bmz2.5 h15
+      WA3.2 = Wohn- und Arbeitszone WA3.2 (Gesamthöhe für Schrägdach): bmz3.2 h18`,
+    centre: `
+      D = Dorfzone (Gesamthöhe für Schrägdach): h16
+      Z = Zentrumszone (Gesamthöhe für Schrägdach): h18`,
+    work: `
+      A1 = Arbeitszone A1 (Gesamthöhe für Schrägdach): h17.5
+      A2 = Arbeitszone A2 (Gesamthöhe für Schrägdach): h18.5`,
+    other: `
+      Gb = Gartenbauzone (Gesamthöhe für Schrägdach): h11.5
+      SC = Spezialbauzone Chastel (Gesamthöhe für Schrägdach): h15`,
+  }),
+  municipality(4571, "Gachnang", "Baureglement der Politischen Gemeinde Gachnang, Ziff. 2.2", code(17623), "2026-01-01", {
+    residential: `
+      W1 = Wohnzone 1 (GFZ 0.55)
+      W2b = Wohnzone 2b (GFZ 0.7)
+      W3 = Wohnzone 3 (GFZ 1.0)`,
+    mixed: `
+      WA2 = Wohn- und Arbeitszone 2 (GFZ 0.75)
+      WA3 = Wohn- und Arbeitszone 3 (GFZ 1.0)
+      WAU = Wohn- und Arbeitszone Umnutzung`,
+    centre: `
+      D2 = Dorfzone 2
+      D3 = Dorfzone 3`,
+    work: `
+      Aa = Arbeitszone a (Kleingewerbe, Dienstleistung)
+      Ab = Arbeitszone b`,
+    other: "Kh = Zone für kulturhistorische Bauten und Anlagen",
+  }),
+  municipality(4781, "Wängi", "Baureglement der Politischen Gemeinde Wängi, Art. 5", code(14059), "2019-05-01", {
+    residential: `
+      WE = Wohnzone E (GFZ 0.65)
+      W2 = Wohnzone 2 (GFZ 0.70)
+      W3 = Wohnzone 3 (GFZ 1.00)`,
+    mixed: `
+      WA2 = Wohn- und Arbeitszone 2 (GFZ 0.80)
+      WA3 = Wohn- und Arbeitszone 3 (GFZ 1.00)`,
+    centre: "D = Dorfzone",
+    work: `
+      Aa = Arbeitszone a
+      Aa1 = Arbeitszone a1
+      Ab = Arbeitszone b`,
+    restricted: "We = Weilerzone",
+  }),
+  municipality(4546, "Schlatt (TG)", "Baureglement der Politischen Gemeinde Schlatt, Art. 5", code(15260), "2024-03-04", {
+    residential: `
+      W1 = Wohnzone 1 (GFZ 0.6)
+      W2 = Wohnzone 2 (GFZ 0.8)`,
+    mixed: "WA2 = Wohn- und Arbeitszone 2 (GFZ 0.8)",
+    centre: `
+      DKA = Dorfzone Klosterareal
+      D2 = Dorfzone`,
+    work: "A = Arbeitszone (Gesamthöhe für Flach- und Pultdach): h15",
+    restricted: "WZ = Weilerzone",
+    other: "FZ = Fischzuchtzone",
+  }),
+  municipality(4786, "Wilen (TG)", "Baureglement der Politischen Gemeinde Wilen, Art. 5", code(17152), "2020-01-01", {
+    residential: `
+      W2a = Wohnzone W2a (GFZ 0.65): h11
+      W2b = Wohnzone W2b (GFZ 0.85): h11.5
+      W3 = Wohnzone W3 (GFZ 1.05): h14.5`,
+    mixed: `
+      WA2 = Wohn- und Arbeitszone WA2 (GFZ 0.90): h12.5
+      WA3 = Wohn- und Arbeitszone WA3 (GFZ 1.05): h15.5`,
+    centre: "D = Dorfzone: f2 h13",
+    work: "AG = Arbeitszone Gewerbe: h15",
+  }),
+  municipality(4724, "Eschlikon", "Baureglement der Gemeinde Eschlikon, Art. 5 und 8", code(16988), "2018-01-01", {
+    residential: `
+      W2a = Wohnzone W2a: bmz1.3 h11
+      W2b = Wohnzone W2b: bmz1.6 h12
+      W3 = Wohnzone W3: bmz2.2 h14.5`,
+    mixed: `
+      WA2 = Wohn- und Arbeitszone WA2 (mit über 25 % Gewerbe BMZ 2.1, über 50 % BMZ 2.3): bmz1.7 h12.5
+      WA2D = Wohn- und Arbeitszone WA2D (Gewerbeanteil nur für Dienstleistungen): bmz1.7 h12.5
+      WA3 = Wohn- und Arbeitszone WA3 (mit über 25 % Gewerbe BMZ 2.7, über 50 % BMZ 3.2): bmz2.3 h15`,
+    centre: "D = Dorfzone: h13.5",
+    work: `
+      AG1 = Arbeitszone AG1: h12
+      AG2 = Arbeitszone AG2: h10.5
+      AI = Arbeitszone Industrie: h18`,
+    restricted: "Wz = Weilerzone: h12.5",
+  }),
+  municipality(4911, "Bürglen (TG)", "Baureglement der Politischen Gemeinde Bürglen, Art. 5", code(17929), "2026-03-01", {
+    residential: `
+      W2a = Wohnzone W2a (GFZ 0.65): h11
+      W2b = Wohnzone W2b (GFZ 0.85): h11.5
+      W3 = Wohnzone W3 (GFZ 1.0): h14.5`,
+    mixed: `
+      WA2 = Wohn- und Arbeitszone WA2 (GFZ 0.8): h12.5
+      WA3 = Wohn- und Arbeitszone WA3 (GFZ 1.0): h15.5
+      WA4 = Wohn- und Arbeitszone WA4 (GFZ 1.2): h18.5`,
+    centre: `
+      D2 = Dorfzone: f2 h13
+      K2 = Kernzone Städtli: h13`,
+    work: `
+      AG = Arbeitszone Gewerbe: h16
+      AI = Arbeitszone Industrie: h20
+      AI spez = Arbeitszone Spezialindustrie: h16`,
+    other: "G spez = Spezialbauzone Sangen: h16",
+  }),
+  municipality(4411, "Egnach", "Baureglement der Politischen Gemeinde Egnach, Art. 5", code(16986), "2020-01-01", {
+    residential: `
+      W1 = Wohnzone W1 (GFZ 0.40): h8
+      W2 = Wohnzone W2 (GFZ 0.80): h11.5
+      W3 = Wohnzone W3 (GFZ 1.05): h14.5`,
+    mixed: `
+      WA2 = Wohn- und Arbeitszone WA2 (GFZ 0.85): h12.5
+      WA3 = Wohn- und Arbeitszone WA3 (GFZ 1.05): h15.5`,
+    centre: `
+      D = Dorfzone: f2 h13
+      Z3 = Zentrumszone Z3: f3 h15.5
+      Z4 = Zentrumszone Z4: f4 h18.5`,
+    work: `
+      AG = Arbeitszone Gewerbe: h16
+      AI = Arbeitszone Industrie: h18`,
+    restricted: "Wz = Weilerzone: h13",
+    other: `
+      TF = Tourismus- und Freizeitzone: h12.5
+      Cp = Campingzone
+      RsBA = Reitsportzone Bauten und Anlagen: h12.5
+      SL = Spezialbauzone Luxburg (Umnutzung bestehender Bauten): h13`,
+  }),
+  municipality(4426, "Kesswil", "Baureglement der Politischen Gemeinde Kesswil, Art. 5", code(13760), "2021-09-01", {
+    residential: `
+      W1 = Wohnzone W1 (GFZ 0.50): h8
+      W2a = Wohnzone W2a (GFZ 0.65): h11
+      W2b = Wohnzone W2b (GFZ 0.80): h12`,
+    mixed: "WA2 = Wohn- und Arbeitszone WA2 (GFZ 0.80): h12.5",
+    centre: "D2 = Dorfzone: f2 h13",
+    work: `
+      AG = Arbeitszone Gewerbe: h14
+      AGb = Arbeitszone Gartenbau: h12
+      SPHN1 = Spezialbauzone Produktion und Handel mit Nahrungsmitteln 1: h14
+      SPHN2 = Spezialbauzone Produktion und Handel mit Nahrungsmitteln 2: h14`,
+  }),
+  municipality(4821, "Hüttwilen", "Baureglement der Politischen Gemeinde Hüttwilen, Art. 5", code(12296), "2017-08-01", {
+    residential: "W2a = Wohnzone 2a (GFZ 0.6)",
+    mixed: "WA2 = Wohn- und Arbeitszone 2 (GFZ 0.75)",
+    centre: "D2 = Dorfzone 2",
+    work: "Aa = Arbeitszone a",
+    restricted: "We = Weilerzone",
+    other: "Kh = Zone für kulturhistorische Bauten und Anlagen",
+  }),
+  municipality(4601, "Neunforn", "Baureglement der Politischen Gemeinde Neunforn, Art. 5", code(16981), "2024-11-05", {
+    residential: `
+      W1 = Wohnzone 1-geschossig (GFZ offen 0.60, halboffen 0.65): h8
+      W2 = Wohnzone 2-geschossig (GFZ offen 0.60, halboffen 0.65): h9
+      W2E = Wohnzone 2-geschossig Ebene (GFZ offen 0.60, halboffen 0.65): h7.5
+      W2H = Wohnzone 2-geschossig Hang (GFZ offen 0.60, halboffen 0.65): h8.5`,
+    centre: `
+      DA = Dorfzone A (GFZ offen 0.80, halboffen 0.95): f2 h12.5
+      DB = Dorfzone B (GFZ offen 0.60, halboffen 0.65): f2 h12.5`,
+    work: "AG = Arbeitszone Gewerbe: bmz2.5 h13",
+  }),
+  municipality(4751, "Rickenbach (TG)", "Baureglement der Politischen Gemeinde Rickenbach, Art. 5", code(17055), "2019-09-16", {
+    residential: `
+      W2a = Wohnzone W2a (GFZ 0.65): h11
+      W2b = Wohnzone W2b (GFZ 0.85): h11.5
+      W3 = Wohnzone W3 (GFZ 1.05): h14.5
+      W4 = Wohnzone W4 (GFZ 1.20): h17.5`,
+    mixed: `
+      WA2 = Wohn- und Arbeitszone WA2 (GFZ 0.90): h12.5
+      WA3 = Wohn- und Arbeitszone WA3 (GFZ 1.05): h15.5
+      WA4 = Wohn- und Arbeitszone WA4 (GFZ 1.20): h18.5
+      Mü = Mühlezone`,
+    centre: `
+      D2 = Dorfzone D2: f2 h13
+      D3 = Dorfzone D3: f3 h16`,
+    work: `
+      AG = Arbeitszone Gewerbe: h15
+      DL = Dienstleistungszone: h17`,
+  }),
+  municipality(4941, "Märstetten", "Baureglement der Politischen Gemeinde Märstetten, Art. 5", code(13829), "2022-01-01", {
+    residential: `
+      E2H = Wohnzone E2H (ÜZ für Hauptbauten): uz.22 h11
+      W2a = Wohnzone W2a (ÜZ für Hauptbauten): uz.22 h11
+      W2b = Wohnzone W2b (ÜZ für Hauptbauten): uz.25 h11.5
+      W3 = Wohnzone W3 (ÜZ für Hauptbauten): uz.23 h14.5`,
+    mixed: `
+      WA2 = Wohn- und Arbeitszone WA2 (ÜZ für Hauptbauten, ab 30 % Gewerbe 0.27): uz.25 h12.5
+      WA3 = Wohn- und Arbeitszone WA3 (ÜZ für Hauptbauten, ab 30 % Gewerbe 0.28): uz.26 h15.5`,
+    centre: "D = Dorfzone: f2 h13",
+    work: `
+      AG = Arbeitszone Gewerbe: h13.5
+      AI = Arbeitszone Industrie: h20`,
+    restricted: "We = Weilerzone: h13",
+  }),
+  municipality(4851, "Salenstein", "Baureglement der Politischen Gemeinde Salenstein, Art. 5", code(16747), "2025-01-01", {
+    residential: `
+      W1 = Wohnzone W1 (GFZ 0.55): h8.5
+      W2a = Wohnzone W2a (GFZ 0.70): h11.5`,
+    mixed: "WA2 = Wohn- und Arbeitszone WA2 (GFZ 0.85): h12",
+    centre: "D = Dorfzone: h14.5",
+    other: `
+      SAb = Spezialbauzone Arenenberg: h14.5
+      SKd = Spezialbauzone Kulturdenkmäler
+      SSe = Spezialbauzone Sandegg: h14.5`,
+  }),
+  municipality(4641, "Altnau", "Baureglement der Gemeinde Altnau, Art. 5", code(13309), "2020-03-01", {
+    residential: `
+      W2 = Wohnzone W2: bmz1.8
+      W3 = Wohnzone W3: bmz2.2`,
+    mixed: `
+      WA2 = Wohn- und Arbeitszone WA2 (ab 30 % Gewerbe BMZ 2.1): bmz1.7
+      WA3 = Wohn- und Arbeitszone WA3 (ab 30 % Gewerbe BMZ 2.5): bmz2`,
+    centre: `
+      D2 = Dorfzone: f2
+      Z3 = Zentrumszone (ab 30 % Gewerbe BMZ 2.8): bmz2.5`,
+    work: `
+      AG = Arbeitszone Gewerbe
+      AI = Arbeitszone Industrie
+      AW = Arbeitszone Werft`,
+    other: `
+      Cp = Campingzone
+      CSP = Campingzone für Spiel- und Sportanlagen
+      IE = Intensiverholungszone`,
+  }),
+  municipality(4646, "Ermatingen", "Baureglement der Gemeinde Ermatingen, Art. 12 bis 21", code(16989), "2004-03-29", {
+    residential: `
+      W1S = Wohnzone eingeschossig am See: az.1
+      W2 = Wohnzone zweigeschossig: az.45
+      W2H = Wohnzone zweigeschossig in Hanglage: az.45
+      W2HB = Wohnzone zweigeschossig in Hanglage Berg: az.35
+      W3 = Wohnzone dreigeschossig: az.6`,
+    mixed: `
+      WG2 = Wohn- und Gewerbezone zweigeschossig: az.45
+      WG3 = Wohn- und Gewerbezone dreigeschossig: az.6
+      WGM = Wohn- und Gewerbezone Möbelfabrik (Neubauten mit mindestens 1/3 Gewerbe): az.7`,
+    centre: "Dk = Dorfkernzone",
+    work: "G = Gewerbezone",
+    other: `
+      AZW = Zone Ausbildungszentrum Wolfsberg
+      VU = Zone Villa Ulmberg: az.35`,
+  }),
+  municipality(4561, "Felben-Wellhausen", "Baureglement der Gemeinde Felben-Wellhausen, Ziff. 2.2", code(14662), "2017-05-22", {
+    residential: `
+      W2b = Wohnzone 2b (GFZ 0.7)
+      W3 = Wohnzone 3 (GFZ 1.0)`,
+    mixed: `
+      WA2 = Wohn- und Arbeitszone 2 (GFZ 0.75)
+      WA3 = Wohn- und Arbeitszone 3 (GFZ 1.0)`,
+    centre: "D3 = Dorfzone 3",
+    work: `
+      Aa = Arbeitszone a (Kleingewerbe, Dienstleistung)
+      Ab = Arbeitszone b`,
+    restricted: "We = Weilerzone",
+    other: `
+      Kh = Zone für kulturhistorische Bauten und Anlagen
+      Ps = Zone für Pferdesport`,
+  }),
 ]);

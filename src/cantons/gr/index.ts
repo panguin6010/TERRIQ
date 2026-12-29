@@ -1,8 +1,9 @@
 import type { CantonAdapter } from "../types";
 import { rules } from "./rules";
 
-// No exact zones: the cantonal server rejects our requests. The app shows the zones a plot can be in;
-// figures come from municipal building codes on oereblex.gr.ch. See docs/adding-a-canton.md.
+// No exact zones: the cantonal server rejects our requests. GeoGR's terms (2025-11-07) allow free use of the zoning plans
+// with a credit and a notice, but they must be ordered by a person with a login (geoshop.geogr.ch). Until then the app
+// shows the zones a plot can be in. Figures come from the canton's public list of building codes, oereblex.gr.ch/app.
 const canton: CantonAdapter = {
   code: "GR",
   rules,
