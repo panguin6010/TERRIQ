@@ -282,6 +282,11 @@ it.each<[town: string, bfs: number, codes: string, known: [plot: string, point: 
     ["903", [2654170, 1241080], "Ar"], ["447", [2654596, 1240412], "BZ"], ["12", [2654181, 1241330], "D"], ["94", [2654335, 1241331], "ÖBA"], ["760", [2654656, 1241815], "W2"],
     ["232", [2654306, 1241689], "W3"], ["37", [2654159, 1241472], "WG2"], ["891", [2654615, 1241828], "WG3"],
   ]],
+  ["Seon", 4209, "Ar I|Ar II|DR|DV/H|GR|K|ÖBA|SI|SS|W2|W3|WG|Z", [
+    ["1607", [2654426, 1244856], "Ar I"], ["3717", [2655044, 1245891], "Ar II"], ["216", [2654630, 1242920], "DR"], ["862", [2653705, 1243627], "DV/H"], ["1157", [2654758, 1244225], "GR"],
+    ["2371", [2654463, 1244187], "K"], ["790", [2654314, 1243975], "ÖBA"], ["3009", [2653660, 1245207], "SI"], ["3941", [2654871, 1242853], "SS"], ["3780", [2654536, 1243701], "W2"],
+    ["3464", [2654854, 1244158], "W3"], ["2524", [2654608, 1244930], "WG"], ["728", [2654511, 1244022], "Z"],
+  ]],
   ["Brugg", 4095, "C|ZC|K|WA2|WA3|WA4|WAZ4|WA5|W2|W3|W4|EZ|W2-N|Quartiererhaltungszone|ÖBA|WP", [
     ["1746", [2657382, 1258597], "W3"],
     ["1236", [2657191, 1258838], "W2"],
@@ -343,7 +348,7 @@ it.each<[town: string, bfs: number, codes: string, known: [plot: string, point: 
 });
 
 it("AG has no exact zones for other municipalities", async () =>
-  expect(await ag.fetchExactZones!({ bfs: 4209, name: "Seon", bbox: [0, 0, 0, 0] })).toEqual([]));
+  expect(await ag.fetchExactZones!({ bfs: 4135, name: "Gontenschwil", bbox: [0, 0, 0, 0] })).toEqual([]));
 
 it("AG gives plausible figures from every building code", () => {
   for (const { name, zones, source } of Object.values(ag.rules)) {

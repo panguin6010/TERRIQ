@@ -250,6 +250,11 @@ const plans: Record<number, Plan> = {
     zones: [...codes[4208]!.zones, other("SB", "Spezialzone Brestenberg", "restricted"), other("SM", "Spezialzone Musterplatz", "restricted")],
     read: () => import("./4208-seengen-plan.json"), documents: { "": 4753 },
   },
+  // Approved on 2020-01-07. The plots around the new Ziertalstrasse, partly moved to WG on approval, are left out.
+  4209: {
+    zones: codes[4209]!.zones,
+    read: () => import("./4209-seon-plan.json"), documents: { "": 7790 },
+  },
   // Approved on 2013-07-03. The Zelgli area changed on 2014-05-07 is left out; the overlay LenzoPark of 2024-07-03 on part of G is not shown.
   4210: {
     zones: codes[4210]!.zones,
