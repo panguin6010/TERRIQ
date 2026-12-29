@@ -1,8 +1,9 @@
 import type { CantonAdapter } from "../types";
 import { rules } from "./rules";
 
-// No exact zones: the cantonal servers refuse automated requests. The app shows the zones a plot can be in;
-// figures come from municipal building codes on oereblex.tg.ch. See docs/adding-a-canton.md.
+// No exact zones: the cantonal servers refuse automated requests, and the terms forbid passing the zoning plan on without
+// the consent of the Amt für Geoinformation. The app shows the zones a plot can be in; figures come from the towns'
+// building codes on oereblex.tg.ch. Most newer codes set a GFZ, which is only named, never used as an AZ.
 const canton: CantonAdapter = {
   code: "TG",
   rules,

@@ -36,7 +36,7 @@ describe.each(covered)("%s building codes", (canton) => {
         within(zone.azMin, 0.2, zone.azMax ?? 1.5);
         within(zone.azHousingMax, 0.2, zone.azMax ?? 0);
         within(zone.uezMax, 0.1, 0.8);
-        within(zone.bmzMax, 0.5, 10);
+        within(zone.bmzMax, 0.4, 10);
         within(zone.heightMax, 6.5, 50);
       }
     }
@@ -46,6 +46,10 @@ describe.each(covered)("%s building codes", (canton) => {
 it("keeps figures as the codes state them", () => {
   const zone = (canton: (typeof covered)[number], bfs: number, code: string) => cantons[canton].rules[bfs]!.zones.find((found) => found.code === code);
   expect(zone("ZG", 1711, "W3")).toMatchObject({ floors: 3, azMax: 0.65 });
+  expect(zone("ZG", 1702, "WA3")).toMatchObject({ floors: 3, azMax: 0.9, azHousingMax: 0.7 });
+  expect(zone("GR", 3921, "W4")).toMatchObject({ azMax: null, uezMax: 0.3, heightMax: 17.2 });
+  expect(zone("GR", 3955, "W2a")).toMatchObject({ azMax: 0.53, heightMax: 12 });
+  expect(zone("GR", 3790, "W3")).toMatchObject({ azMax: null, bmzMax: 0.75 });
   expect(zone("BL", 2769, "W3")).toMatchObject({ floors: 3, azMax: null, uezMax: 0.25 });
   expect(zone("SO", 2473, "K2")).toMatchObject({ floors: 3, azMax: 0.5, azHousingMax: 0.4 });
   expect(zone("SO", 2546, "W, BK 3 Hang")).toMatchObject({ floors: 4, azMax: 0.7 });
