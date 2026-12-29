@@ -135,7 +135,7 @@ export const codes = byNumber([
   code(4093, "Birrhard", "§ 7", 1692, "2014-02-26",
     "D 2 .6, W2 2 .45, A I - h15, A II - h15"),
   code(4095, "Brugg", "§ 13", 10420, "2024-01-10",
-    "Altstadt:c -, Cityzonen:c -, Zentrumszone:c 4 h17, Kernzone:c -, Wohn- und Arbeitszone 2:m 2 .5, Wohn- und Arbeitszone 3:m 3 .6, Wohn- und Arbeitszone 4:m 4 1.1, Wohn- und Arbeitszone Zentrum 4:m 4 1.4, Wohn- und Arbeitszone 5:m 5 1.4, Wohnzone 2:r 2 .5, Wohnzone 3:r 3 .6, Wohnzone 4:r 4 .8, Erneuerungszone:r -, Quartiererhaltungszone:r -, Arbeitszone Rütene:w -, Arbeitszone Kabelwerke:w -",
+    "Altstadt:c -, C:c=Cityzone -, Zentrumszone:c 4 h17, K:c=Kernzone -, WA2:m=Wohn- und Arbeitszone 2 2 .5, WA3:m=Wohn- und Arbeitszone 3 3 .6, WA4:m=Wohn- und Arbeitszone 4 4 1.1, WAZ4:m=Wohn- und Arbeitszone Zentrum 4 4 1.4, WA5:m=Wohn- und Arbeitszone 5 5 1.4, W2:r=Wohnzone 2 2 .5, W3:r=Wohnzone 3 3 .6, W4:r=Wohnzone 4 4 .8, EZ:r=Erneuerungszone -, Quartiererhaltungszone:r -, Arbeitszone Rütene:w -, Arbeitszone Kabelwerke:w -",
     {
       "Schinznach-Bad": "UD:c=Zone Unterdorf -, WG3 3 .6, W3 3 .6, W2 2 .4, WS:r=Wohnzone Scheueracker 3, W3B:r=Wohnzone Birräcker 3 .45, G - h14",
       Villnachern: "E2 2 .3, E2a 2 .3, W2a 2 .4, W2 2 .4, MF3:r=Mehrfamilienhauszone 3 3 .6, D:c=Dorfkernzone 2, D2:c=Dorfzone 2 -, A I -",
