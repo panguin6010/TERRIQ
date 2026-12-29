@@ -594,7 +594,7 @@ export const rules = byNumber([
     restricted: "Wz = Weilerzone (GFZ 0.90): h13",
     other: "TA = Teigiarealzone: h18.5",
   }),
-  municipality(4431, "Roggwil", "Baureglement der Gemeinde Roggwil, Art. 5 (Masstabelle)", code(17436), "2023-08-01", {
+  municipality(4431, "Roggwil (TG)", "Baureglement der Gemeinde Roggwil, Art. 5 (Masstabelle)", code(17436), "2023-08-01", {
     residential: `
       W 2a = Wohnzone W 2a (GFZ 0.70): h11
       W 2b = Wohnzone W 2b (GFZ 0.85): h11.5
