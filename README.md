@@ -2,6 +2,8 @@
 
 Finds building land in Switzerland from a sentence such as "Bauland in Zofingen, mind. 1500 m², AZ mind. 0.6, mind. W3", shows the plots on a 3D map, and helps to write to the owner.
 
+Search up to 20 places together by pasting a numbered list or separating names with commas. Include the canton for towns that share a name, such as "Buchs (AG)".
+
 ## Run it
 
 ```sh

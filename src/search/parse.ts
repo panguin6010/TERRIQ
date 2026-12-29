@@ -1,4 +1,5 @@
 import { CANTON_CODES, type CantonCode } from "@/cantons/types";
+import { municipalityList } from "./places";
 import { NO_CRITERIA, type Criteria, type ParsedRequest } from "./types";
 
 const AT_LEAST = String.raw`(?:min(?:\.|destens|imum|imal|d\.?)?|mind(?:\.|estens)?|ab|über|ueber|mehr als|wenigstens|at least|over|more than|from|>=?|≥|au moins|dès|almeno)`;
@@ -46,7 +47,7 @@ const STOP = String.raw`(?=\s*(?:[,;:!?\n]|\.(?:\s|$)|$|\d|[<>≥≤]|\b(?:mit|w
 function readPlaces(text: string): string[] {
   const names: string[] = [];
   const pattern = new RegExp(
-    String.raw`(?:^|[\s,;])(?:in der nähe von|in der gemeinde|gemeinde|in der stadt|in the canton of|im kanton|in kanton|kanton|kt\.|in canton|canton(?: of)?|in|im|à|a|near|bei)\s+(?:der\s+|the\s+)?(\p{L}[\p{L}.'’()\- ]*?(?:\s*(?:,|/|&|\bund\b|\boder\b|\band\b|\bor\b)\s*\p{Lu}[\p{Ll}][\p{L}.'’\- ]*?)*)${STOP}`,
+    String.raw`(?:^|[\s,;])(?:in der nähe von|in der gemeinde|gemeinde|in der stadt|in the canton of|im kanton|in kanton|kanton|kt\.|in canton|canton(?: of)?|in|im|à|a|near|bei)\s+(?:der\s+|the\s+)?(\p{L}[\p{L}.'’()\- ]*?(?:\s*(?:,|/|&|\bund\b|\boder\b|\band\b|\bor\b)\s*\p{Lu}[\p{Ll}][\p{L}.'’()\- ]*?)*)${STOP}`,
     "giu",
   );
   for (const match of text.matchAll(pattern)) {
@@ -107,7 +108,7 @@ export function parseRequest(input: string): ParsedRequest {
   if (/\b(?:leere?s?r?|unbebaut\p{L}*|unüberbaut\p{L}*|grüne wiese|empty|vacant|undeveloped|unbuilt)(?!\p{L})/iu.test(input)) criteria.development = "empty";
   else if (/unternutzt|verdichtung|ausnützungsreserve|nutzungsreserve|abriss|ersatzneubau|underused|redevelop|tear.?down/iu.test(input)) criteria.development = "underused";
 
-  let placeNames = readPlaces(text);
+  let placeNames = municipalityList(text) ?? readPlaces(text);
   if (placeNames.length === 0) {
     // "Zofingen, 1500 m2": a short request that simply starts with the place.
     const first = /^\s*(\p{Lu}[\p{L}.'’\- ]{1,40}?)\s*(?:,|$)/u.exec(text.trim())?.[1];

@@ -120,7 +120,17 @@ export function App() {
   const searchForm = (
     <form ref={started ? undefined : heroForm} className={`search-form ${started ? "" : "glass"}`} onSubmit={submit} role="search">
       <Icon name="search" size={started ? 18 : 22} />
-      <input ref={field} value={text} onChange={(event) => setText(event.target.value)} placeholder={t.searchPlaceholder} aria-label={t.searchLabel} autoFocus={!started} enterKeyHint="search" />
+      <input ref={field} value={text} onChange={(event) => setText(event.target.value)} placeholder={t.searchPlaceholder} aria-label={t.searchLabel} autoFocus={!started} enterKeyHint="search"
+        onPaste={(event) => {
+          // A single-line input would join the last town on one line to the first word on the next.
+          const pasted = event.clipboardData.getData("text/plain");
+          if (!pasted.includes("\n")) return;
+          event.preventDefault();
+          const input = event.currentTarget;
+          input.setRangeText(pasted.trim().replace(/\s*\n\s*/g, ", "), input.selectionStart!, input.selectionEnd!, "end");
+          setText(input.value);
+        }}
+      />
       <button className="button primary" disabled={!text.trim()}>{t.search}</button>
     </form>
   );
