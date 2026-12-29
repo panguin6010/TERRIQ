@@ -81,6 +81,12 @@ const plans: Record<number, Plan> = {
     zones: [...codes[4201]!.zones, { ...other("R4-", "Ringzone 4G-", "centre"), floors: 3 }],
     read: () => import("./4201-lenzburg-plan.json"), documents: { "": 13022 },
   },
+  // Approved on 2011-02-23, with the changes "Leigrube" (W1), "Riburg" (W3) and "Zentrum" (Z). The Bata Park is left out, as are
+  // the sports ground whose zone changed in 2015 and plots where the colours of the core zones could not be told apart.
+  4254: {
+    zones: [...codes[4254]!.zones, other("SZ", "Sportzone", "public"), other("NZ", "Naturschutzzone Siedlung", "restricted")],
+    read: () => import("./4254-moehlin-plan.json"), documents: { "": 270, " Leigrube": 273, " Riburg": 275, " 2015": 281 },
+  },
   // Three plans, approved on 2004-04-28. The area of the change "Habich-Dietschy-Strasse" (2009) is left out. The change of
   // 2025-10-22 turned the Feldschlösschen site from A II into A IIa, with heights of 17 to 30 m.
   4258: {
