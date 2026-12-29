@@ -3,6 +3,7 @@ import polylabel from "polylabel";
 import type { Database } from "@/db/client";
 import { cantons, isCantonCode } from "@/cantons";
 import type { ExactZone, GroundCover } from "@/cantons/types";
+import { isCutoverBlocked } from "@/search/municipality-cutover";
 import { MIN_USABLE_WIDTH } from "@/search/match";
 import { fetchBuildings, type Building } from "./buildings";
 import { fetchFootprints, type Footprint } from "./footprints";
@@ -52,6 +53,8 @@ export interface ImportSummary { plots: number; empty: number }
 
 /** Reads one municipality from the official downloads and stores it. Safe to run again. */
 export async function importMunicipality(db: Database, bfs: number, report: Report = () => {}): Promise<ImportSummary> {
+  // Stop before any database mutation: the old geometry and new archives may disagree.
+  if (isCutoverBlocked(bfs)) throw new Error(`Municipality ${bfs}: January 2027 boundary/source coverage is not verified`);
   try {
     const { name, canton, geometry: boundary } = await fetchBoundary(bfs);
     const extent = await db.call<Extent>("import_start", { bfs, name, canton, boundary });

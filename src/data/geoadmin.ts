@@ -1,4 +1,6 @@
 import type { MultiPolygon, Polygon } from "geojson";
+import { findMunicipalities } from "@/search/places";
+import { isAfterCutover, MERGERS } from "@/search/municipality-cutover";
 import { fetchJson, UpstreamError } from "./http";
 
 /**
@@ -16,6 +18,12 @@ export interface MunicipalityHit {
 const stripTags = (value: string) => value.replace(/<[^>]*>/g, "").trim();
 
 export async function searchMunicipalities(text: string): Promise<MunicipalityHit[]> {
+  // Prefer the dated register on merger names. The geoportal may still be indexing the old ones.
+  if (isAfterCutover()) {
+    const affected = new Set(MERGERS.flatMap(({ successor, retired }) => [successor.bfs, ...retired.map((p) => p.bfs)]));
+    const local = findMunicipalities(text);
+    if (local.some((p) => affected.has(p.bfs))) return local;
+  }
   const url = new URL(`${API}/api/SearchServer`);
   url.search = new URLSearchParams({ searchText: text, type: "locations", origins: "gg25", limit: "8" }).toString();
   const { results } = await fetchJson<{ results: { attrs: { featureId: string; label: string } }[] }>(url, 8_000);

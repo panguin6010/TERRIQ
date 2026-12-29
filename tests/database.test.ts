@@ -8,7 +8,7 @@ import { lookUpZone } from "@/data/lookup";
 import { askOwner, ownerLookups, startOwner } from "@/data/owner";
 import { OwnerRefused } from "@/lib/owner";
 import { PRELOADED } from "@/data/preload";
-import { MUNICIPALITIES } from "@/search/places";
+import { municipalitiesAt } from "@/search/places";
 import { claimLoad, isOutdated, municipalityStatus } from "@/data/municipalities";
 import { connectLocal, type Database } from "@/db/client";
 import { getSender, listShortlist, removeShortlistEntry, saveSender, saveShortlistEntry } from "@/db/shortlist";
@@ -263,7 +263,7 @@ it("chooses what to load without being asked: outdated first, then missing, and 
 it("knows every town that is loaded ahead", () => {
   expect(PRELOADED.filter((bfs) => !bfs)).toEqual([]);
   expect(new Set(PRELOADED).size).toBe(PRELOADED.length);
-  const cantons = new Set(MUNICIPALITIES.filter(({ bfs }) => PRELOADED.includes(bfs)).map(({ canton }) => canton));
+  const cantons = new Set(municipalitiesAt().filter(({ bfs }) => PRELOADED.includes(bfs)).map(({ canton }) => canton));
   expect(cantons.size).toBe(26);
 });
 

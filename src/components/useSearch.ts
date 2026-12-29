@@ -130,7 +130,8 @@ export function useSearch() {
   /** Loads every missing municipality of the requested cantons. Goes on until it is done, stopped, or another search starts. */
   const loadCantons = useCallback(async () => {
     const wanted = latest.current;
-    const waiting = answer?.cantons.flatMap(({ missing }) => missing) ?? [];
+    const pending = new Set(answer?.pendingCutover.map(({ bfs }) => bfs));
+    const waiting = answer?.cantons.flatMap(({ missing }) => missing.filter((bfs) => !pending.has(bfs))) ?? [];
     if (!wanted || waiting.length === 0) return;
     running.current?.abort();
     const { signal } = (running.current = new AbortController());

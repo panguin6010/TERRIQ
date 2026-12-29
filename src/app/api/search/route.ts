@@ -1,4 +1,5 @@
-import allMunicipalities from "../../../../data/municipalities.json";
+import { municipalitiesAt } from "@/search/places";
+import { pendingMerger, pendingPlaces } from "@/search/municipality-cutover";
 import { after } from "next/server";
 import { municipalityStatus, refresh } from "@/data/municipalities";
 import { getDb } from "@/db/client";
@@ -18,21 +19,31 @@ async function search(request: Request) {
     searchPlots(db, filters),
     Promise.all(municipalities.map((place) => municipalityStatus(db, place.bfs))),
   ]);
+  const blocked = new Map<number, { bfs: number; name: string; successor: string }>();
+  for (const place of municipalities) {
+    const merger = pendingMerger(place.bfs);
+    if (merger) blocked.set(place.bfs, { bfs: place.bfs, name: place.name, successor: merger.successor.name });
+  }
+  for (const place of pendingPlaces()) {
+    if (filters.places.some((wanted) => wanted.kind === "canton" && wanted.canton === place.canton))
+      blocked.set(place.bfs, { bfs: place.bfs, name: place.name, successor: place.name });
+  }
   after(() => refresh(db, municipalities.map((place) => place.bfs)).catch(console.error));
   return {
     ...answer,
+    pendingCutover: [...blocked.values()],
     outlines: await getOutlines(db, answer.results.map((plot) => plot.id)),
     /** Municipalities of the requested cantons that nobody has loaded yet. */
     cantons: filters.places.flatMap((place) => {
       if (place.kind !== "canton") return [];
-      const all = (allMunicipalities as unknown as Record<string, [number, string][]>)[place.canton] ?? [];
+      const all = municipalitiesAt().filter((town) => town.canton === place.canton);
       const loaded = new Set(answer.covered.map(({ bfs }) => bfs));
-      return [{ canton: place.canton, total: all.length, missing: all.filter(([bfs]) => !loaded.has(bfs)).map(([bfs]) => bfs) }];
+      return [{ canton: place.canton, total: all.length, missing: all.filter(({ bfs }) => !loaded.has(bfs)).map(({ bfs }) => bfs) }];
     }),
     /** Requested municipalities that the answer does not cover yet. */
     missing: municipalities.flatMap((place) => {
       const state = states.find(({ bfs }) => bfs === place.bfs)!;
-      return state.searchable ? [] : [{ ...state, name: place.name, canton: place.canton }];
+      return state.searchable || blocked.has(place.bfs) ? [] : [{ ...state, name: place.name, canton: place.canton }];
     }),
   };
 }

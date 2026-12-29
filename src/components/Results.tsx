@@ -30,9 +30,10 @@ interface Props {
 }
 
 export function Results({ filters, answer, loads, notFound, namesakes, onFilters, busy, failed, selected, hovered, saved, onSelect, onHover, onAgain, cantonLoad, onLoadCantons, onStopLoading }: Props) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const nationalOnly = answer?.covered.filter((row) => !row.exact && !row.lookup).map((row) => row.name) ?? [];
   const areas = [...new Set(answer?.covered.filter((row) => row.areas).map((row) => row.canton))];
+  const pending = new Set(answer?.pendingCutover.map(({ bfs }) => bfs));
   const showsPossible = answer?.results.some((plot) => plot.verdict === "possible");
   return (
     <div className="results" aria-busy={busy}>
@@ -46,6 +47,9 @@ export function Results({ filters, answer, loads, notFound, namesakes, onFilters
       ))}
       {filters.places.length === 0 && <p className="note">{t.noPlace}</p>}
       {failed && <p className="note warning" role="alert">{t.offline} <button type="button" className="link" onClick={onAgain}>{t.retry}</button></p>}
+      {answer?.pendingCutover.map(({ bfs, name, successor }) => <p key={bfs} className="note warning" role="status">{language === "de"
+        ? `${name}${name !== successor ? ` (jetzt ${successor})` : ""}: Daten zur Gemeindefusion vom 1. Januar 2027 sind noch nicht vollständig geprüft. Keine Grundstücke angezeigt.`
+        : `${name}${name !== successor ? ` (now ${successor})` : ""}: coverage after the January 1, 2027 merger has not been fully verified. Plots are not shown.`}</p>)}
       {loads.map((load) => load.failed ? (
         <p key={load.bfs} className="note warning" role="alert">{t.loadFailed(load.name)} <button type="button" className="link" onClick={onAgain}>{t.retry}</button></p>
       ) : (
@@ -62,7 +66,7 @@ export function Results({ filters, answer, loads, notFound, namesakes, onFilters
           <p className="secondary caption">{t.cantonLoadingHint} <button type="button" className="link" onClick={onStopLoading}>{t.stop}</button></p>
         </div>
       ) : answer?.cantons.map(({ canton, total, missing }) => missing.length > 0 && (
-        <p key={canton} className="note">{t.cantonCovered(canton, total - missing.length, total)} <button type="button" className="link" onClick={onLoadCantons}>{t.cantonLoad(missing.length)}</button></p>
+        <p key={canton} className="note">{t.cantonCovered(canton, total - missing.length, total)} {missing.some((bfs) => !pending.has(bfs)) && <button type="button" className="link" onClick={onLoadCantons}>{t.cantonLoad(missing.filter((bfs) => !pending.has(bfs)).length)}</button>}</p>
       ))}
       {answer?.capped && <p className="note">{t.capped}</p>}
       {answer && answer.covered.length > 0 && (
