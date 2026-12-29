@@ -1,11 +1,15 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { LanguageSwitch } from "@/components/ui";
 import { useLanguage } from "@/i18n/context";
 
 export default function LoginPage() {
   const { t } = useLanguage();
   const [state, setState] = useState<"idle" | "sending" | "wrong" | "offline">("idle");
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only known in the browser
+    if (new URL(window.location.href).searchParams.has("wrong")) setState("wrong");
+  }, []);
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const password = new FormData(event.currentTarget).get("password");
@@ -22,7 +26,8 @@ export default function LoginPage() {
   };
   return (
     <main className="login">
-      <form className="glass login-card" onSubmit={submit}>
+      {/* Works without the script as well: a password sent before the page is ready must never land in the address. */}
+      <form className="glass login-card" action="/api/login" method="post" onSubmit={submit}>
         <h1>TERRIQ</h1>
         <p className="secondary">{t.tagline}</p>
         <label className="field">
