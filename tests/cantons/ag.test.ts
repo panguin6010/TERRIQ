@@ -45,6 +45,12 @@ it("AG finds known plots of Zofingen in their zone, once", async () => {
 });
 
 it.each<[town: string, bfs: number, codes: string, known: [plot: string, point: Position, code: string][]]>([
+  ["Aarau", 4001, "ASA|ASB|OR|ZE3|ZE4|ZE5|ZE6|AW3|AW4|AW5|AR|WO2|WO3|GS2|GS3|WD|ÖN|FR", [
+    ["6497", [2647692, 1250366], "WO3"], ["7166", [2646020, 1249555], "ZE4"], ["4466", [2646038, 1249189], "ZE6"], ["1530", [2645810, 1249106], "ASA"],
+    ["3941", [2644651, 1249645], "WO2"], ["1042", [2645935, 1249296], "ZE5"], ["4353", [2645923, 1249479], "ZE3"], ["2836", [2646300, 1249654], "AW3"],
+    ["617", [2646668, 1249094], "AW5"], ["676", [2647149, 1249130], "AW4"], ["4130", [2646835, 1250276], "WD"], ["2421", [2646540, 1249546], "GS3"],
+    ["4242", [2647311, 1250330], "AR"], ["5932", [2648891, 1250584], "OR"], ["3384", [2645900, 1247958], "GS2"],
+  ]],
   ["Buchs", 4003, "Wa|Ga|Wb|ZM|ZA|WA|WAF|A I|A II|ÖBA|Gr", [
     ["1702", [2648028, 1249287], "Wa"], ["862", [2647552, 1248720], "Ga"], ["702", [2648644, 1249275], "Wb"], ["559", [2647774, 1248970], "ZM"],
     ["350", [2648140, 1248639], "WA"], ["1454", [2647727, 1249088], "ZA"], ["2229", [2649221, 1248672], "A II"], ["1319", [2647856, 1249719], "A I"],
@@ -84,7 +90,7 @@ it.each<[town: string, bfs: number, codes: string, known: [plot: string, point: 
 });
 
 it("AG has no exact zones for other municipalities", async () =>
-  expect(await ag.fetchExactZones!({ bfs: 4001, name: "Aarau", bbox: [0, 0, 0, 0] })).toEqual([]));
+  expect(await ag.fetchExactZones!({ bfs: 4006, name: "Gränichen", bbox: [0, 0, 0, 0] })).toEqual([]));
 
 it("AG gives plausible figures from every building code", () => {
   for (const { name, zones, source } of Object.values(ag.rules)) {
