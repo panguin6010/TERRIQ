@@ -3,7 +3,8 @@ import { preload } from "@/data/preload";
 import { getDb } from "@/db/client";
 import { handler } from "@/lib/api";
 
-export const maxDuration = 300;
+/** The most that Vercel allows. Zürich takes four minutes or more to load. */
+export const maxDuration = 800;
 export const dynamic = "force-dynamic";
 
 /**
