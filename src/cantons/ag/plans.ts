@@ -37,6 +37,11 @@ const plans: Record<number, Plan> = {
   4001: { zones: codes[4001]!.zones, read: () => import("./4001-aarau-plan.json"), documents: { " Nord": 7121, " Ost": 9267, " Süd": 7125 } },
   // Approved on 2024-05-01. The plots that the plan leaves to a later change (Steinachermatt/Lostorf) are left out.
   4003: { zones: codes[4003]!.zones, read: () => import("./4003-buchs-plan.json"), documents: { "": 10492 } },
+  // Approved on 2022-03-02. The western edge of the work zone, where only part of the usual uses is allowed, is left out.
+  4006: {
+    zones: codes[4006]!.zones,
+    read: () => import("./4006-graenichen-plan.json"), documents: { "": 8669, " Liebegg": 8670 },
+  },
   // Approved on 2001-05-09. The areas of the changes "Oberfeld/Muhenstrasse" (2008) and "Bürstenfabrik Walther" (2010) are left out.
   4010: { zones: codes[4010]!.zones, read: () => import("./4010-oberentfelden-plan.json"), documents: { "": 2188 } },
   // Approved on 2008-09-24. Plots whose zone changed later (2017 to 2024) or was not approved are left out.
@@ -74,8 +79,24 @@ const plans: Record<number, Plan> = {
     ],
     read: () => import("./4040-spreitenbach-plan.json"), documents: { "": 258, " 2004": 262, " 2008": 264, " 2009": 265 },
   },
+  // Approved on 2019-03-06. WS2 is W2 with thin dashes, so plots near it where the dashes are unclear are left out.
+  4044: {
+    zones: [
+      ...codes[4044]!.zones, other("ÖBA Sportplatz", "Zone für öffentliche Bauten und Anlagen Sportplatz", "public"),
+      other("P", "Parkierungszone", "other"), other("KS", "Spezialzone Kieswerk", "other"),
+    ],
+    read: () => import("./4044-untersiggenthal-plan.json"), documents: { "": 3403 },
+  },
   // Approved on 2026-10-28. The Klosterhalbinsel, the insets and plots on the border of two sub-areas are left out.
   4045: { zones: codes[4045]!.zones, read: () => import("./4045-wettingen-plan.json"), documents: { "": 13392 } },
+  // Approved on 2025-12-17, one plan each for Bremgarten and Hermetschwil-Staffeln.
+  4063: {
+    zones: [
+      ...codes[4063]!.zones, other("OE", "Zone für öffentliche Bauten und Anlagen", "public"), other("Gartenzone", "Gartenzone G1 / G2", "restricted"),
+      other("WP1", "Waffenplatzzone", "public"), other("AL", "Allmendzone", "restricted"),
+    ],
+    read: () => import("./4063-bremgarten-plan.json"), documents: { "": 12968, " Hermetschwil": 12969 },
+  },
   // Approved on 2014-03-26. The area of the change "Seewadel" (2026) is left out.
   4082: {
     zones: [...codes[4082]!.zones, other("Spezialzone Bahnhof Süd", "Spezialzone Bahnhof Süd", "mixed")],
