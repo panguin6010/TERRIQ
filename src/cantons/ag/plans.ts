@@ -93,6 +93,13 @@ const plans: Record<number, Plan> = {
     zones: [...codes[4034]!.zones, other("Spezialzone Überdeckung A1", "Spezialzone Überdeckung A1", "other")],
     read: () => import("./4034-neuenhof-plan.json"), documents: { "": 848 },
   },
+  // Approved on 2022-08-10. The extra plan for the village centre (document 8998) limits storeys in parts of the Kernzone; it is not shown.
+  4035: { zones: codes[4035]!.zones, read: () => import("./4035-niederrohrdorf-plan.json"), documents: { "": 8995 } },
+  // Approved on 2020-02-12. WA2 and WA3 are W2 and W3 with hatching; the Kernzone is the hatched village part in the north.
+  4037: {
+    zones: [...codes[4037]!.zones, other("FG", "Familiengartenzone", "restricted")],
+    read: () => import("./4037-oberrohrdorf-plan.json"), documents: { "": 7139 },
+  },
   // Approved on 2014-03-19. The dwelling zone with limited height near the eastern forest edge is left out, and so is the change of 2019-12-11 at Hombergsteig 10.
   4038: {
     zones: [
@@ -124,6 +131,8 @@ const plans: Record<number, Plan> = {
     zones: [...codes[4047]!.zones, other("BM", "Betriebszone Mühle", "mixed")],
     read: () => import("./4047-wuerenlingen-plan.json"), documents: { "": 23 },
   },
+  // Approved on 2015-11-04.
+  4062: { zones: codes[4062]!.zones, read: () => import("./4062-berikon-plan.json"), documents: { "": 2633 } },
   // Approved on 2025-12-17, one plan each for Bremgarten and Hermetschwil-Staffeln.
   4063: {
     zones: [
@@ -144,6 +153,11 @@ const plans: Record<number, Plan> = {
   4082: {
     zones: [...codes[4082]!.zones, other("Spezialzone Bahnhof Süd", "Spezialzone Bahnhof Süd", "mixed")],
     read: () => import("./4082-wohlen-plan.json"), documents: { "": 8081 },
+  },
+  // Approved on 2025-01-22. The hatched parts of A I and A II have special rules, which are not shown.
+  4092: {
+    zones: [...codes[4092]!.zones, other("SpP", "Spezialzone Pestalozzipark", "restricted"), other("SpN", "Spezialzone Neuhof", "other")],
+    read: () => import("./4092-birr-plan.json"), documents: { "": 10938 },
   },
   // Approved on 2021-03-24. The areas that were sent back or under appeal, which got their zones later or keep the old ones,
   // are left out. Where "W2-N" is drawn, the town may allow three storeys and an AZ of 0.6 on conditions (§ 6).
