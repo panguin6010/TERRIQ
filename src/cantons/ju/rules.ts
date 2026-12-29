@@ -427,4 +427,21 @@ export const rules = byNumber([
         CBb = Zone centre B, secteur CBb (IBUS min. 0.67)`,
       work: "AA = Zone d'activités A (IBUS min. 0.53): h13.5",
     }),
+  municipality(6724, "Soyhières", "Règlement communal sur les constructions de Soyhières",
+    "https://www.soyhieres.ch/Htdocs/Files/v/6481.pdf/6724_RCC_Soyhieres---LATC-et-a-lOATC.pdf", "2025-05-16", {
+      residential: `
+        HA = Zone d'habitation A (IBUS 0.33 à 0.53): h10.5
+        HAa = Zone d'habitation A, secteur HAa (IBUS 0.33 à 0.53): h10.5
+        HAb = Zone d'habitation A, secteur HAb (IBUS 0.33 à 0.67, selon plan spécial)`,
+      mixed: `
+        MA = Zone mixte A (IBUS 0.53 à 0.80): h10.5
+        MAa = Zone mixte A, secteur MAa (IBUS 0.53 à 0.80): h16
+        MAb = Zone mixte A, secteur MAb (IBUS 0.53 à 0.80, selon plan spécial)`,
+      centre: `
+        CA = Zone centre A (IBUS 0.53 à 0.80)
+        CAa = Zone centre A, secteur CAa (IBUS 0.53 à 0.80)
+        CAb = Zone centre A, secteur CAb (IBUS 0.53 à 0.80)`,
+      work: "AA = Zone d'activités A (IBUS 0.53 à 0.80): h13.5",
+      public: "UA = Zone d'utilité publique A",
+    }),
 ]);
