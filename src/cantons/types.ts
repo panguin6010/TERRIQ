@@ -55,6 +55,8 @@ export interface MunicipalityContext {
 
 /** Ground that nobody builds on: streets, railways, water and forest, as the cadastral survey draws them. */
 export interface GroundCover {
+  /** Railways, water and forest stay where they are. A street can be a drive of the plot itself. */
+  fixed: boolean;
   /** EPSG:2056 (LV95). */
   geometry: MultiPolygon;
 }
@@ -101,6 +103,8 @@ export interface CantonAdapter {
    * zone in the extract. Figures left null are filled from `rules` where code or name agree.
    */
   lookupZone?: (plot: PlotRef) => Promise<PlotZone | null>;
+  /** The plans were read by us from the municipalities' PDF plans, not delivered as data. The app then asks people to check. */
+  zonesReadFromPlans?: true;
   /** Building rules read from municipal building codes, keyed by BFS number. */
   rules: Record<number, MunicipalRules>;
   /** Credit that the canton's terms ask for, e.g. "© Raumdatenpool Kanton Luzern". Shown with every result and plot. */

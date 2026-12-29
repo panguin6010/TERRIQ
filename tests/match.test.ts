@@ -50,7 +50,7 @@ describe("judgeParts", () => {
     expect(judgeParts([part(1400, option({})), part(6000, w2)], 7400, size)).toBeNull();
     expect(judgeParts([part(900, option({})), part(700, option({ code: "W4", floors: 4, azMax: 0.8 }))], 1600, size)).toMatchObject({ verdict: "match", area: 1600 });
   });
-  it("needs the size without streets and water", () => expect(judgeParts([part(1600, option({}))], 1100, size)).toBeNull());
+  it("needs the size without railways and water", () => expect(judgeParts([part(1600, option({}))], 1100, size)).toBeNull());
   it("is only possible when the size needs a zone that is open", () =>
     expect(judgeParts([part(1000, option({})), part(900, option({ azMax: null }))], 1900, size)).toMatchObject({ verdict: "possible", unverified: ["az"], area: 1900 }));
 });

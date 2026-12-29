@@ -55,7 +55,7 @@ beforeAll(async () => {
     ],
     plots: [plot("1", box(0, 0, 50, 40)), plot("2", box(100, 0, 60, 40)), plot("3", box(0, 100, 400, 6)), plot("4", box(200, 0, 40, 40)), plot("6", box(0, 200, 100, 30)), plot("5", box(600, 600, 60, 60))],
     // The street is 30 m wide, so only the survey tells that nobody builds there.
-    covers: [{ geometry: { type: "MultiPolygon", coordinates: [box(-10, 200, 500, 30).coordinates] } }],
+    covers: [{ fixed: false, geometry: { type: "MultiPolygon", coordinates: [box(-10, 200, 500, 30).coordinates] } }],
     buildings: [
       { egid: "900", status: 1004, footprint: 120, floors: 2, year: 1960, e: E + 115, n: N + 15, address: "Weg 1, 4800 Zofingen" },
       { egid: "901", status: 1004, footprint: 400, floors: 4, year: 2010, e: E + 220, n: N + 20, address: "Weg 2, 4800 Zofingen" },

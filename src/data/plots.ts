@@ -12,7 +12,8 @@ const ARCHIVES = "https://api3.geo.admin.ch/featureattachments/ch.swisstopo-vd.a
 const LAYER = "de/Li_Liegenschaft_A";
 const GROUND = "de/Bo_BoFlaeche_A";
 /** Survey classes on which nobody builds. The names are the same in every canton. */
-const COVER = /Strasse_Weg|Trottoir|Verkehrsinsel|Bahn|Flugplatz|^Gewaesser|geschlossener_Wald/;
+const STREET = /Strasse_Weg|Trottoir|Verkehrsinsel/;
+const FIXED = /Bahn|Flugplatz|^Gewaesser|geschlossener_Wald/;
 /** These cantons do not take part in the open data yet (list checked on 2026-12-28). Unbuilt areas stand in for their plots. */
 export const WITHOUT_PLOTS: ReadonlySet<string> = new Set<CantonCode>(["JU", "LU", "NE", "NW", "OW", "VD"]);
 
@@ -29,7 +30,11 @@ export async function fetchPlots(canton: string, bfs: number): Promise<Survey> {
 }
 
 export function toCovers(rows: Attributes[], shapes: (MultiPolygon | null)[]): GroundCover[] {
-  return rows.flatMap((row, index) => (shapes[index] && COVER.test(row.ART_TXT ?? "") ? [{ geometry: shapes[index] }] : []));
+  return rows.flatMap(({ ART_TXT: kind = "" }, index) => {
+    const geometry = shapes[index];
+    const fixed = FIXED.test(kind);
+    return geometry && (fixed || STREET.test(kind)) ? [{ geometry, fixed }] : [];
+  });
 }
 
 /** A plot cut in two by a road has one row per part. */

@@ -43,6 +43,7 @@ async function details(id: string, filters?: Filters) {
     zoneChoices: plot.zone.certainty === "exact" ? [] : (rules?.zones ?? []).map(({ code, name }) => ({ code, name })),
     /** The canton can name the exact zone of this one plot, and nobody has asked yet. */
     canLookUpZone: Boolean(canton.lookupZone) && (plot.zone.certainty === "candidates" || plot.zone.certainty === "national"),
+    zonesRead: canton.zonesReadFromPlans === true,
     attribution: [...NATIONAL_CREDITS, ...(canton.attribution ? [canton.attribution] : [])].join(" · "),
     rulesSource: rules?.source ?? null,
   };
