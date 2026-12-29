@@ -2,7 +2,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { toBuildings } from "@/data/buildings";
 import { chunks } from "@/data/import";
 import { unpackZones } from "@/data/national-zones";
-import { toPlots } from "@/data/plots";
+import { hasSurvey, toPlots } from "@/data/plots";
 import { readDbf, readPolygons } from "@/data/shapefile";
 import { isArea, toAreas } from "@/data/unbuilt";
 import { connectSupabase } from "@/db/client";
@@ -93,4 +93,10 @@ it("calls Supabase with the key in the header, and reports a failure without the
   expect(await db.call("save_zone")).toBeNull();
   fetch.mockResolvedValueOnce(new Response("no", { status: 401 }));
   await expect(db.call("shortlist_save", { patch: { ownerName: "Anna" } })).rejects.toThrow("Database call shortlist_save failed with HTTP 401: no");
+});
+
+it("knows which municipalities have a survey", () => {
+  expect(hasSurvey("AG", 4289)).toBe(true);
+  expect(hasSurvey("JU", 6711)).toBe(false);
+  expect(hasSurvey("JU", 6831)).toBe(true); // Moutier, still filed under Bern
 });

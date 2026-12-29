@@ -40,7 +40,7 @@ All storage is in `supabase/migrations`. Supabase applies new files there when t
 
 | Data | Source | Notes |
 | --- | --- | --- |
-| Plots | Amtliche Vermessung Schweiz, one archive per municipality | JU, LU, NE, NW, OW and VD do not take part. Such a canton can add its own `fetchPlots`. |
+| Plots | Amtliche Vermessung Schweiz, one archive per municipality | JU, LU, NE, NW, OW and VD do not take part. Moutier (JU since 2026) is still filed under Bern. Such a canton can add its own `fetchPlots`. |
 | Unbuilt areas | ARE unbuilt building zones 2022, in `data/unbuilt` | Stand in for the plots of those six cantons. The plot number is looked up when a person opens an area. |
 | Buildings | Federal register of buildings (BFS), one archive per municipality | |
 | Broad zones | ARE building zones 2022, in `data/zones` | Packed by `scripts/pack-zones.py`. |
