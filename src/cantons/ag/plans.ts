@@ -52,6 +52,9 @@ const plans: Record<number, Plan> = {
     zones: [...codes[4012]!.zones, other("OE", "Zone für öffentliche Bauten und Anlagen", "public")],
     read: () => import("./4012-suhr-plan.json"), documents: { "": 2944 },
   },
+  // Approved on 2015-12-22. WA3 is W3 with dense hatching. Plots 442 and 445, all of the Zentrumszone among them, were left out
+  // of the approval and are left out here too.
+  4013: { zones: codes[4013]!.zones, read: () => import("./4013-unterentfelden-plan.json"), documents: { "": 20 } },
   // Two plans, approved on 2016-03-30, and one for the former municipality of Turgi, approved on 2023-03-01.
   // Here every zone had to agree with the federal zone type.
   4021: {
@@ -111,6 +114,11 @@ const plans: Record<number, Plan> = {
   },
   // Approved on 2026-10-28. The Klosterhalbinsel, the insets and plots on the border of two sub-areas are left out.
   4045: { zones: codes[4045]!.zones, read: () => import("./4045-wettingen-plan.json"), documents: { "": 13392 } },
+  // Approved on 2016-11-30. The special rules inside A I and A II (shopping centre, wholesale, transformer station) are not shown.
+  4047: {
+    zones: [...codes[4047]!.zones, other("BM", "Betriebszone Mühle", "mixed")],
+    read: () => import("./4047-wuerenlingen-plan.json"), documents: { "": 23 },
+  },
   // Approved on 2025-12-17, one plan each for Bremgarten and Hermetschwil-Staffeln.
   4063: {
     zones: [
@@ -167,6 +175,18 @@ const plans: Record<number, Plan> = {
     zones: [...codes[4201]!.zones, { ...other("R4-", "Ringzone 4G-", "centre"), floors: 3 }],
     read: () => import("./4201-lenzburg-plan.json"), documents: { "": 13022 },
   },
+  // Approved on 2017-05-10. The plots of the two later changes (Böserai, 1482 and 1483) are left out; the change of 2026 only concerns
+  // the sewage plant.
+  4203: { zones: codes[4203]!.zones, read: () => import("./4203-moeriken-wildegg-plan.json"), documents: { "": 3027 } },
+  // Approved on 2021-06-02.
+  4206: {
+    zones: [
+      ...codes[4206]!.zones, other("I", "Industriezone", "work"), other("SK", "Spezialzone Kies- und Betonaufbereitung", "other"), other("FH", "Freihaltezone", "restricted"),
+    ],
+    read: () => import("./4206-rupperswil-plan.json"), documents: { "": 8437 },
+  },
+  // Approved on 2023-06-07. Benzenschwil is an inset of the same plan. The two plots zoned only under a condition (§ 12 of the code) are left out.
+  4234: { zones: codes[4234]!.zones, read: () => import("./4234-merenschwand-plan.json"), documents: { "": 9929, " Benzenschwil": 9929 } },
   // Approved on 2019-02-27. The Brühl area (KB), parts of which the assembly sent back, is left out.
   4236: {
     zones: [
