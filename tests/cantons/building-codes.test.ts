@@ -56,6 +56,7 @@ it("keeps figures as the codes state them", () => {
   expect(zone("JU", 6729, "HB")).toMatchObject({ name: "Zone d'habitation B (IBUS min. 0.67)", azMin: null, azMax: null });
   expect(zone("VS", 6266, "T")).toMatchObject({ floors: 11, azMax: 1.1 });
   expect(zone("VS", 6136, "R3")).toMatchObject({ floors: 4, azMax: 0.6, heightMax: 14 });
+  expect(zone("VS", 6265, "R30")).toMatchObject({ azMax: 0.4, heightMax: 9 });
   expect(zone("NE", 6511, "ZMD")).toMatchObject({ floors: 3, azMax: null, bmzMax: 2 });
   expect(zone("GE", 6645, "5")).toMatchObject({ use: "residential", azMax: 0.25 });
 });
