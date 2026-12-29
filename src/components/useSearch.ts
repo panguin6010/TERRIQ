@@ -13,7 +13,7 @@ const CANTON_PARALLEL = 1;
 async function loadOne(bfs: number, signal: AbortSignal): Promise<void> {
   await api.load(bfs);
   while (!signal.aborted) {
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    await new Promise((resolve) => setTimeout(resolve, 4000));
     if (signal.aborted || (await api.status(bfs, signal)).status !== "loading") return;
   }
 }
@@ -78,7 +78,7 @@ export function useSearch() {
       try {
         if (status !== "loading") await api.load(bfs);
         while (!signal.aborted) {
-          await new Promise((resolve) => setTimeout(resolve, 1500));
+          await new Promise((resolve) => setTimeout(resolve, 2500));
           if (signal.aborted) return false;
           const state = await api.status(bfs, signal);
           update({ progress: state.progress });

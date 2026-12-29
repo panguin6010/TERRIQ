@@ -20,6 +20,11 @@ async function call<T>(url: string, method = "GET", body?: unknown, signal?: Abo
   });
   // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- also stops everything still running
   if (response.status === 401) window.location.assign("/login");
+  // Vercel's own check for robots wants to see a page, not a request. A reload passes it, and the search is in the address.
+  if (response.headers.get("x-vercel-mitigated") === "challenge" && !sessionStorage.getItem("checked")) {
+    sessionStorage.setItem("checked", "1");
+    window.location.reload();
+  } else if (response.ok) sessionStorage.removeItem("checked");
   if (!response.ok) {
     const { error = "", detail = "" } = (await response.json().catch(() => ({}))) as { error?: string; detail?: string };
     throw new ApiError(`${method} ${url}: HTTP ${response.status}`, error, detail);
