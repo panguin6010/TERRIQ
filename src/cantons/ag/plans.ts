@@ -37,6 +37,8 @@ const plans: Record<number, Plan> = {
   4001: { zones: codes[4001]!.zones, read: () => import("./4001-aarau-plan.json"), documents: { " Nord": 7121, " Ost": 9267, " Süd": 7125 } },
   // Approved on 2024-05-01. The plots that the plan leaves to a later change (Steinachermatt/Lostorf) are left out.
   4003: { zones: codes[4003]!.zones, read: () => import("./4003-buchs-plan.json"), documents: { "": 10492 } },
+  // Approved on 2001-05-09. The areas of the changes "Oberfeld/Muhenstrasse" (2008) and "Bürstenfabrik Walther" (2010) are left out.
+  4010: { zones: codes[4010]!.zones, read: () => import("./4010-oberentfelden-plan.json"), documents: { "": 2188 } },
   // Approved on 2008-09-24. Plots whose zone changed later (2017 to 2024) or was not approved are left out.
   4012: {
     zones: [...codes[4012]!.zones, other("OE", "Zone für öffentliche Bauten und Anlagen", "public")],
@@ -75,6 +77,11 @@ const plans: Record<number, Plan> = {
       other("ZC", "Zone Campus", "mixed"), other("WP", "Zone Waffenplatz", "public"),
     ],
     read: () => import("./4095-brugg-plan.json"), documents: { "": 8465 },
+  },
+  // Approved on 2016-10-26. The changes of 2019 took land out of the building zone, or add it on conditions: that land is left out.
+  4141: {
+    zones: [...codes[4141]!.zones, other("OE", "Zone für öffentliche Bauten und Anlagen", "public"), other("Bürgerheim", "Spezialzone Bürgerheim", "other")],
+    read: () => import("./4141-reinach-plan.json"), documents: { "": 945 },
   },
   // Approved on 2026-09-16. The Mülimärt area, where the plan leaves the old zone in force, is left out.
   4201: {
