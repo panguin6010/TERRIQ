@@ -578,4 +578,135 @@ export const rules = byNumber([
     restricted: "Wz = Weilerzone: h13",
     other: "SK = Spezialzone Komturei: h12.5",
   }),
+  municipality(4501, "Kradolf-Schönenberg", "Baureglement der Gemeinde Kradolf-Schönenberg, Art. 5 (Masstabelle)", code(17001), "2020-10-01", {
+    residential: `
+      W 2a = Wohnzone W 2a (GFZ 0.70): h11
+      W 2b = Wohnzone W 2b (GFZ 0.85): h11.5
+      W 3 = Wohnzone W 3 (GFZ 1.05): h14.5
+      EW = Einfamilienhauszone Weitenau (GFZ 0.50): h8`,
+    mixed: `
+      WA 2 = Wohn- und Arbeitszone WA 2 (GFZ 0.95): h12.5
+      WA 3 = Wohn- und Arbeitszone WA 3 (GFZ 1.05): h15.5`,
+    centre: `
+      D = Dorfzone: h13
+      Z = Zentrumszone: h18.5`,
+    work: "AG = Arbeitszone Gewerbe und Dienstleistungen: h16",
+    restricted: "Wz = Weilerzone (GFZ 0.90): h13",
+    other: "TA = Teigiarealzone: h18.5",
+  }),
+  municipality(4431, "Roggwil (TG)", "Baureglement der Gemeinde Roggwil, Art. 5 (Masstabelle)", code(17436), "2023-08-01", {
+    residential: `
+      W 2a = Wohnzone W 2a (GFZ 0.70): h11
+      W 2b = Wohnzone W 2b (GFZ 0.85): h11.5
+      W 3 = Wohnzone W 3 (GFZ 1.05): h14.5`,
+    mixed: `
+      WA 2 = Wohn- und Arbeitszone WA 2 (GFZ 0.90): h12.5
+      WA 3 = Wohn- und Arbeitszone WA 3 (GFZ 1.05): h15.5`,
+    centre: `
+      D 2 = Dorfzone D 2: h13
+      D 3 = Dorfzone D 3: h16`,
+    work: `
+      AG = Arbeitszone Gewerbe: h15
+      AGb = Arbeitszone Gartenbau: h12`,
+    restricted: "Wz = Weilerzone: h13",
+  }),
+  municipality(4921, "Bussnang", "Baureglement der Gemeinde Bussnang, Art. 5 (Masstabelle)", "https://www.bussnang.ch/images/pdf/baureglemente/BauRBussnang%20_06-05-2021.pdf", "2021-05-06", {
+    residential: "W2 = Wohnzone W2 (GFZ 0.65): h11",
+    mixed: `
+      WA2 = Wohn- und Arbeitszone WA2 (GFZ 0.80): h12.5
+      WA3 = Wohn- und Arbeitszone WA3 (GFZ 1.15): h15.5`,
+    centre: "D2 = Dorfzone D2: h13",
+    work: `
+      AG = Arbeitszone Gewerbe: h16
+      AI = Arbeitszone Industrie: h20`,
+    restricted: "Wz = Weilerzone: h13",
+  }),
+  municipality(4841, "Pfyn", "Baureglement der Gemeinde Pfyn, Tabelle der Höchst- und Mindestmasse", "https://pfyn.ch/politik-und-verwaltung/verwaltung/bausekretariat", "2021-01-01", {
+    residential: "W2 = Wohnzone W2: bmz1.5 h10",
+    mixed: "WA2 = Wohn- und Arbeitszone WA2 (BMZ 2.1 ab 30 % Gewerbe): bmz1.9 h11",
+    centre: `
+      St3 = Kernzone Städtli: h12.5
+      D2 = Dorfzone D2: h12.5`,
+    work: `
+      AG = Arbeitszone Gewerbe: bmz3 h13.5
+      AI = Arbeitszone Industrie: bmz4 h16.5`,
+    other: "Ps = Zone für Pferdesport: bmz3 h16",
+  }),
+  municipality(4816, "Homburg", "Baureglement der Gemeinde Homburg, Masstabelle", "https://www.homburg.ch/Download/F/39", "2024-07-01", {
+    residential: "W2b = Wohnzone W2b (GFZ 0.70)",
+    mixed: `
+      WA2 = Wohn- und Arbeitszone WA2 (GFZ 0.75)
+      WAB = Wohn- und Arbeitszone Bulgen (GFZ 0.75)`,
+    centre: "D2 = Dorfzone D2",
+    work: "Aa = Arbeitszone a (Kleingewerbe und Dienstleistung)",
+    restricted: "We = Weilerzone",
+    other: `
+      Pf = Pflegeheimzone (GFZ 0.70)
+      SL = Sonderbauzone Lagerung`,
+  }),
+  municipality(4441, "Salmsach", "Baureglement der Gemeinde Salmsach, Art. 5 (Masstabelle)", code(14758), "2023-07-17", {
+    residential: `
+      W 2a = Wohnzone W 2a (GFZ 0.65): h11
+      W 2b = Wohnzone W 2b (GFZ 0.85): h11.5
+      W 3 = Wohnzone W 3 (GFZ 1.05): h14.5
+      W 4 = Wohnzone W 4 (GFZ 1.20): h17.5`,
+    mixed: `
+      WA 2 = Wohn- und Arbeitszone WA 2 (GFZ 0.85): h12.5
+      WA 3 = Wohn- und Arbeitszone WA 3 (GFZ 1.05): h15.5
+      WA 4 = Wohn- und Arbeitszone WA 4 (GFZ 1.20): h18.5`,
+    centre: "D 2 = Dorfzone D 2: h13",
+    work: "AG = Arbeitszone Gewerbe: h14",
+    restricted: "Wz = Weilerzone: h13",
+    other: "H = Heimzone: h17.5",
+  }),
+  municipality(4741, "Lommis", "Baureglement der Gemeinde Lommis, Art. 5 (Masstabelle)", "https://lommis.ch/wp-content/uploads/2025/06/Baureglement-in-Kraft-ab-01.07.2025.pdf", "2025-07-01", {
+    residential: `
+      W2 = Wohnzone W2 (GFZ 0.80): h11.5
+      W3 = Wohnzone W3 (GFZ 1.20): h14.5`,
+    mixed: `
+      WA2 = Wohn- und Arbeitszone WA2 (GFZ 1.05): h12.5
+      WA3 = Wohn- und Arbeitszone WA3 (GFZ 1.45): h15.5`,
+    centre: `
+      D2 = Dorfzone D2: h13
+      D3 = Dorfzone D3: h16`,
+    work: "AG = Arbeitszone Gewerbe: h16",
+  }),
+  municipality(4416, "Hefenhofen", "Baureglement der Gemeinde Hefenhofen, Art. 5 (Masstabelle)", "https://www.hefenhofen.ch/fileadmin/hefenhofen/Onlineschalter/Bauverwaltung/Baureglement_2022.pdf", "2022-09-01", {
+    residential: `
+      W 2a = Wohnzone W 2a (GFZ 0.65): h11
+      W 2b = Wohnzone W 2b (GFZ 0.85): h11.5`,
+    mixed: `
+      WA 2 = Wohn- und Arbeitszone WA 2 (GFZ 0.90): h12.5
+      WA 3 = Wohn- und Arbeitszone WA 3 (GFZ 1.05): h15.5`,
+    centre: "D = Dorfzone: h13",
+    work: `
+      AG = Arbeitszone Gewerbe: h14
+      AI = Arbeitszone Industrie: h19`,
+    restricted: "Wz = Weilerzone: h13",
+  }),
+  municipality(4406, "Dozwil", "Baureglement der Gemeinde Dozwil, Art. 5 (Masstabelle)", "https://www.dozwil.ch/documents/online-schalter/baureglement-2019.pdf", "2019-07-19", {
+    residential: `
+      E 2 = Wohnzone E 2 (GFZ 0.65): h10.5
+      W 2 = Wohnzone W 2 (GFZ 0.85): h11.5`,
+    mixed: `
+      WA 2 = Wohn- und Arbeitszone WA 2 (GFZ 0.90): h12.5
+      WA 3 = Wohn- und Arbeitszone WA 3 (GFZ 1.00): h15`,
+    centre: "D 2 = Dorfzone D 2: h13",
+    work: "AG = Arbeitszone Gewerbe: h14",
+  }),
+  municipality(4446, "Sommeri", "Baureglement der Gemeinde Sommeri, Art. 5 (Masstabelle)", "https://sommeri.ch/wp-content/uploads/Baureglement-1.pdf", "2025-09-01", {
+    residential: "W 2 = Wohnzone W 2 (GFZ 0.65): h11",
+    mixed: "WA 2 = Wohn- und Arbeitszone WA 2 (GFZ 0.95): h12.5",
+    centre: "D 2 = Dorfzone D 2: h13",
+    work: "AG = Arbeitszone Gewerbe: h14",
+    other: "SB = Spezialbauzone Therapie und Betreuung Bildungsstätte: h10.5",
+  }),
+  municipality(4791, "Wuppenau", "Baureglement der Gemeinde Wuppenau, Art. 5 (Masstabelle)", "https://www.wuppenau.ch/_doc/4302473", "2023-01-01", {
+    residential: "W = Wohnzone (GFZ 0.80)",
+    mixed: "WA = Wohn- und Arbeitszone (GFZ 0.85)",
+    centre: "D = Dorfzone (GFZ 0.90)",
+    work: "AG = Arbeitszone Gewerbe",
+    restricted: "We = Weilerzone (GFZ 0.85)",
+    other: "PS = Zone für Pferdesport",
+  }),
 ]);
