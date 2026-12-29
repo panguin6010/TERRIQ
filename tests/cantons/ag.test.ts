@@ -7,10 +7,15 @@ const inside = ([x, y]: Position, ring: Position[]) =>
     const [bx, by] = ring[(i || ring.length) - 1]!;
     return ay! > y! !== by! > y! && x! < ((bx! - ax!) * (y! - ay!)) / (by! - ay!) + ax! ? !odd : odd;
   }, false);
-const zofingen = () => ag.fetchExactZones!({ bfs: 4289, name: "Zofingen", bbox: [0, 0, 0, 0] });
+const plan = (bfs: number) => ag.fetchExactZones!({ bfs, name: "", bbox: [0, 0, 0, 0] });
+const zonesAt = (zones: Awaited<ReturnType<typeof plan>>, point: Position) =>
+  zones.filter(({ geometry }) => {
+    const [outer, ...holes] = (geometry as Polygon).coordinates;
+    return inside(point, outer!) && !holes.some((hole) => inside(point, hole));
+  });
 
 it("AG draws every zone of Zofingen's plan with the figures of its building code", async () => {
-  const zones = await zofingen();
+  const zones = await plan(4289);
   expect(new Set(zones.map(({ code }) => code))).toEqual(
     new Set(["W2", "W3", "W4", "WA2", "WA3", "WA4", "N", "A", "SB", "AR", "ÖBA", "GR", "GG", "PG"]));
   expect(zones.find(({ code }) => code === "W3")).toMatchObject({ use: "residential", floors: 3, azMax: 0.6 });
@@ -19,12 +24,8 @@ it("AG draws every zone of Zofingen's plan with the figures of its building code
 
 /** Compared by eye with the approved plans on 2026-12-29. */
 it("AG finds known plots of Zofingen in their zone, once", async () => {
-  const zones = await zofingen();
-  const at = (point: Position) =>
-    zones.filter(({ geometry }) => {
-      const [outer, ...holes] = (geometry as Polygon).coordinates;
-      return inside(point, outer!) && !holes.some((hole) => inside(point, hole));
-    });
+  const zones = await plan(4289);
+  const at = (point: Position) => zonesAt(zones, point);
   const known: [plot: string, point: Position, code: string][] = [
     ["1817", [2637766, 1238313], "WA4"],
     ["754", [2638299, 1237942], "WA3"],
@@ -41,6 +42,23 @@ it("AG finds known plots of Zofingen in their zone, once", async () => {
   for (const [plot, point, code] of known) expect(at(point).map((zone) => zone.code), plot).toEqual([code]);
   // Industrial land until 2021.
   expect(at(known.find(([plot]) => plot === "1565")![1])[0]?.documentUrl).toBe("https://oereblex.ag.ch/api/attachments/8261");
+});
+
+it.each<[town: string, bfs: number, codes: string, known: [plot: string, point: Position, code: string][]]>([
+  ["Oftringen", 4280, "K W2 W3 W4 WG3 WG4 SPA A1 A2 ÖBA PG US", [
+    ["1560", [2636546, 1240258], "K"], ["3465", [2636929, 1240043], "W2"], ["487", [2637864, 1239047], "W3"], ["404", [2637284, 1239104], "W4"],
+    ["3517", [2637332, 1240360], "WG3"], ["3730", [2638160, 1239602], "WG3"], ["2929", [2637409, 1238844], "WG4"], ["2416", [2637379, 1239041], "WG4"],
+  ]],
+  ["Rothrist", 4282, "Za Zb Zc W2 W3 WA3 WA4 SpG A1 A2 ÖBA G", [
+    ["1250", [2633368, 1239547], "Za"], ["237", [2633871, 1239534], "Zb"], ["931", [2634945, 1239464], "Zc"], ["2052", [2634746, 1239828], "W2"],
+    ["1667", [2635277, 1239539], "W3"], ["1744", [2633369, 1239372], "WA3"], ["1720", [2633515, 1239588], "WA4"], ["172", [2632688, 1238974], "A1"],
+    ["3159", [2633299, 1239874], "A2"], ["3480", [2632957, 1239055], "ÖBA"],
+  ]],
+])("AG draws every zone of %s's plan and finds known plots in theirs", async (_, bfs, codes, known) => {
+  const zones = await plan(bfs);
+  expect(new Set(zones.map(({ code }) => code))).toEqual(new Set(codes.split(" ")));
+  expect(new Set(zones.map(({ sourceId }) => sourceId)).size).toBe(zones.length);
+  for (const [plot, point, code] of known) expect(zonesAt(zones, point).map((zone) => zone.code), plot).toEqual([code]);
 });
 
 it("AG has no exact zones for other municipalities", async () =>
