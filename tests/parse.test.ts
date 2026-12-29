@@ -44,6 +44,7 @@ describe("resolvePlaces", () => {
     ["find a plot in Uster over 1000 m²", ["Uster"]],
     ["alle leeren Parzellen in Duebendorf", ["Dübendorf"]],
     ["Bauland in Biel", ["Biel/Bienne"]],
+    ["Bauland in Uezwil", ["Uezwil"]],
     ["Bauland in Brig ab 500 m2", ["Brig-Glis"]],
     ["Bauland in Wil SG", ["Wil (SG)"]],
     ["Bauland in Wil im Kanton Zürich", ["Wil (ZH)"]],
@@ -53,6 +54,7 @@ describe("resolvePlaces", () => {
   ])("%s", (text, places) => expect(towns(text)).toEqual({ places, notFound: [], others: [] }));
   it("offers the other towns of the same name", () => {
     expect(towns("Bauland in Wil")).toMatchObject({ places: ["Wil (SG)"], others: ["Wil (ZH)"] });
+    expect(towns("Bauland in Uzwil")).toMatchObject({ places: ["Uzwil"], others: ["Uezwil"] });
     expect(towns("Bauland in Buchs ab 800 m2")).toMatchObject({ places: ["Buchs (SG)"], others: ["Buchs (AG)", "Buchs (ZH)"] });
   });
   it("says what it does not know", () => expect(towns("Bauland in Atlantis")).toMatchObject({ places: [], notFound: ["Atlantis"] }));
