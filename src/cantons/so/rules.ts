@@ -266,4 +266,186 @@ export const rules = byNumber([
       In = Industriezone: h18`,
     other: "SpG = Spezialzone Giessi",
   }),
+  municipality(2527, "Luterbach", "Bau- und Zonenreglement der Einwohnergemeinde Luterbach, §§ 23–31",
+    "https://www.luterbach.ch/_doc/2846717", "2017-04-25", {
+    residential: `
+      W2 = Wohnzone W2: f2 az.35
+      W3 = Wohnzone W3: f3 az.5
+      WB = Wohnzone Bachacker: az.65
+      WK = Wohnzone Kammgarn: f2 az.3`,
+    mixed: "Gb = Gewerbezone mit Wohnnutzung (Ausnützungsziffer für den Wohnanteil 0.30): f2 uz.5",
+    centre: `
+      K = Kernzone (dazu 0.20 für Geschäfte im Erdgeschoss): f2 az.55
+      LK = Landwirtschaftliche Kernzone: f2 uz.5`,
+    work: `
+      Ga = Gewerbezone mit beschränkter Wohnnutzung: uz.5
+      I = Industriezone`,
+  }),
+  municipality(2495, "Niedergösgen", "Zonenreglement der Einwohnergemeinde Niedergösgen, § 9",
+    "https://www.niedergoesgen.ch/_doc/4796359", "2023-07-04", {
+    residential: `
+      W2H = Wohnzone Hang (GFZo 0.50): f2
+      W2 = Wohnzone W2 (GFZo 0.60): f2
+      W3 = Wohnzone W3 (GFZo 0.75): f3
+      W4 = Wohnzone W4 (GFZo 1.10): f4`,
+    mixed: "MZ = Mischzone (GFZo 1.10): f3 h14.5",
+    centre: "K = Kernzone: f3 h14.5",
+    work: `
+      G = Gewerbezone: h10.5
+      I = Industriezone: h16`,
+    other: `
+      LF = Zone alte Leistenfabrik
+      EW = Zone Elektrizitätswerk`,
+  }),
+  municipality(2613, "Breitenbach", "Zonenvorschriften der Einwohnergemeinde Breitenbach, Teil Bauzone, §§ 2–11",
+    "https://www.breitenbach.ch/_doc/128772", "1999-01-25", {
+    residential: `
+      E2 = Wohnzone E2: f2 az.35
+      W2A = Wohnzone W2A: f2 az.4
+      W2B = Wohnzone W2B: f2 az.45
+      W3 = Wohnzone W3: f3 az.6`,
+    mixed: `
+      Gspez A = Spezielle Gewerbezone Kreuzacker, Sektor A: f2 az.45
+      Gspez B = Spezielle Gewerbezone Kreuzacker, Sektor B: az.6`,
+    centre: `
+      KA = Kernzone A (entlang der Hauptstrassen keine Ausnützungsziffer): f3 az.7
+      KB = Kernzone B: f3`,
+    work: `
+      G = Gewerbezone
+      IG = Industrie- und Gewerbezone
+      I = Industriezone`,
+  }),
+  municipality(2614, "Büsserach", "Zonenvorschriften der Einwohnergemeinde Büsserach, Teil Bauzone, § 2",
+    "https://www.buesserach.ch/_doc/2753153", "1999-07-06", {
+    residential: `
+      W2a = Wohnzone W2a: f2 az.4
+      W2b = Wohnzone W2b: f2 az.4
+      W2c = Wohnzone W2c: f2 az.35
+      W3 = Wohnzone W3: f3 az.6`,
+    mixed: `
+      WG2 = Wohn- und Geschäftszone WG2: f2 az.55
+      WG3 = Wohn- und Geschäftszone WG3: f3 az.75
+      GA = Gewerbezone A (Ausnützungsziffer für das Wohnen 0.40)
+      Gspez = Spezielle Gewerbezone`,
+    centre: "OS = Ortsbildschutzzone: f2",
+    work: `
+      GB = Gewerbezone B
+      I = Industriezone`,
+  }),
+  municipality(2465, "Buchegg", "Zonenreglement der Einwohnergemeinde Buchegg, §§ 4–10",
+    "https://www.buchegg-so.ch/_doc/4993996", "2016-04-05", {
+    residential: `
+      W1 = Wohnzone W1: f1 az.35
+      W2 a = Wohnzone W2 a (nur Tscheppach): f2 az.3
+      W2 / W2 b = Wohnzone W2 / W2 b: f2 az.4`,
+    mixed: `
+      GW = Gewerbezone mit Wohnnutzung: f2
+      SaS = Spezialzone alte Schulanlagen (nur Aetingen)`,
+    centre: "K / K2 = Kernzone: az.6",
+    work: "G = Gewerbezone: f2",
+    other: "GäZ = Gärtnereizone",
+  }),
+  municipality(2408, "Wolfwil", "Zonenreglement der Einwohnergemeinde Wolfwil, §§ 2–7",
+    "https://www.wolfwil.ch/_doc/92947", "2012-02-28", {
+    residential: `
+      W2 = Wohnzone W2: f2 az.45
+      W3 = Wohnzone W3: f3 az.55`,
+    centre: `
+      K = Kernzone (bei 2 Vollgeschossen Ausnützungsziffer 0.50): f3 az.7
+      LK = Landwirtschaftliche Kernzone`,
+    work: `
+      In-I = Industriezone I
+      In-II = Industriezone II`,
+  }),
+  municipality(2406, "Oberbuchsiten", "Zonenreglement der Einwohnergemeinde Oberbuchsiten, §§ 45–46",
+    "https://www.oberbuchsiten.ch/_doc/5059666", "2023-12-19", {
+    residential: `
+      W 2a = Wohnzone W 2a: f2 h10.5 uz.35
+      W 2b = Wohnzone W 2b: f2 h10.5 uz.3
+      W 2c = Wohnzone W 2c: f2 h10.5 uz.3
+      W3 = Wohnzone W3: f3 h14 uz.3
+      SZT = Spezialzone Terrassensiedlung`,
+    mixed: `
+      MZR = Mischzone Rainacker: f3
+      GW = Gewerbezone mit Wohnnutzung (Wohnbauten höchstens 2 Geschosse): f3 h13.5 uz.4`,
+    centre: "K = Kernzone: f2",
+    work: `
+      GR = Reine Gewerbezone: f3 h16.5 uz.6
+      I = Industriezone: h20 uz.6
+      ID = Industriezone Dünnernacker
+      IL = Industriezone Logistikzentrum`,
+  }),
+  municipality(2501, "Winznau", "Zonenreglement der Einwohnergemeinde Winznau, §§ 2–9 und Übersicht im Anhang",
+    "https://www.winznau.ch/_doc/1712086", "2012-02-21", {
+    residential: `
+      W2 = Wohnzone W2: f2 az.4 uz.5
+      W3 = Wohnzone W3: f3 az.6 uz.5
+      W4 = Wohnzone W4: f4 az.7 uz.5`,
+    mixed: `
+      GW2 = Gewerbezone mit Wohnnutzung GW2: f2 az.5 uz.5
+      GW3 = Gewerbezone mit Wohnnutzung GW3: f3 az.7 uz.5`,
+    centre: `
+      K = Kernzone: f2 uz.6
+      Z = Zentrumszone: f3 az.6 uz.5`,
+    work: `
+      G = Gewerbezone: uz.6
+      I = Industriezone: uz.6`,
+  }),
+  municipality(2584, "Starrkirch-Wil", "Zonenreglement der Einwohnergemeinde Starrkirch-Wil, § 38",
+    "https://www.starrkirch-wil.ch/_doc/4846465", "2021-07-05", {
+    residential: `
+      W1-2 = Wohnzone W1-2: f2 h10.5 uz.25
+      W1-2+ = Wohnzone W1-2+: f2 h10.5 uz.3
+      W2 = Wohnzone W2: f2 h10.5 uz.35
+      W3(oA) = Wohnzone W3 ohne Attika: f3 h13.5 uz.35
+      W3 = Wohnzone W3: f3 h13.5 uz.35`,
+    mixed: "G(W) = Gewerbezone mit Wohnnutzung: f3 uz.35",
+    centre: "K = Kernzone: f2 uz.4",
+  }),
+  municipality(2578, "Gunzgen", "Zonenreglement der Einwohnergemeinde Gunzgen, §§ 41–42",
+    "https://www.gunzgen.ch/_doc/4355356", "2022-03-01", {
+    residential: `
+      W2 = Wohnzone W2: f2 h11 uz.35
+      W2d = Wohnzone W2 dicht: f2 h11 uz.35
+      W3 = Wohnzone W3: f3 h14.5 uz.35`,
+    centre: `
+      K = Kernzone: f2 h11
+      Z = Zentrumszone: f3 h14.5`,
+    work: `
+      G = Gewerbezone
+      I = Industriezone`,
+  }),
+  municipality(2405, "Niederbuchsiten", "Zonenreglement der Einwohnergemeinde Niederbuchsiten, §§ 38–39",
+    "https://www.niederbuchsiten.ch/_doc/3857329", "2021-12-16", {
+    residential: `
+      W2a = Wohnzone W2a: f2 h10 uz.25
+      W2b = Wohnzone W2b: f2 h10 uz.3
+      W3 = Wohnzone W3: f3 h12 uz.3`,
+    mixed: "GW = Gewerbezone mit Wohnnutzung: f3 h12.5 uz.4",
+    centre: `
+      K = Kernzone: f2 h13.5
+      Z = Zentrumszone: f3 h13.5 uz.35`,
+    work: `
+      G = Gewerbezone ohne Wohnen: h12.5 uz.5
+      A = Arbeitszone: h20 uz.8`,
+    other: "GPf = Gewerbezone Pferd: f2 h9 uz.4",
+  }),
+  municipality(2427, "Matzendorf", "Zonenreglement der Einwohnergemeinde Matzendorf, § 36",
+    "https://www.matzendorf.ch/_doc/6359720", "2025-08-12", {
+    residential: `
+      W2 = Wohnzone W2: f2 h10 uz.3
+      W3 = Wohnzone W3: f3 h12 uz.3`,
+    centre: "K = Kernzone: f2 h12.5",
+    work: "G = Gewerbezone: h12",
+    other: "SPf = Spezialzone für Pferdesport: f2 h12.5",
+  }),
+  municipality(2479, "Rodersdorf", "Zonenreglement der Einwohnergemeinde Rodersdorf, §§ 3–9",
+    "https://www.rodersdorf.ch/_doc/6047995", "2008-01-28", {
+    residential: `
+      W2A = Wohnzone W2A: f2 az.35
+      W2B = Wohnzone W2B: f2 az.35
+      H = Hofstattzone: f2`,
+    centre: "K = Kernzone: f2",
+    work: "G = Gewerbezone",
+  }),
 ]);
