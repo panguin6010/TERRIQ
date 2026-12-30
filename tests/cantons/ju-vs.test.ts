@@ -11,7 +11,7 @@ import { toRule as valaisRule } from "@/cantons/vs/zones";
 const plan = (canton: CantonAdapter, bfs: number) => canton.fetchExactZones!({ bfs, name: "", bbox: [0, 0, 0, 0] });
 const towns = municipalities as unknown as Record<string, [number, string][]>;
 
-it.each([["JU", ju, 51], ["VS", vs, 122]] as const)("%s has a plan for every municipality", async (code, canton, count) => {
+it.each([["JU", ju, 51], ["VS", vs, 118]] as const)("%s has a plan for every municipality", async (code, canton, count) => {
   expect(towns[code]).toHaveLength(count);
   for (const [bfs, name] of towns[code]!) {
     const zones = await plan(canton, bfs);

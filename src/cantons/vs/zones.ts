@@ -1,3 +1,4 @@
+import { numbersBefore } from "@/search/mergers";
 import type { ExactZone, MunicipalityContext, ZoneRule, ZoneUse } from "../types";
 import { fromPlan, NOTHING, type PackedZone } from "../ju/plans";
 import { rules } from "./rules";
@@ -150,7 +151,11 @@ const byPlace = (zone: PlanZone): PlanZone[] => {
 /** The names of the zones are in the municipality's language, so the note is too. */
 const GERMAN = /Wohnzone|Dorfzone|Gewerbezone|Kernzone/i;
 
-export async function readValaisPlan({ bfs }: Pick<MunicipalityContext, "bfs">): Promise<ExactZone[]> {
+/** The plans and building codes of merged municipalities stay in force, each in its own part, until there is a common one. */
+export const readValaisPlan = async ({ bfs }: Pick<MunicipalityContext, "bfs">): Promise<ExactZone[]> =>
+  (await Promise.all(numbersBefore(bfs).map(readPlan))).flat();
+
+async function readPlan(bfs: number): Promise<ExactZone[]> {
   const { default: plan } = (await import(`./${bfs}-plan.json`)) as { default: PlanZone[] };
   const german = plan.some(({ name }) => GERMAN.test(name));
   return fromPlan(bfs, bfs === 6156 ? plan.flatMap(byPlace) : plan, (zone) => ({ ...toRule(bfs, zone), documentUrl: rules[bfs]?.source.url ?? null }),

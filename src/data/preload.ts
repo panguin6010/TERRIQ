@@ -7,6 +7,7 @@ import { claimLoad } from "./municipalities";
 /**
  * Load the Zofingen region and priority towns first, before the plot budget can fill up.
  * Then cover every canton, larger towns and the Aargau towns with zoning plans.
+ * The municipalities that merged on 1 January 2027 come last, so that what people saved in them stays complete.
  * Every other municipality loads on its first search.
  */
 const TOWNS = `
@@ -24,7 +25,8 @@ Lugano, Locarno, Mendrisio, Chiasso, Bulle, Villars-sur-Glâne, Düdingen, Murte
 Vernier, Lancy, Meyrin, Carouge (GE), Onex, Thônex, Versoix, Martigny, Monthey, Sierre, Brig-Glis, Visp, Naters, La Chaux-de-Fonds, Le Locle, Val-de-Travers, Porrentruy,
 Neuenhof, Obersiggenthal, Muri (AG), Untersiggenthal, Bremgarten (AG), Gränichen, Villmergen, Gebenstorf, Unterkulm, Fislisbach, Menziken, Windisch, Küttigen, Mellingen, Kaiseraugst, Würenlingen, Merenschwand,
 Unterentfelden, Möriken-Wildegg, Schöftland, Klingnau, Ennetbaden, Berikon, Oberrohrdorf, Niederrohrdorf, Birr, Zufikon, Widen, Birmenstorf (AG), Seengen, Frick, Würenlos, Rudolfstetten-Friedlisberg, Hunzenschwil,
-Döttingen, Magden, Staufen, Dürrenäsch, Seon`
+Döttingen, Magden, Staufen, Dürrenäsch, Seon,
+Weggis, Clairval, Lucens, La Vallée de Joux, Gimel, Mathod-Suscévaz, Unnergoms`
   .split(",").map((name) => name.trim());
 
 export const PRELOADED = TOWNS.map((name) => findMunicipalities(name)[0]?.bfs ?? 0);

@@ -3,7 +3,7 @@ import type { PlotDetails } from "@/app/api/plots/[id]/route";
 import type { OwnerFound, OwnerStart } from "@/data/owner";
 import type { MunicipalityStatus } from "@/data/municipalities";
 import type { Sender, ShortlistEntry, ShortlistPatch } from "@/lib/shortlist";
-import type { Namesake } from "@/search/resolve";
+import type { Merged, Namesake } from "@/search/resolve";
 import type { Filters, Place } from "@/search/types";
 
 /** An answer other than success. `reason` and `detail` are what the server said, see src/lib/api.ts. */
@@ -41,7 +41,7 @@ const judgedUrl = (id: string) => {
 const entryUrl = (id: string) => `/api/shortlist/${encodeURIComponent(id)}`;
 
 export const api = {
-  parse: (text: string, signal: AbortSignal) => call<{ filters: Filters; notFound: string[]; namesakes: Namesake[] }>("/api/parse", "POST", { text }, signal),
+  parse: (text: string, signal: AbortSignal) => call<{ filters: Filters; notFound: string[]; namesakes: Namesake[]; merged: Merged[] }>("/api/parse", "POST", { text }, signal),
   search: (filters: Filters, signal: AbortSignal) => call<SearchResponse>("/api/search", "POST", filters, signal),
   places: (text: string, signal: AbortSignal) => call<{ places: { bfs: number; name: string; canton: string }[] }>(`/api/places?q=${encodeURIComponent(text)}`, "GET", undefined, signal),
   load: (bfs: number) => call<MunicipalityStatus>(`/api/municipalities/${bfs}`, "POST"),

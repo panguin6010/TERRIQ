@@ -172,7 +172,7 @@ export function App() {
             {tab === "search" && filters && filtersOpen && <FilterPanel filters={draft ?? filters} cantonName={(code) => CANTON_NAMES[code as keyof typeof CANTON_NAMES][language]} onChange={changeFilters} />}
             {tab === "search" && !filters && search.failed && <p className="note warning" role="alert">{t.offline}</p>}
             {tab === "search" && filters && (
-              <Results filters={filters} answer={answer} loads={search.loads} notFound={search.notFound} namesakes={search.namesakes} onFilters={(next) => void search.search(next)} busy={search.busy} failed={search.failed}
+              <Results filters={filters} answer={answer} loads={search.loads} notFound={search.notFound} namesakes={search.namesakes} merged={search.merged} onFilters={(next) => void search.search(next)} busy={search.busy} failed={search.failed}
                 selected={selected} hovered={hovered} saved={saved} onSelect={select} onHover={setHovered} onAgain={search.again}
                 cantonLoad={search.cantonLoad} onLoadCantons={() => void search.loadCantons()} onStopLoading={search.stopLoading} />
             )}

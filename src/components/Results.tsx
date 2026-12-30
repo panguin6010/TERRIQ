@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import type { SearchResponse } from "@/app/api/search/route";
 import { useLanguage } from "@/i18n/context";
-import type { Namesake } from "@/search/resolve";
+import type { Merged, Namesake } from "@/search/resolve";
 import type { Filters, PlotResult } from "@/search/types";
 import { Icon } from "./ui";
 import type { PlaceLoad } from "./useSearch";
@@ -15,6 +15,7 @@ interface Props {
   loads: PlaceLoad[];
   notFound: string[];
   namesakes: Namesake[];
+  merged: Merged[];
   onFilters: (filters: Filters) => void;
   busy: boolean;
   failed: boolean;
@@ -29,7 +30,7 @@ interface Props {
   onStopLoading: () => void;
 }
 
-export function Results({ filters, answer, loads, notFound, namesakes, onFilters, busy, failed, selected, hovered, saved, onSelect, onHover, onAgain, cantonLoad, onLoadCantons, onStopLoading }: Props) {
+export function Results({ filters, answer, loads, notFound, namesakes, merged, onFilters, busy, failed, selected, hovered, saved, onSelect, onHover, onAgain, cantonLoad, onLoadCantons, onStopLoading }: Props) {
   const { t } = useLanguage();
   const nationalOnly = answer?.covered.filter((row) => !row.exact && !row.lookup).map((row) => row.name) ?? [];
   const areas = [...new Set(answer?.covered.filter((row) => row.areas).map((row) => row.canton))];
@@ -37,6 +38,7 @@ export function Results({ filters, answer, loads, notFound, namesakes, onFilters
   return (
     <div className="results" aria-busy={busy}>
       {notFound.map((name) => <p key={name} className="note warning">{t.notFound(name)}</p>)}
+      {merged.map(({ former, name }) => <p key={former} className="note">{t.merged(former, name)}</p>)}
       {namesakes.map(({ bfs, others }) => (
         <p key={bfs} className="note">{t.namesake}{" "}
           {others.map((other) => (

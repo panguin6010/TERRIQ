@@ -1,3 +1,4 @@
+import { readArchives } from "./archives";
 import { readRemoteZip } from "./zip";
 
 /** Federal register of buildings, published per municipality. Free to use with a credit. https://www.housing-stat.ch */
@@ -9,7 +10,9 @@ export interface Building {
   egid: string; status: number; footprint: number | null; floors: number | null; year: number | null; address: string; e: number; n: number;
 }
 
-export async function fetchBuildings(bfs: number): Promise<Building[]> {
+export const fetchBuildings = (bfs: number): Promise<Building[]> => readArchives(bfs, fetchArchive, ({ egid }) => egid);
+
+async function fetchArchive(bfs: number): Promise<Building[]> {
   const files = await readRemoteZip(`${ARCHIVES}/${bfs}.zip`, [BUILDINGS, ENTRANCES]);
   return toBuildings(files.get(BUILDINGS)!.toString("utf8"), files.get(ENTRANCES)!.toString("utf8"));
 }
