@@ -1,5 +1,6 @@
 import municipalities from "../../data/municipalities.json";
 import { CANTON_CODES, type CantonCode } from "@/cantons/types";
+import { MERGED } from "./mergers";
 
 export interface Municipality { bfs: number; name: string; canton: CantonCode }
 
@@ -32,14 +33,18 @@ const add = (name: string, place: Municipality) => {
     if (!known.includes(place)) byKey.set(spelling, [...known, place]);
   }
 };
-for (const place of MUNICIPALITIES) {
-  add(place.name, place);
+const addName = (name: string, place: Municipality) => {
+  add(name, place);
   // "Buchs (AG)" is also "Buchs" and "Buchs AG", "Muri bei Bern" is "Muri", "Biel/Bienne" is both.
-  const short = place.name.replace(/\s*\(.*\)$/, "").replace(/\s+bei\s.*$/, "");
+  const short = name.replace(/\s*\(.*\)$/, "").replace(/\s+bei\s.*$/, "");
   add(short, place);
   add(`${short} ${place.canton}`, place);
-  for (const half of place.name.split("/")) add(half, place);
-}
+  for (const half of name.split("/")) add(half, place);
+};
+for (const place of MUNICIPALITIES) addName(place.name, place);
+/** Names of municipalities that merged. People go on using them, so they lead to the municipality of today. */
+const FORMER = MUNICIPALITIES.flatMap((place) => (MERGED[place.bfs]?.former ?? []).map(([, name]) => ({ name, place })));
+for (const { name, place } of FORMER) addName(name, place);
 for (const [alias, name] of Object.entries(ALIASES)) for (const place of byKey.get(key(name)) ?? []) add(alias, place);
 
 const LONGEST_NAME = 6;
@@ -49,6 +54,15 @@ export function municipalityList(text: string): string[] | null {
   const names = text.split(/[,;\n]/).map((part) => part.trim().replace(/^\d+[.)]\s+/, "")).filter(Boolean);
   return names.length > 1 && names.every((name) => byKey.has(key(name)) || byKey.has(loose(name))) ? names : null;
 }
+
+/** The municipalities of today that former ones starting with the typed text belong to. */
+export const findFormer = (typed: string) => FORMER.filter(({ name }) => key(name).startsWith(key(typed)));
+
+/** The former municipality that a typed name means, spelled in full: "Lax", "Lax VS", "Saules". */
+export const formerNamed = (typed: string) => FORMER.find(({ name, place }) => {
+  const short = name.replace(/\s*\(.*\)$/, "");
+  return [name, short, `${short} ${place.canton}`].some((spelling) => key(spelling) === key(typed));
+});
 
 /** All municipalities that a typed name can mean, the likeliest first. */
 export function findMunicipalities(name: string): Municipality[] {

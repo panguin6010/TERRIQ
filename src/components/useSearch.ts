@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { SearchResponse } from "@/app/api/search/route";
 import { filtersSchema, type Filters } from "@/search/types";
-import type { Namesake } from "@/search/resolve";
+import type { Merged, Namesake } from "@/search/resolve";
 import { api } from "./client";
 
 export interface PlaceLoad { bfs: number; name: string; progress: number; failed: boolean }
@@ -25,6 +25,7 @@ export function useSearch() {
   const [filters, setFilters] = useState<Filters | null>(null);
   const [notFound, setNotFound] = useState<string[]>([]);
   const [namesakes, setNamesakes] = useState<Namesake[]>([]);
+  const [merged, setMerged] = useState<Merged[]>([]);
   const [answer, setAnswer] = useState<SearchResponse | null>(null);
   const [loads, setLoads] = useState<PlaceLoad[]>([]);
   const [cantonLoad, setCantonLoad] = useState<{ done: number; total: number } | null>(null);
@@ -106,6 +107,7 @@ export function useSearch() {
       const parsed = await api.parse(text, signal);
       setNotFound(parsed.notFound);
       setNamesakes(parsed.namesakes);
+      setMerged(parsed.merged);
       await search(parsed.filters);
     } catch (error) {
       if (signal.aborted) return;
@@ -168,5 +170,5 @@ export function useSearch() {
     if (latest.current) void search(latest.current);
   }, [search]);
 
-  return { filters, notFound, namesakes, answer, loads, busy, failed, ask, search, again, cantonLoad, loadCantons, stopLoading };
+  return { filters, notFound, namesakes, merged, answer, loads, busy, failed, ask, search, again, cantonLoad, loadCantons, stopLoading };
 }

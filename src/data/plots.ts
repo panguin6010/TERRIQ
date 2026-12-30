@@ -1,5 +1,6 @@
 import type { MultiPolygon } from "geojson";
 import type { CadastralPlot, CantonCode, GroundCover } from "@/cantons/types";
+import { readArchives } from "./archives";
 import { UpstreamError } from "./http";
 import { readDbf, readPolygons, type Attributes } from "./shapefile";
 import { readRemoteZip } from "./zip";
@@ -26,6 +27,18 @@ export type Plot = CadastralPlot;
 export interface Survey { plots: Plot[]; covers: GroundCover[] }
 
 export async function fetchPlots(canton: string, bfs: number): Promise<Survey> {
+  const surveys: Survey[] = [];
+  const plots = await readArchives(bfs, async (number) => {
+    const survey = await fetchArchive(canton, number);
+    surveys.push(survey);
+    return survey.plots;
+  }, ({ id }) => id);
+  // Not the ground of an archive that added no plot: counted twice, it would seem to cover whole plots.
+  const used = new Set(plots);
+  return { plots, covers: surveys.filter((survey) => survey.plots.some((plot) => used.has(plot))).flatMap(({ covers }) => covers) };
+}
+
+async function fetchArchive(canton: string, bfs: number): Promise<Survey> {
   const url = `${ARCHIVES}/${FILED_ELSEWHERE[bfs] ?? `${canton}/${bfs}`}.zip`;
   // One after the other, and only the shapes that count, so that the city of Zürich (280 MB) fits a server's memory.
   // Most ground is gardens, fields and buildings.

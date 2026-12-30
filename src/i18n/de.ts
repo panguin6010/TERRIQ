@@ -16,6 +16,7 @@ export const de = {
   matchHint: "Zone und Ausnützung erfüllen deine Anfrage.",
   empty: "Leer", underused: "Unternutzt", built: "Überbaut", unknown: "Reserve unbekannt",
   noPlace: "Nenne eine Gemeinde, damit ich dort suchen kann.",
+  merged: (former: string, name: string) => `${former} gehört ab 1. Januar 2027 zu ${name}. Gesucht wird in ganz ${name}.`,
   notFound: (name: string) => `«${name}» ist keine Schweizer Gemeinde, die ich kenne.`,
   noResults: "Keine passenden Parzellen",
   noResultsHint: "Senke die Mindestfläche oder die AZ, um mehr zu sehen.",

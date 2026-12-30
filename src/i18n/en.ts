@@ -18,6 +18,7 @@ export const en: Texts = {
   matchHint: "The zone and its utilisation meet your request.",
   empty: "Empty", underused: "Underused", built: "Built up", unknown: "Reserve unknown",
   noPlace: "Name a municipality, so I know where to look.",
+  merged: (former, name) => `${former} is part of ${name} from 1 January 2027. The search covers all of ${name}.`,
   notFound: (name) => `“${name}” is not a Swiss municipality I know.`,
   noResults: "No matching plots",
   noResultsHint: "Lower the minimum size or AZ to see more.",

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { CANTON_CODES } from "@/cantons/types";
+import { currentBfs, MERGED } from "./mergers";
 
 export const placeSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("municipality"), bfs: z.number().int().positive(), name: z.string().max(120), canton: z.enum(CANTON_CODES) }),
@@ -23,7 +24,15 @@ export const criteriaSchema = z.object({
 export type Criteria = z.infer<typeof criteriaSchema>;
 
 export const MAX_PLACES = 20;
-export const filtersSchema = criteriaSchema.extend({ places: z.array(placeSchema).max(MAX_PLACES) });
+/** A link from before a merger opens the municipality that the place is part of now. */
+function toCurrent(places: Place[]): Place[] {
+  const current = places.map((place) => {
+    const bfs = place.kind === "municipality" ? currentBfs(place.bfs) : 0;
+    return place.kind === "municipality" && bfs !== place.bfs ? { ...place, bfs, name: MERGED[bfs]!.name } : place;
+  });
+  return current.filter((place, i) => place.kind === "canton" || current.findIndex((other) => other.kind === "municipality" && other.bfs === place.bfs) === i);
+}
+export const filtersSchema = criteriaSchema.extend({ places: z.array(placeSchema).max(MAX_PLACES).transform(toCurrent) });
 export type Filters = z.infer<typeof filtersSchema>;
 
 export const NO_CRITERIA: Criteria = {
